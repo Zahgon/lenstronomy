@@ -36,21 +36,7 @@ class Sampler(object):
 
     def _pool_and_logl(self, mpi, threadCount):
         """Build a pool and return the corresponding worker-safe logL callable."""
-        if mpi:
-            pool = choose_pool(mpi=mpi, processes=threadCount)
-            return pool, sampler_logl_worker
-
-        if threadCount != 1:
-            pool = choose_pool(
-                mpi=mpi,
-                processes=threadCount,
-                initializer=set_sampler_likelihood_module,
-                initargs=(self.chain,),
-            )
-            return pool, sampler_logl_worker
-
-        pool = choose_pool(mpi=mpi, processes=threadCount)
-        return pool, self.chain.logL
+        pass
 
     def simplex(self, init_pos, n_iterations, method, print_key="SIMPLEX"):
         """
@@ -60,28 +46,7 @@ class Sampler(object):
         :param method: the optimization method, default is 'Nelder-Mead'
         :return: the best fit for the lens model using the optimization routine specified by method
         """
-        print("Performing the optimization using algorithm:", method)
-        time_start = time.time()
-
-        result = minimize(
-            self.chain.negativelogL,
-            x0=init_pos,
-            method=method,
-            options={"maxiter": n_iterations, "disp": True},
-        )
-        logL = self.chain.logL(result["x"])
-        kwargs_return = self.chain.param.args2kwargs(result["x"])
-        print(
-            -logL * 2 / (max(self.chain.effective_num_data_points(**kwargs_return), 1)),
-            "reduced X^2 of best position",
-        )
-        print(logL, "log likelihood")
-        self._print_result(result["x"])
-        time_end = time.time()
-        print(time_end - time_start, "time used for ", print_key)
-        print("===================")
-
-        return result["x"]
+        pass
 
     def pso(
         self,
@@ -113,53 +78,7 @@ class Sampler(object):
         :return: kwargs_result (of best fit), [lnlikelihood of samples, positions of
             samples, velocity of samples])
         """
-        if lower_start is None or upper_start is None:
-            lower_start, upper_start = np.array(self.lower_limit), np.array(
-                self.upper_limit
-            )
-            print("PSO initialises its particles with default values")
-        else:
-            lower_start = np.maximum(lower_start, self.lower_limit)
-            upper_start = np.minimum(upper_start, self.upper_limit)
-
-        pool, logl_function = self._pool_and_logl(mpi=mpi, threadCount=threadCount)
-
-        if mpi is True and pool.is_master():
-            print("MPI option chosen for PSO.")
-
-        pso = ParticleSwarmOptimizer(
-            logl_function, lower_start, upper_start, n_particles, pool=pool
-        )
-
-        if init_pos is None:
-            init_pos = (upper_start - lower_start) / 2 + lower_start
-
-        pso.set_global_best(init_pos, [0] * len(init_pos), self.chain.logL(init_pos))
-
-        if pool.is_master() and verbose:
-            print("Computing the %s ..." % print_key)
-
-        time_start = time.time()
-
-        result, [log_likelihood_list, pos_list, vel_list] = pso.optimize(
-            n_iterations, verbose=verbose
-        )
-
-        if pool.is_master():
-            kwargs_return = self.chain.param.args2kwargs(result)
-            if verbose:
-                print(
-                    pso.global_best.fitness
-                    * 2
-                    / (max(self.chain.effective_num_data_points(**kwargs_return), 1)),
-                    "reduced X^2 of best position",
-                )
-                print(pso.global_best.fitness, "log likelihood")
-                self._print_result(result=result)
-                time_end = time.time()
-                print(time_end - time_start, "time used for ", print_key)
-                print("===================")
-        return result, [log_likelihood_list, pos_list, vel_list]
+        pass
 
     def mcmc_emcee(
         self,
@@ -204,63 +123,7 @@ class Sampler(object):
         :return: samples, ln likelihood value of samples
         :rtype: numpy 2d array, numpy 1d array
         """
-        import emcee
-
-        num_param, _ = self.chain.param.num_param()
-        if initpos is None:
-            initpos = sampling_util.sample_ball_truncated(
-                mean_start,
-                sigma_start,
-                self.lower_limit,
-                self.upper_limit,
-                size=n_walkers,
-            )
-
-        pool, logl_function = self._pool_and_logl(mpi=mpi, threadCount=threadCount)
-
-        if backend_filename is not None:
-            backend = emcee.backends.HDFBackend(
-                backend_filename, name="lenstronomy_mcmc_emcee"
-            )
-            if pool.is_master():
-                print(
-                    "Warning: All samples (including burn-in) will be saved in backup file '{}'.".format(
-                        backend_filename
-                    )
-                )
-            if start_from_backend:
-                initpos = None
-                n_run_eff = n_run
-            else:
-                n_run_eff = n_burn + n_run
-                backend.reset(n_walkers, num_param)
-                if pool.is_master():
-                    print(
-                        "Warning: backup file '{}' has been reset!".format(
-                            backend_filename
-                        )
-                    )
-        else:
-            backend = None
-            n_run_eff = n_burn + n_run
-
-        time_start = time.time()
-
-        sampler = emcee.EnsembleSampler(
-            n_walkers, num_param, logl_function, pool=pool, backend=backend
-        )
-
-        sampler.run_mcmc(initpos, n_run_eff, progress=progress)
-        flat_samples = sampler.get_chain(discard=n_burn, thin=1, flat=True)
-        dist = sampler.get_log_prob(flat=True, discard=n_burn, thin=1)
-        if pool.is_master():
-            print("Computing the MCMC...")
-            print("Number of walkers = ", n_walkers)
-            print("Burn-in iterations: ", n_burn)
-            print("Sampling iterations (in current run):", n_run_eff)
-            time_end = time.time()
-            print(time_end - time_start, "time taken for MCMC sampling")
-        return flat_samples, dist
+        pass
 
     def mcmc_zeus(
         self,
@@ -304,133 +167,7 @@ class Sampler(object):
         :return: samples, ln likelihood value of samples
         :rtype: numpy 2d array, numpy 1d array
         """
-        import zeus
-
-        print("Using zeus to perform the MCMC.")
-
-        num_param, _ = self.chain.param.num_param()
-
-        # zeus kwargs; checks the dict for the key and if not present returns the given value
-        moves = kwargs_zeus.get("moves")
-        tune = kwargs_zeus.get("tune", True)
-        tolerance = kwargs_zeus.get("tolerance", 0.05)
-        patience = kwargs_zeus.get("patience", 5)
-        maxsteps = kwargs_zeus.get("maxsteps", 10000)
-        mu = kwargs_zeus.get("mu", 1.0)
-        maxiter = kwargs_zeus.get("maxiter", 10000)
-        pool = kwargs_zeus.get("pool", None)
-        vectorize = kwargs_zeus.get("vectorize", False)
-        blobs_dtype = kwargs_zeus.get("blobs_dtype")
-        verbose = kwargs_zeus.get("verbose", True)
-        check_walkers = kwargs_zeus.get("check_walkers", True)
-        shuffle_ensemble = kwargs_zeus.get("shuffle_ensemble", True)
-        light_mode = kwargs_zeus.get("light_mode", False)
-
-        # kwargs specifically for the callbacks
-        autocorrelation_callback = kwargs_zeus.get("autocorrelation_callback", False)
-        ncheck = kwargs_zeus.get("ncheck", 1)
-        dact = kwargs_zeus.get("dact", 0.01)
-        nact = kwargs_zeus.get("nact", 50)
-        discard = kwargs_zeus.get("discard", 0.5)
-        trigger = kwargs_zeus.get("trigger", True)
-        method = kwargs_zeus.get("method", "mk")
-        splitr_callback = kwargs_zeus.get("splitr_callback", False)
-        epsilon = kwargs_zeus.get("epsilon", 0.01)
-        nsplits = kwargs_zeus.get("nsplits", 2)
-        miniter_callback = kwargs_zeus.get("miniter_callback", False)
-        nmin = kwargs_zeus.get("nmin", 1000)
-
-        if initpos is None:
-            initpos = sampling_util.sample_ball_truncated(
-                mean_start,
-                sigma_start,
-                self.lower_limit,
-                self.upper_limit,
-                size=n_walkers,
-            )
-
-        n_run_eff = n_burn + n_run
-
-        callback_list = []
-
-        if backend_filename is not None:
-            backend = zeus.callbacks.SaveProgressCallback(
-                filename=backend_filename, ncheck=ncheck
-            )
-            callback_list.append(backend)
-        else:
-            pass
-
-        if autocorrelation_callback == True:
-            autocorrelation = zeus.callbacks.AutocorrelationCallback(
-                ncheck=ncheck,
-                dact=dact,
-                nact=nact,
-                discard=discard,
-                trigger=trigger,
-                method=method,
-            )
-            callback_list.append(autocorrelation)
-        else:
-            pass
-
-        if splitr_callback == True:
-            splitr = zeus.callbacks.SplitRCallback(
-                ncheck=ncheck,
-                epsilon=epsilon,
-                nsplits=nsplits,
-                discard=discard,
-                trigger=trigger,
-            )
-            callback_list.append(splitr)
-        else:
-            pass
-
-        if miniter_callback == True:
-            miniter = zeus.callbacks.MinIterCallback(nmin=nmin)
-            callback_list.append(miniter)
-        else:
-            pass
-
-        pool, logl_function = self._pool_and_logl(mpi=mpi, threadCount=threadCount)
-
-        sampler = zeus.EnsembleSampler(
-            nwalkers=n_walkers,
-            ndim=num_param,
-            logprob_fn=logl_function,
-            moves=moves,
-            tune=tune,
-            tolerance=tolerance,
-            patience=patience,
-            maxsteps=maxsteps,
-            mu=mu,
-            maxiter=maxiter,
-            pool=pool,
-            vectorize=vectorize,
-            blobs_dtype=blobs_dtype,
-            verbose=verbose,
-            check_walkers=check_walkers,
-            shuffle_ensemble=shuffle_ensemble,
-            light_mode=light_mode,
-        )
-
-        sampler.run_mcmc(initpos, n_run_eff, progress=progress, callbacks=callback_list)
-
-        flat_samples = sampler.get_chain(flat=True, thin=1, discard=n_burn)
-
-        dist = sampler.get_log_prob(flat=True, thin=1, discard=n_burn)
-
-        return flat_samples, dist
+        pass
 
     def _print_result(self, result):
-        kwargs_return = self.chain.param.args2kwargs(result)
-        print(
-            self.chain.effective_num_data_points(**kwargs_return),
-            "effective number of data points",
-        )
-        print(kwargs_return.get("kwargs_lens", None), "lens result")
-        print(kwargs_return.get("kwargs_source", None), "source result")
-        print(kwargs_return.get("kwargs_lens_light", None), "lens light result")
-        print(kwargs_return.get("kwargs_ps", None), "point source result")
-        print(kwargs_return.get("kwargs_tracer_source", None), "tracer source result")
-        print(kwargs_return.get("kwargs_special", None), "special param result")
+        pass

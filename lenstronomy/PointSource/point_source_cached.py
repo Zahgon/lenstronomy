@@ -31,7 +31,7 @@ class PointSourceCached(object):
         self._save_cache = save_bool
 
     def update_lens_model(self, lens_model_class):
-        self._model.update_lens_model(lens_model_class)
+        pass
 
     def image_position(
         self,
@@ -141,4 +141,4 @@ class PointSourceCached(object):
             positions are defined in image plane and have to be ray-traced back
         :return: brightness amplitude (as numpy array)
         """
-        return self._model.source_amplitude(kwargs_ps, kwargs_lens=kwargs_lens)
+        pass

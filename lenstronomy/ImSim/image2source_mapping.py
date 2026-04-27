@@ -158,25 +158,25 @@ class Image2SourceMapping(object):
     def T_ij_start_list(self):
         """List of transverse distances from the observer to the start of the source
         plane."""
-        return self._T_ij_start_list
+        pass
 
     @T_ij_start_list.setter
     def T_ij_start_list(self, T_ij_start_list):
         """List of transverse distances from the observer to the start of the source
         plane."""
-        self._T_ij_start_list = T_ij_start_list
+        pass
 
     @property
     def T_ij_end_list(self):
         """List of transverse distances from the observer to the end of the source
         plane."""
-        return self._T_ij_end_list
+        pass
 
     @T_ij_end_list.setter
     def T_ij_end_list(self, T_ij_end_list):
         """List of transverse distances from the observer to the end of the source
         plane."""
-        self._T_ij_end_list = T_ij_end_list
+        pass
 
     def image2source(self, x, y, kwargs_lens, index_source, kwargs_special=None):
         """
@@ -387,9 +387,7 @@ class Image2SourceMapping(object):
         :param redshift_list: list of redshifts
         :return: indexes in ascending order to be evaluated (from z=0 to z=z_source)
         """
-        redshift_list = np.array(redshift_list)
-        sort_index = np.argsort(redshift_list)
-        return sort_index
+        pass
 
     def _re_order_split(self, response, n_list):
         """Reshuffles the response array in order of the function definition.

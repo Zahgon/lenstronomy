@@ -75,8 +75,7 @@ class PowerLawParamManager(object):
         Note that this requires a specific ordering of lens_model_list
         :return:
         """
-
-        return 2
+        pass
 
     def bounds(self, re_optimize, scale=1.0):
         """Sets the low/high parameter bounds for the particle swarm optimization.
@@ -88,35 +87,7 @@ class PowerLawParamManager(object):
         :param scale: scales the size of the uncertainty window
         :return:
         """
-
-        args = self.kwargs_to_args(self.kwargs_lens)
-
-        if re_optimize:
-            thetaE_shift = 0.005
-            center_shift = 0.025
-            e_shift = 0.05
-            g_shift = 0.01
-
-        else:
-            thetaE_shift = 0.1
-            center_shift = 0.05
-            e_shift = 0.1
-            g_shift = 0.025
-
-        shifts = np.array(
-            [
-                thetaE_shift,
-                center_shift,
-                center_shift,
-                e_shift,
-                e_shift,
-                g_shift,
-                g_shift,
-            ]
-        )
-        low = np.array(args) - shifts * scale
-        high = np.array(args) + shifts * scale
-        return low, high
+        pass
 
     @staticmethod
     def kwargs_to_args(kwargs):
@@ -125,17 +96,7 @@ class PowerLawParamManager(object):
         :param kwargs: keyword arguments corresponding to the lens model parameters being optimized
         :return: array of lens model parameters
         """
-
-        thetaE = kwargs[0]["theta_E"]
-        center_x = kwargs[0]["center_x"]
-        center_y = kwargs[0]["center_y"]
-        e1 = kwargs[0]["e1"]
-        e2 = kwargs[0]["e2"]
-        g1 = kwargs[1]["gamma1"]
-        g2 = kwargs[1]["gamma2"]
-
-        args = (thetaE, center_x, center_y, e1, e2, g1, g2)
-        return args
+        pass
 
 
 class PowerLawFreeShear(PowerLawParamManager):
@@ -230,8 +191,7 @@ class PowerLawFreeShearMultipole(PowerLawParamManager):
         Note that this requires a specific ordering of lens_model_list
         :return:
         """
-
-        return 3
+        pass
 
     def args_to_kwargs(self, args):
         thetaE, center_x, center_y, e1, e2, g1, g2 = args
@@ -281,8 +241,7 @@ class PowerLawFixedShearMultipole(PowerLawFixedShear):
         Note that this requires a specific ordering of lens_model_list
         :return:
         """
-
-        return 3
+        pass
 
     def args_to_kwargs(self, args):
         thetaE, center_x, center_y, e1, e2, g1, g2 = args

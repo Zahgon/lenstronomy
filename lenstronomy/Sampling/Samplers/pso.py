@@ -87,9 +87,7 @@ class ParticleSwarmOptimizer(object):
         :return: `None`
         :rtype:
         """
-        self.global_best.position = [p for p in position]
-        self.global_best.velocity = [v for v in velocity]
-        self.global_best.fitness = fitness
+        pass
 
     def _init_swarm(self):
         """Initiate the swarm.
@@ -97,16 +95,7 @@ class ParticleSwarmOptimizer(object):
         :return:
         :rtype:
         """
-        swarm = []
-        for _ in range(self.particleCount):
-            swarm.append(
-                Particle(
-                    np.random.uniform(self.low, self.high, size=self.param_count),
-                    np.zeros(self.param_count),
-                )
-            )
-
-        return swarm
+        pass
 
     def sample(
         self,
@@ -133,74 +122,7 @@ class ParticleSwarmOptimizer(object):
         :param verbose: prints when it stopped
         :type verbose: boolean
         """
-
-        self._get_fitness(self.swarm)
-        i = 0
-        while True:
-            for particle in self.swarm:
-                if self.global_best.fitness < particle.fitness:
-                    self.global_best = particle.copy()
-                    # if(self.isMaster()):
-                    # print("new global best found %i %s"%(i,
-                    # self.global_best.__str__()))
-
-                if particle.fitness > particle.personal_best.fitness:
-                    particle.update_personal_best()
-
-            if i >= max_iter:
-                if self.is_master():
-                    if verbose:
-                        print("Max iteration reached! Stopping.")
-                return
-
-            if self._converged(i, p=p, m=m, n=n):
-                if self.is_master():
-                    if verbose:
-                        print("Converged after {} iterations!".format(i))
-                        print(
-                            "Best fit found: ",
-                            self.global_best.fitness,
-                            self.global_best.position,
-                        )
-                return
-
-            if early_stop_tolerance is not None:
-                if self._acceptable_convergence(early_stop_tolerance):
-                    return
-
-            for particle in self.swarm:
-                w = 0.5 + np.random.uniform(0, 1, size=self.param_count) / 2
-                # w=0.72
-                part_vel = w * np.array(particle.velocity)
-                cog_vel = (
-                    c1
-                    * np.random.uniform(0, 1, size=self.param_count)
-                    * (
-                        np.array(particle.personal_best.position)
-                        - np.array(particle.position)
-                    )
-                )
-                soc_vel = (
-                    c2
-                    * np.random.uniform(0, 1, size=self.param_count)
-                    * (
-                        np.array(self.global_best.position)
-                        - np.array(particle.position)
-                    )
-                )
-                particle.velocity = (part_vel + cog_vel + soc_vel).tolist()
-                particle.position = (
-                    np.array(particle.position) + np.array(particle.velocity)
-                ).tolist()
-
-            self._get_fitness(self.swarm)
-
-            swarm = []
-            for particle in self.swarm:
-                swarm.append(particle.copy())
-            yield swarm
-
-            i += 1
+        pass
 
     def optimize(
         self,
@@ -225,28 +147,7 @@ class ParticleSwarmOptimizer(object):
          vector and norm of the global best
         :param early_stop_tolerance: will terminate at the given value (should be specified as a chi^2)
         """
-        log_likelihood_list = []
-        vel_list = []
-        pos_list = []
-
-        num_iter = 0
-        if verbose:
-            disable_tqdm = False
-        else:
-            disable_tqdm = True
-        with tqdm(total=max_iter, disable=disable_tqdm) as pbar:
-            for _ in self.sample(
-                max_iter, c1, c2, p, m, n, early_stop_tolerance, verbose
-            ):
-                log_likelihood_list.append(self.global_best.fitness)
-                vel_list.append(self.global_best.velocity)
-                pos_list.append(self.global_best.position)
-                num_iter += 1
-
-                if verbose and self.is_master():
-                    pbar.update(1)
-
-        return self.global_best.position, [log_likelihood_list, pos_list, vel_list]
+        pass
 
     def _get_fitness(self, swarm):
         """Set fitness (probability) of the particles in swarm.
@@ -256,16 +157,7 @@ class ParticleSwarmOptimizer(object):
         :return:
         :rtype:
         """
-        position = [particle.position for particle in swarm]
-        if self.pool is None:
-            map_func = map
-        else:
-            map_func = self.pool.map
-        ln_probability = list(map_func(self.func, position))
-
-        for i, particle in enumerate(swarm):
-            particle.fitness = ln_probability[i]
-            particle.position = position[i]
+        pass
 
     def _converged(self, it, p, m, n):
         """Check for convergence.
@@ -281,14 +173,7 @@ class ParticleSwarmOptimizer(object):
         :return:
         :rtype:
         """
-        #        test = self._converged_space2(p=p)
-        #        print(test)
-        fit = self._converged_fit(it=it, p=p, m=m)
-        if fit:
-            space = self._converged_space(it=it, p=p, m=n)
-            return space
-        else:
-            return False
+        pass
 
     def _converged_fit(self, it, p, m):
         """
@@ -302,13 +187,7 @@ class ParticleSwarmOptimizer(object):
         :return:
         :rtype:
         """
-        best_sort = np.sort(
-            [particle.personal_best.fitness for particle in self.swarm]
-        )[::-1]
-        mean_fit = np.mean(best_sort[1 : int(math.floor(self.particleCount * p))])
-        # print( "best %f, mean_fit %f, ration %f"%( self.global_best[0],
-        # mean_fit, abs((self.global_best[0]-mean_fit))))
-        return abs(self.global_best.fitness - mean_fit) < m
+        pass
 
     def _converged_space(self, it, p, m):
         """
@@ -322,18 +201,7 @@ class ParticleSwarmOptimizer(object):
         :return:
         :rtype:
         """
-        sorted_swarm = [particle for particle in self.swarm]
-        sorted_swarm.sort()
-        best_of_best = sorted_swarm[0 : int(floor(self.particleCount * p))]
-
-        diffs = []
-        for particle in best_of_best:
-            diffs.append(
-                np.array(self.global_best.position) - np.array(particle.position)
-            )
-
-        max_norm = max(list(map(np.linalg.norm, diffs)))
-        return abs(max_norm) < m
+        pass
 
     def _converged_space2(self, p):
         """
@@ -343,18 +211,7 @@ class ParticleSwarmOptimizer(object):
         :return:
         :rtype:
         """
-        # Andres N. Ruiz et al.
-        sorted_swarm = [particle for particle in self.swarm]
-        sorted_swarm.sort()
-        best_of_best = sorted_swarm[0 : int(floor(self.particleCount * p))]
-
-        positions = [particle.position for particle in best_of_best]
-        means = np.mean(positions, axis=0)
-        delta = np.mean(
-            (means - np.array(self.global_best.position))
-            / np.array(self.global_best.position)
-        )
-        return np.log10(delta) < -3.0
+        pass
 
     def is_master(self):
         """Check if the current processor is the master.
@@ -368,12 +225,7 @@ class ParticleSwarmOptimizer(object):
             return self.pool.is_master()
 
     def _acceptable_convergence(self, chi_square_tolerance):
-        chi_square = -2 * self.global_best.fitness
-
-        if np.min(chi_square) < chi_square_tolerance:
-            return True
-        else:
-            return False
+        pass
 
 
 class Particle(object):
@@ -405,22 +257,16 @@ class Particle(object):
         :return:
         :rtype:
         """
-        if self._personal_best is None:
-            return self
-        else:
-            return self._personal_best
+        pass
 
     @classmethod
     def create(cls, param_count):
         """Creates a new particle without position, velocity and -inf as fitness."""
-
-        return Particle(
-            np.array([[]] * param_count), np.array([[]] * param_count), -np.inf
-        )
+        pass
 
     def update_personal_best(self):
         """Sets the current particle representation as personal best."""
-        self._personal_best = self.copy()
+        pass
 
     def copy(self):
         """Creates a copy of itself."""

@@ -15,14 +15,14 @@ export, __all__ = exporter()
 def unit2uniform(x, vmin, vmax):
     """Mapping from uniform distribution on parameter space to uniform distribution on
     unit hypercube."""
-    return vmin + (vmax - vmin) * x
+    pass
 
 
 @export
 def uniform2unit(theta, vmin, vmax):
     """Mapping from uniform distribution on unit hypercube to uniform distribution on
     parameter space."""
-    return (theta - vmin) / (vmax - vmin)
+    pass
 
 
 @export
@@ -37,14 +37,7 @@ def cube2args_uniform(cube, lowers, uppers, num_dims, copy=False):
     :param copy: If False, this function modifies 'cube' in-place. Default to False.
     :return: hypercube mapped to parameters space
     """
-    if copy:
-        cube_ = cube
-        cube = np.zeros_like(cube_)
-    for i in range(num_dims):
-        val = cube_[i] if copy else cube[i]
-        low, upp = lowers[i], uppers[i]
-        cube[i] = unit2uniform(val, low, upp)
-    return cube
+    pass
 
 
 @export
@@ -61,26 +54,12 @@ def cube2args_gaussian(cube, lowers, uppers, means, sigmas, num_dims, copy=False
     :param copy: If False, this function modifies 'cube' in-place. Default to False.
     :return: hypercube mapped to parameters space
     """
-    if copy:
-        cube_ = cube
-        cube = np.zeros_like(cube_)
-    a, b = (np.array(lowers) - means) / sigmas, (np.array(uppers) - means) / sigmas
-    cube[:] = stats.truncnorm.ppf(
-        cube_ if copy else cube, a=a, b=b, loc=means, scale=sigmas
-    )
-    return cube
+    pass
 
 
 @export
 def scale_limits(lowers, uppers, scale):
-    if not isinstance(lowers, np.ndarray):
-        lowers = np.asarray(lowers)
-        uppers = np.asarray(uppers)
-    mid_points = (lowers + uppers) / 2.0
-    widths_scaled = (uppers - lowers) * scale
-    lowers_scaled = mid_points - widths_scaled / 2.0
-    uppers_scaled = mid_points + widths_scaled / 2.0
-    return lowers_scaled, uppers_scaled
+    pass
 
 
 @export
@@ -94,25 +73,7 @@ def sample_ball(p0, std, size=1, dist="uniform"):
     :param dist: string, specifies the distribution being sampled, supports 'uniform'
         and 'normal'
     """
-    assert len(p0) == len(std)
-    if dist == "uniform":
-        return np.vstack(
-            [
-                p0 + std * np.random.uniform(low=-1, high=1, size=len(p0))
-                for i in range(size)
-            ]
-        )
-    elif dist == "normal":
-        return np.vstack(
-            [
-                p0 + std * np.random.normal(loc=0, scale=1, size=len(p0))
-                for i in range(size)
-            ]
-        )
-    else:
-        raise ValueError(
-            'distribution %s not supported. Chose among "uniform" or "normal".' % dist
-        )
+    pass
 
 
 @export
@@ -128,8 +89,4 @@ def sample_ball_truncated(mean, sigma, lower_limit, upper_limit, size):
     :return: realization of truncated normal distribution with shape (size,
         dim(parameters))
     """
-    a, b = (lower_limit - mean) / sigma, (upper_limit - mean) / sigma
-    draws = np.vstack(
-        [mean + sigma * stats.truncnorm.rvs(a, b, size=len(a)) for i in range(size)]
-    )
-    return draws
+    pass

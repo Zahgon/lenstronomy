@@ -58,11 +58,7 @@ class AdaptiveGrid(Coordinates1D):
 
         :return: 1d array of all coordinates being evaluated to perform the image computation
         """
-        ra_low, dec_low = self._x_low_res, self._y_low_res
-        ra_high, dec_high = self._high_res_coordinates
-        ra_joint = np.append(ra_low, ra_high)
-        dec_joint = np.append(dec_low, dec_high)
-        return ra_joint, dec_joint
+        pass
 
     def flux_array2image_low_high(self, flux_array, high_res_return=True):
         """
@@ -87,9 +83,7 @@ class AdaptiveGrid(Coordinates1D):
 
         :return: 1d arrays of subpixel grid coordinates
         """
-        if not hasattr(self, "_x_sub_grid"):
-            self._subpixel_coordinates()
-        return self._x_high_res, self._y_high_res
+        pass
 
     def _merge_low_high_res(self, low_res_values, supersampled_values):
         """Adds/overwrites the supersampled values on the image.
@@ -132,34 +126,7 @@ class AdaptiveGrid(Coordinates1D):
 
         :return: 1d arrays of subpixel grid coordinates
         """
-        x_grid_select = self._x_grid[self._high_res_indexes1d]
-        y_grid_select = self._y_grid[self._high_res_indexes1d]
-        x_sub_grid = np.zeros(len(x_grid_select) * self._num_sub)
-        y_sub_grid = np.zeros(len(x_grid_select) * self._num_sub)
-        count = 0
-        for i in range(self._supersampling_factor):
-            for j in range(self._supersampling_factor):
-                x_ij = (
-                    1.0 / self._supersampling_factor / 2.0
-                    + j / float(self._supersampling_factor)
-                    - 1.0 / 2
-                )
-                y_ij = (
-                    1.0 / self._supersampling_factor / 2.0
-                    + i / float(self._supersampling_factor)
-                    - 1.0 / 2
-                )
-                delta_ra, delta_dec = self.map_pix2coord(x_ij, y_ij)
-                delta_ra0, delta_dec_0 = self.map_pix2coord(0, 0)
-                x_sub_grid[count :: self._num_sub] = (
-                    x_grid_select + delta_ra - delta_ra0
-                )
-                y_sub_grid[count :: self._num_sub] = (
-                    y_grid_select + delta_dec - delta_dec_0
-                )
-                count += 1
-        self._x_high_res = x_sub_grid
-        self._y_high_res = y_sub_grid
+        pass
 
     def _average_subgrid(self, subgrid_values):
         """Averages the values over a pixel.
@@ -229,7 +196,7 @@ class RegularGrid(Coordinates1D):
 
         :return: 1d array of all coordinates being evaluated to perform the image computation
         """
-        return self._ra_subgrid, self._dec_subgrid
+        pass
 
     @property
     def grid_points_spacing(self):
@@ -237,7 +204,7 @@ class RegularGrid(Coordinates1D):
 
         :return: sqrt(pixel_area)/supersampling_factor.
         """
-        return self.pixel_width / self._supersampling_factor
+        pass
 
     @property
     def num_grid_points_axes(self):
@@ -246,17 +213,14 @@ class RegularGrid(Coordinates1D):
         :return: number of pixels per axis, nx*supersampling_factor
             ny*supersampling_factor
         """
-        return (
-            self._nx * self._supersampling_factor,
-            self._ny * self._supersampling_factor,
-        )
+        pass
 
     @property
     def supersampling_factor(self):
         """
         :return: factor (per axis) of super-sampling relative to a pixel
         """
-        return self._supersampling_factor
+        pass
 
     def flux_array2image_low_high(self, flux_array, **kwargs):
         """
@@ -283,11 +247,7 @@ class RegularGrid(Coordinates1D):
         :param subgrid_res: subgrid resolution
         :return: 1d array of equivalent mask in subgrid resolution
         """
-        idex_sub = np.repeat(idex_mask, subgrid_res, axis=0)
-        idex_sub = util.array2image(idex_sub, nx=nx, ny=ny * subgrid_res)
-        idex_sub = np.repeat(idex_sub, subgrid_res, axis=0)
-        idex_sub = util.image2array(idex_sub)
-        return idex_sub
+        pass
 
     def _array2image(self, array):
         """Maps a 1d array into a (nx, ny) 2d grid with array populating the idex_mask

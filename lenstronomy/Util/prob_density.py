@@ -23,8 +23,7 @@ class SkewGaussian(object):
         :param a:
         :return:
         """
-        t = (x - e) / w
-        return 2.0 / w * stats.norm.pdf(t) * stats.norm.cdf(a * t)
+        pass
 
     def pdf_skew(self, x, mu, sigma, skw):
         """Function with different parameterisation.
@@ -35,11 +34,7 @@ class SkewGaussian(object):
         :param skw: skewness
         :return:
         """
-        if skw >= 1 or skw <= -1:
-            raise ValueError("skewness %s out of range" % skw)
-        e, w, a = self.map_mu_sigma_skw(mu, sigma, skw)
-        pdf = self.pdf(x, e, w, a)
-        return pdf
+        pass
 
     def _delta_skw(self, skw):
         """
@@ -47,9 +42,7 @@ class SkewGaussian(object):
         :param skw: skewness parameter
         :return: delta
         """
-        skw_23 = np.abs(skw) ** (2.0 / 3)
-        delta2 = skw_23 * np.pi / 2 / (skw_23 + ((4 - np.pi) / 2) ** (2.0 / 3))
-        return np.sqrt(delta2) * skw / np.abs(skw)
+        pass
 
     def _alpha_delta(self, delta):
         """
@@ -57,7 +50,7 @@ class SkewGaussian(object):
         :param delta: delta parameter
         :return: alpha (a)
         """
-        return delta / np.sqrt(1 - delta**2)
+        pass
 
     def _w_sigma_delta(self, sigma, delta):
         """Invert variance.
@@ -66,10 +59,7 @@ class SkewGaussian(object):
         :param delta:
         :return: w parameter
         """
-        sigma2 = sigma**2
-        w2 = sigma2 / (1 - 2 * delta**2 / np.pi)
-        w = np.sqrt(w2)
-        return w
+        pass
 
     def _e_mu_w_delta(self, mu, w, delta):
         """
@@ -79,8 +69,7 @@ class SkewGaussian(object):
         :param delta:
         :return: epsilon (e)
         """
-        e = mu - w * delta * np.sqrt(2 / np.pi)
-        return e
+        pass
 
     def map_mu_sigma_skw(self, mu, sigma, skw):
         """Map to parameters e, w, a.
@@ -90,11 +79,7 @@ class SkewGaussian(object):
         :param skw: skewness
         :return: e, w, a
         """
-        delta = self._delta_skw(skw)
-        a = self._alpha_delta(delta)
-        w = self._w_sigma_delta(sigma, delta)
-        e = self._e_mu_w_delta(mu, w, delta)
-        return e, w, a
+        pass
 
 
 @export
@@ -129,37 +114,4 @@ def compute_lower_upper_errors(sample, num_sigma=1):
     :param num_sigma: integer, number of sigmas to be returned
     :return: median, lower_sigma, upper_sigma
     """
-    if num_sigma > 3:
-        raise ValueError(
-            "Number of sigma-constraints restricted to three. %s not valid" % num_sigma
-        )
-    num = len(sample)
-    num_threshold1 = int(round((num - 1) * 0.841345))
-    num_threshold2 = int(round((num - 1) * 0.977249868))
-    num_threshold3 = int(round((num - 1) * 0.998650102))
-
-    median = np.median(sample)
-    sorted_sample = np.sort(sample)
-    if num_sigma > 0:
-        upper_sigma1 = sorted_sample[num_threshold1 - 1]
-        lower_sigma1 = sorted_sample[num - num_threshold1 - 1]
-    else:
-        return median, [[]]
-    if num_sigma > 1:
-        upper_sigma2 = sorted_sample[num_threshold2 - 1]
-        lower_sigma2 = sorted_sample[num - num_threshold2 - 1]
-    else:
-        return median, [[median - lower_sigma1, upper_sigma1 - median]]
-    if num_sigma > 2:
-        upper_sigma3 = sorted_sample[num_threshold3 - 1]
-        lower_sigma3 = sorted_sample[num - num_threshold3 - 1]
-        return median, [
-            [median - lower_sigma1, upper_sigma1 - median],
-            [median - lower_sigma2, upper_sigma2 - median],
-            [median - lower_sigma3, upper_sigma3 - median],
-        ]
-    else:
-        return median, [
-            [median - lower_sigma1, upper_sigma1 - median],
-            [median - lower_sigma2, upper_sigma2 - median],
-        ]
+    pass

@@ -274,7 +274,7 @@ class LensModel(object):
         :return: None or raise ValueError with error message of what parameter is not
             supported.
         """
-        self.lens_model.check_parameters(kwargs_list)
+        pass
 
     def ray_shooting(self, x, y, kwargs, k=None):
         """Maps image to source position (inverse deflection)
@@ -476,10 +476,7 @@ class LensModel(object):
          cross or a square of points around (x, y)
         :return: curl at position (x, y)
         """
-        f_xx, f_xy, f_yx, f_yy = self.hessian(
-            x, y, kwargs, k=k, diff=diff, diff_method=diff_method
-        )
-        return f_xy - f_yx
+        pass
 
     def gamma(self, x, y, kwargs, k=None, diff=None, diff_method="square"):
         """
@@ -549,32 +546,7 @@ class LensModel(object):
             expression for the Hessian available
         :return: f_xxx, f_xxy, f_xyy, f_yyy
         """
-        if hessian_diff is not True:
-            hessian_diff = None
-        else:
-            hessian_diff = (
-                diff / 4
-            )  # make sure the Hessian differential is computed at smaller scales than
-            # the Flexion differential
-        f_xx_dx, f_xy_dx, f_yx_dx, f_yy_dx = self.hessian(
-            x + diff / 2, y, kwargs, k=k, diff=hessian_diff
-        )
-        f_xx_dy, f_xy_dy, f_yx_dy, f_yy_dy = self.hessian(
-            x, y + diff / 2, kwargs, k=k, diff=hessian_diff
-        )
-
-        f_xx_dx_, f_xy_dx_, f_yx_dx_, f_yy_dx_ = self.hessian(
-            x - diff / 2, y, kwargs, k=k, diff=hessian_diff
-        )
-        f_xx_dy_, f_xy_dy_, f_yx_dy_, f_yy_dy_ = self.hessian(
-            x, y - diff / 2, kwargs, k=k, diff=hessian_diff
-        )
-
-        f_xxx = (f_xx_dx - f_xx_dx_) / diff
-        f_xxy = (f_xx_dy - f_xx_dy_) / diff
-        f_xyy = (f_xy_dy - f_xy_dy_) / diff
-        f_yyy = (f_yy_dy - f_yy_dy_) / diff
-        return f_xxx, f_xxy, f_xyy, f_yyy
+        pass
 
     def set_static(self, kwargs):
         """Set this instance to a static lens model. This can improve the speed in
@@ -774,13 +746,4 @@ class LensModel(object):
         :param diff: numerical differential step (float)
         :return: f_xx, f_xy, f_yx, f_yy
         """
-        if self.multi_plane is False:
-            raise ValueError("Hessian z1z2 need to be compute in multi-plane mode")
-        if z1 >= z2:
-            raise ValueError("z1 needs to be smaller than z2")
-
-        f_xx, f_xy, f_yx, f_yy = self.lens_model.hessian_z1z2(
-            z1, z2, theta_x, theta_y, kwargs_lens, diff=diff
-        )
-
-        return f_xx, f_xy, f_yx, f_yy
+        pass

@@ -198,8 +198,4 @@ class SynthesisProfile(LensProfileBase):
 
         Still not guaranteed to prevent overfitting
         """
-        num_comp = len(self.kwargs_list)
-        if num_comp >= self.lin_fit_hyperparams["num_r_evals"]:
-            raise ValueError(
-                "There must be more num_r_evals than components or the profile will be overfit"
-            )
+        pass

@@ -209,18 +209,7 @@ class Gaussian(LensProfileBase):
         :param amp: 3d amplitude of Gaussian
         :param sigma: standard deviation of Gaussian
         """
-        sigma_x, sigma_y = sigma, sigma
-        A = amp / (2 * np.pi * sigma_x * sigma_y)
-        c = 1.0 / (2 * sigma_x * sigma_y)
-        result = (
-            1.0
-            / (2 * c)
-            * (
-                -R * np.exp(-c * R**2)
-                + scipy.special.erf(np.sqrt(c) * R) * np.sqrt(np.pi / (4 * c))
-            )
-        )
-        return result * A * 4 * np.pi
+        pass
 
     def mass_3d_lens(self, R, amp, sigma):
         """Mass enclosed within a 3D sphere of projected radius R given a lens
@@ -231,9 +220,7 @@ class Gaussian(LensProfileBase):
         :param amp: 2d amplitude of Gaussian
         :param sigma: standard deviation of Gaussian
         """
-        sigma_x, sigma_y = sigma, sigma
-        amp_density = self._amp2d_to_3d(amp, sigma_x, sigma_y)
-        return self.mass_3d(R, amp_density, sigma)
+        pass
 
     @staticmethod
     def _amp3d_to_2d(amp, sigma_x, sigma_y):

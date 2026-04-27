@@ -61,7 +61,7 @@ class LightParam(object):
 
     @property
     def param_name_list(self):
-        return self._param_name_list
+        pass
 
     def get_params(self, args, i):
         """
@@ -133,72 +133,7 @@ class LightParam(object):
          fixed ones)
         :return: list of floats corresponding to the free parameters
         """
-        args = []
-        for k, model in enumerate(self.model_list):
-            kwargs = kwargs_list[k]
-            kwargs_fixed = self.kwargs_fixed[k]
-            param_names = self._param_name_list[k]
-            for name in param_names:
-                if name not in kwargs_fixed:
-                    if (
-                        model in ["SHAPELETS", "SHAPELETS_POLAR", "SHAPELETS_POLAR_EXP"]
-                        and name == "amp"
-                    ):
-                        n_max = kwargs_fixed.get("n_max", kwargs.get("n_max"))
-                        if model in ["SHAPELETS_POLAR_EXP"]:
-                            num_param = int((n_max + 1) ** 2)
-                        else:
-                            num_param = int((n_max + 1) * (n_max + 2) / 2)
-                        for i in range(num_param):
-                            args.append(kwargs[name][i])
-                    elif (
-                        model in ["SLIT_STARLETS", "SLIT_STARLETS_GEN2"]
-                        and name == "amp"
-                    ):
-                        if "n_scales" in kwargs_fixed:
-                            n_scales = kwargs_fixed["n_scales"]
-                        else:
-                            raise ValueError(
-                                "'n_scales' for SLIT_STARLETS not found in kwargs_fixed"
-                            )
-                        if "n_pixels" in kwargs_fixed:
-                            n_pixels = kwargs_fixed["n_pixels"]
-                        else:
-                            raise ValueError(
-                                "'n_pixels' for SLIT_STARLETS not found in kwargs_fixed"
-                            )
-                        num_param = n_scales * n_pixels
-                        for i in range(num_param):
-                            args.append(kwargs[name][i])
-                    elif model in ["SLIT_STARLETS", "SLIT_STARLETS_GEN2"] and name in [
-                        "n_scales",
-                        "n_pixels",
-                        "scale",
-                        "center_x",
-                        "center_y",
-                    ]:
-                        raise ValueError(
-                            "'{}' must be a fixed keyword argument for STARLETS-like models".format(
-                                name
-                            )
-                        )
-                    elif (
-                        model in ["MULTI_GAUSSIAN", "MULTI_GAUSSIAN_ELLIPSE"]
-                        and name == "amp"
-                    ):
-                        num_param = len(kwargs["sigma"])
-                        for i in range(num_param):
-                            args.append(kwargs[name][i])
-                    elif (
-                        model in ["MULTI_GAUSSIAN", "MULTI_GAUSSIAN_ELLIPSE"]
-                        and name == "sigma"
-                    ):
-                        raise ValueError(
-                            "'sigma' must be a fixed keyword argument for MULTI_GAUSSIAN"
-                        )
-                    else:
-                        args.append(kwargs[name])
-        return args
+        pass
 
     def num_param(self, latex_style=False):
         """
@@ -262,4 +197,4 @@ class LightParam(object):
         """
         :return: number of linear basis set coefficients
         """
-        return self._lightModel.num_param_linear(kwargs_list=self.kwargs_fixed)
+        pass

@@ -163,17 +163,12 @@ class CoredDensityExp(LensProfileBase):
         """Mass enclosed a 3d sphere or radius r :param kappa_0: central convergence of
         profile :param theta_c: core radius (in arcsec) :param R: radius in arcseconds
         :return: mass of soliton in angular units."""
-        integral_factor = np.sqrt(np.pi) * erf(R / theta_c) / 2 - R / theta_c * np.exp(
-            -((R / theta_c) ** 2)
-        )
-        m_3d = 2 * np.sqrt(np.pi) * kappa_0 * theta_c**2 * integral_factor
-        return m_3d
+        pass
 
     def mass_3d_lens(self, r, kappa_0, theta_c):
         """Mass enclosed a 3d sphere or radius r :param kappa_0: central convergence of
         profile :param theta_c: core radius (in arcsec) :return: mass."""
-        m_3d = self.mass_3d(r, kappa_0, theta_c)
-        return m_3d
+        pass
 
     def mass_2d(self, R, kappa_0, theta_c):
         """Mass enclosed a 2d sphere of radius r returns.

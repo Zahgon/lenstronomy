@@ -138,7 +138,7 @@ class GaussianEllipsePotential(LensProfileBase):
         :param e2:
         :return:
         """
-        return self.spherical.mass_3d(R, amp, sigma)
+        pass
 
     def mass_3d_lens(self, R, amp, sigma, e1, e2):
         """
@@ -150,7 +150,7 @@ class GaussianEllipsePotential(LensProfileBase):
         :param e2:
         :return:
         """
-        return self.spherical.mass_3d_lens(R, amp, sigma)
+        pass
 
     def mass_2d_lens(self, R, amp, sigma, e1, e2):
         """

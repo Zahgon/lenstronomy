@@ -41,10 +41,4 @@ class KDELikelihood(object):
         :param D_delta_t: model predicted time-delay distance
         :return: loglikelihood (log of KDE value)
         """
-        if self._kde_type == "scipy_gaussian":
-            density = self._PDF_kernel([D_d, D_delta_t])
-            logL = np.log(density)
-        else:
-            x = np.array([[D_d], [D_delta_t]])
-            logL = self._kde.score_samples(x.T)
-        return logL
+        pass

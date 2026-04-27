@@ -147,8 +147,7 @@ class SIE(LensProfileBase):
         :param rho0: density at angle=1
         :return: mass in angular units
         """
-        mass_3d = 4 * np.pi * rho0 * r
-        return mass_3d
+        pass
 
     def mass_3d_lens(self, r, theta_E, e1=0, e2=0):
         """Mass enclosed a 3d sphere or radius r given a lens parameterization with
@@ -158,8 +157,7 @@ class SIE(LensProfileBase):
         :param theta_E: Einstein radius
         :return: mass in angular units
         """
-        rho0 = self.theta2rho(theta_E)
-        return self.mass_3d(r, rho0)
+        pass
 
     def mass_2d(self, r, rho0, e1=0, e2=0):
         """Mass enclosed projected 2d sphere of radius r.
@@ -198,12 +196,7 @@ class SIE(LensProfileBase):
         :param center_y:
         :return:
         """
-        x_ = x - center_x
-        y_ = y - center_y
-        r = np.sqrt(x_**2 + y_**2)
-        mass_3d = self.mass_3d(r, rho0)
-        pot = mass_3d / r
-        return pot
+        pass
 
     def density_lens(self, r, theta_E, e1=0, e2=0):
         """Computes the density at 3d radius r given lens model parameterization. The

@@ -70,9 +70,7 @@ class Solver(object):
         :return: precision of Euclidean distances between the different rays arriving at
             the image positions
         """
-        source_x, source_y = self._lensModel.ray_shooting(image_x, image_y, kwargs_lens)
-        dist = np.sqrt((source_x - source_x[0]) ** 2 + (source_y - source_y[0]) ** 2)
-        return dist
+        pass
 
     def add_fixed_lens(self, kwargs_fixed_lens, kwargs_lens_init):
         """Returns kwargs that are kept fixed during run, depending on options.
@@ -83,7 +81,4 @@ class Solver(object):
         :return: updated kwargs_fixed_lens, added fixed parameters being added (and
             replaced later on) by the non-linear solver.
         """
-        kwargs_fixed_lens = self._solver.add_fixed_lens(
-            kwargs_fixed_lens, kwargs_lens_init
-        )
-        return kwargs_fixed_lens
+        pass

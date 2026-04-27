@@ -106,11 +106,7 @@ class TDCosmography(KinematicsAPI):
             ordered) in case of the lens equation solver
         :return: time delays at image positions for the fixed cosmology in units of days
         """
-        fermat_pot = self.fermat_potential(
-            kwargs_lens, kwargs_ps, original_ps_position=original_ps_position
-        )
-        time_delay = self._lens_cosmo.time_delay_units(fermat_pot, kappa_ext)
-        return time_delay
+        pass
 
     def fermat_potential(self, kwargs_lens, kwargs_ps, original_ps_position=False):
         """Fermat potential (negative sign means earlier arrival time)
@@ -173,18 +169,7 @@ class TDCosmography(KinematicsAPI):
         :param gamma: pre-computed power-law slope of mass profile
         :return: dimensionless velocity dispersion (see e.g. Birrer et al. 2016, 2019)
         """
-        sigma_v = self.velocity_dispersion(
-            kwargs_lens=kwargs_lens,
-            kwargs_lens_light=kwargs_lens_light,
-            kwargs_anisotropy=kwargs_anisotropy,
-            inclination=inclination,
-            r_eff=r_eff,
-            theta_E=theta_E,
-            gamma=gamma,
-        )
-        sigma_v *= 1000  # convert from [km/s] to  [m/s]
-        J = sigma_v**2 * self._lens_cosmo.dds / self._lens_cosmo.ds / const.c**2
-        return J
+        pass
 
     def velocity_dispersion_map_dimension_less(
         self,
@@ -217,20 +202,7 @@ class TDCosmography(KinematicsAPI):
             binned
         :return: dimensionless velocity dispersion (see e.g. Birrer et al. 2016, 2019)
         """
-        sigma_v_map = self.velocity_dispersion_map(
-            kwargs_lens=kwargs_lens,
-            kwargs_lens_light=kwargs_lens_light,
-            kwargs_anisotropy=kwargs_anisotropy,
-            inclination=inclination,
-            r_eff=r_eff,
-            theta_E=theta_E,
-            gamma=gamma,
-            supersampling_factor=supersampling_factor,
-            voronoi_bins=voronoi_bins,
-        )
-        sigma_v_map *= 1000  # convert from [km/s] to  [m/s]
-        J_map = sigma_v_map**2 * self._lens_cosmo.dds / self._lens_cosmo.ds / const.c**2
-        return J_map
+        pass
 
     @staticmethod
     def ddt_from_time_delay(
@@ -248,16 +220,7 @@ class TDCosmography(KinematicsAPI):
         :param kappa_d: external convergence form observer to lens
         :return: D_dt, time-delay distance
         """
-        D_dt_model = (
-            dt_measured
-            * const.day_s
-            * const.c
-            / const.Mpc
-            / d_fermat_model
-            / const.arcsec**2
-        )
-        D_dt = D_dt_model * (1 - kappa_ds) / (1 - kappa_s) / (1 - kappa_d)
-        return D_dt
+        pass
 
     @staticmethod
     def ds_dds_from_kinematics(sigma_v, J, kappa_s=0, kappa_ds=0):
@@ -268,9 +231,7 @@ class TDCosmography(KinematicsAPI):
         :param J: dimensionless kinematic constraint (see Birrer et al. 2016, 2019)
         :return: Ds/Dds
         """
-        ds_dds_model = (sigma_v * 1000) ** 2 / const.c**2 / J
-        ds_dds = ds_dds_model * (1 - kappa_ds) / (1 - kappa_s)
-        return ds_dds
+        pass
 
     def ddt_dd_from_time_delay_and_kinematics(
         self,
@@ -293,15 +254,4 @@ class TDCosmography(KinematicsAPI):
         :param kappa_d: LOS convergence from observer to deflector
         :return: D_dt, D_d
         """
-        ddt = self.ddt_from_time_delay(
-            d_fermat_model,
-            dt_measured,
-            kappa_s=kappa_s,
-            kappa_ds=kappa_ds,
-            kappa_d=kappa_d,
-        )
-        ds_dds = self.ds_dds_from_kinematics(
-            sigma_v_measured, J, kappa_s=kappa_s, kappa_ds=kappa_ds
-        )
-        dd = ddt / ds_dds / (1 + self._z_lens)
-        return ddt, dd
+        pass

@@ -64,13 +64,7 @@ class PointSourceRendering(object):
 
     @property
     def _kernel_supersampled(self):
-        if not hasattr(self, "_kernel_supersampled_instance"):
-            self._kernel_supersampled_instance = (
-                self._psf.kernel_point_source_supersampled(
-                    self._supersampling_factor, updata_cache=False
-                )
-            )
-        return self._kernel_supersampled_instance
+        pass
 
     def psf_variance_map(self, ra_pos, dec_pos, amp, data, fix_psf_variance_map=False):
         """Variance of PSF error.

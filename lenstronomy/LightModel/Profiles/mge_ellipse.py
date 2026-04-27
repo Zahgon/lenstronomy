@@ -48,7 +48,7 @@ class MGEEllipse(object):
 
         :return:
         """
-        return self._mge_set.num_linear
+        pass
 
     def function(
         self, x, y, amp, sigma_min, sigma_width, e1, e2, center_x=0, center_y=0
@@ -122,13 +122,7 @@ class MGEEllipse(object):
         :param center_y: center of profile
         :return: total flux
         """
-        return self._mge_set.total_flux(
-            amp,
-            sigma_min=sigma_min,
-            sigma_width=sigma_width,
-            center_x=center_x,
-            center_y=center_y,
-        )
+        pass
 
     def light_3d(self, r, amp, sigma_min, sigma_width, e1, e2):
         """3D brightness per angular volume element.
@@ -142,6 +136,4 @@ class MGEEllipse(object):
         :param e2: eccentricity component 2
         :return: 3D brightness per angular volume element
         """
-        return self._mge_set.light_3d(
-            r, amp, sigma_min=sigma_min, sigma_width=sigma_width
-        )
+        pass

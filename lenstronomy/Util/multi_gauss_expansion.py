@@ -23,8 +23,7 @@ def gaussian(R, sigma, amp):
     :param amp: normalization
     :return: Gaussian function
     """
-    c = amp / (2 * np.pi * sigma**2)
-    return c * np.exp(-((R / float(sigma)) ** 2) / 2.0)
+    pass
 
 
 @export
@@ -36,20 +35,7 @@ def mge_1d(r_array, flux_r, N=20, linspace=False):
     :param N: number of Gaussians
     :return: amplitudes and Gaussian sigmas for the best 1d flux profile
     """
-    if N == 0:
-        warnings.warn(
-            "Number of MGE went down to zero! This should not happen!", Warning
-        )
-        amplitudes = [0]
-        sigmas = [1]
-        norm = 0
-        return amplitudes, sigmas, norm
-    try:
-        amplitudes, sigmas, norm = _mge_1d(r_array, flux_r, N, linspace=linspace)
-    except:
-        N_new = N - 1
-        amplitudes, sigmas, norm = mge_1d(r_array, flux_r, N=N_new, linspace=linspace)
-    return amplitudes, sigmas, norm
+    pass
 
 
 @export
@@ -61,19 +47,7 @@ def _mge_1d(r_array, flux_r, N=20, linspace=False):
     :param N:
     :return:
     """
-    if linspace is True:
-        sigmas = np.linspace(r_array[0], r_array[-1] / 2, N + 2)[1:-1]
-    else:
-        sigmas = np.logspace(
-            np.log10(r_array[0]), np.log10((r_array[-1] + 0.0000001) / 2.0), N + 2
-        )[1:-1]
-    # sigmas = np.linspace(r_array[0], r_array[-1]/2, N + 2)[1:-1]
-
-    A = np.zeros((len(flux_r), N))
-    for j in np.arange(A.shape[1]):
-        A[:, j] = gaussian(r_array, sigmas[j], 1.0)
-    amplitudes, norm = nnls(A, flux_r)
-    return amplitudes, sigmas, norm
+    pass
 
 
 @export
@@ -84,5 +58,4 @@ def de_projection_3d(amplitudes, sigmas):
     :param sigmas:
     :return:
     """
-    amplitudes_3d = amplitudes / sigmas / np.sqrt(2 * np.pi)
-    return amplitudes_3d, sigmas
+    pass

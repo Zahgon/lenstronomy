@@ -257,8 +257,7 @@ class LikelihoodModule(object):
 
         :return: kwargs_imaging
         """
-        kwargs_imaging = {**self._kwargs_image_likelihood, **self._kwargs_image_sim}
-        return kwargs_imaging
+        pass
 
     def _class_instances(
         self,
@@ -466,30 +465,16 @@ class LikelihoodModule(object):
 
         :return: number of independent data points in the combined fitting
         """
-        num_data = 0
-        if self._image_likelihood is True:
-            num_data += self.image_likelihood.num_data
-        if self._time_delay_likelihood is True:
-            num_data += self.time_delay_likelihood.num_data
-        if self._flux_ratio_likelihood is True:
-            num_data += self.flux_ratio_likelihood.num_data
-        num_data += self._position_likelihood.num_data
-        if self._tracer_likelihood is True:
-            num_data += self.tracer_likelihood.num_data
-        return num_data
+        pass
 
     @property
     def param_limits(self):
-        return self._lower_limit, self._upper_limit
+        pass
 
     def effective_num_data_points(self, **kwargs):
         """Returns the effective number of data points considered in the X2 estimation
         to compute the reduced X2 value."""
-        num_linear = 0
-        if self._image_likelihood is True:
-            num_linear = self.image_likelihood.num_param_linear(**kwargs)
-        num_param, param_names = self.param.num_param()
-        return self.num_data - num_param - num_linear
+        pass
 
     def likelihood(self, a):
         return self.logL(a)
@@ -500,7 +485,7 @@ class LikelihoodModule(object):
         :param a: array of parameters
         :return: -logL
         """
-        return -self.logL(a)
+        pass
 
     @staticmethod
     def _unpack_data(
@@ -525,24 +510,7 @@ class LikelihoodModule(object):
         :param flux_ratio_errors: error in flux ratio measurement
         :return:
         """
-        if multi_band_list is None:
-            multi_band_list = []
-        if ra_image_list is None:
-            ra_image_list = []
-        if dec_image_list is None:
-            dec_image_list = []
-        return (
-            multi_band_list,
-            multi_band_type,
-            time_delays_measured,
-            time_delays_uncertainties,
-            flux_ratios,
-            flux_ratio_errors,
-            ra_image_list,
-            dec_image_list,
-            kinematic_data,
-            tracer_data,
-        )
+        pass
 
     def _reset_point_source_cache(self, bool_input=True):
         self.PointSource.delete_lens_model_cache()

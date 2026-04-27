@@ -228,7 +228,7 @@ class SPEP(LensProfileBase):
         :param e2: eccentricity component (not used)
         :return: mass enclosed a 3D radius r
         """
-        return self.spp.mass_3d_lens(r, theta_E, gamma)
+        pass
 
     def density_lens(self, r, theta_E, gamma, e1=None, e2=None):
         """Computes the density at 3d radius r given lens model parameterization. The

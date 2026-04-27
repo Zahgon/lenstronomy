@@ -111,7 +111,7 @@ class CNFWEllipsePotential(LensProfileBase):
 
         :return:
         """
-        return self.cnfw.mass_3d_lens(R, Rs, alpha_Rs, r_core)
+        pass
 
     def density_lens(self, R, Rs, alpha_Rs, r_core, e1=0, e2=0):
         """Computes the density at 3d radius r given lens model parameterization.

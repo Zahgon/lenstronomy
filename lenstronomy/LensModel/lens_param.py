@@ -148,60 +148,7 @@ class LensParam(object):
         :param kwargs_list: keyword argument list of lens model components
         :return: tuple of arguments (floats) that are being sampled
         """
-
-        args = []
-        for k, model in enumerate(self.model_list):
-            kwargs = kwargs_list[k]
-            kwargs_fixed = self.kwargs_fixed[k]
-            kwargs_logsampling = self.kwargs_logsampling[k]
-
-            param_names = self._param_name_list[k]
-            for name in param_names:
-                if name not in kwargs_fixed:
-                    if (
-                        model in ["SHAPELETS_POLAR", "SHAPELETS_CART"]
-                        and name == "coeffs"
-                    ):
-                        coeffs = kwargs["coeffs"]
-                        if self._solver_type == "SHAPELETS" and k == 0:
-                            if self._num_images == 4:
-                                coeffs = coeffs[6:]
-                            elif self._num_images == 2:
-                                coeffs = coeffs[3:]
-                        args += list(coeffs)
-                    elif (
-                        model
-                        in ["MULTI_GAUSSIAN_KAPPA", "MULTI_GAUSSIAN_KAPPA_ELLIPSE"]
-                        and name == "amp"
-                    ):
-                        amp = kwargs["amp"]
-                        args += list(amp)
-                    elif (
-                        model
-                        in ["MULTI_GAUSSIAN_KAPPA", "MULTI_GAUSSIAN_KAPPA_ELLIPSE"]
-                        and name == "sigma"
-                    ):
-                        raise ValueError("%s must have fixed 'sigma' list!" % model)
-                    elif model in ["INTERPOL", "INTERPOL_SCALED"] and name in [
-                        "f_",
-                        "f_xx",
-                        "f_xy",
-                        "f_yy",
-                    ]:
-                        pass
-                    # elif self._solver_type == 'PROFILE_SHEAR' and k == 1:
-                    #    if name == 'e1':
-                    #        _, gamma_ext = param_util.ellipticity2phi_gamma(kwargs['e1'], kwargs['e2'])
-                    #        args.append(gamma_ext)
-                    #    else:
-                    #        pass
-                    else:
-                        if name in kwargs_logsampling:
-                            args.append(np.log10(kwargs[name]))
-                        else:
-                            args.append(kwargs[name])
-
-        return args
+        pass
 
     def num_param(self):
         """

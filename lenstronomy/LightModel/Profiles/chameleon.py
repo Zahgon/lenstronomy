@@ -69,13 +69,7 @@ class Chameleon(object):
         :param center_y: center
         :return: 3d flux of chameleon profile at radius r
         """
-        amp_new, w_c, w_t, s_scale_1, s_scale_2 = self._chameleonLens.param_convert(
-            amp, w_c, w_t, e1, e2
-        )
-        flux1 = self.nie.light_3d(r, 1, e1, e2, s_scale_1, center_x, center_y)
-        flux2 = self.nie.light_3d(r, 1, e1, e2, s_scale_2, center_x, center_y)
-        flux = amp_new * (flux1 - flux2)
-        return flux
+        pass
 
 
 @export
@@ -207,13 +201,7 @@ class DoubleChameleon(object):
         :param center_y:
         :return: 3d light density at radius r
         """
-        f_1 = self.chameleon.light_3d(
-            r, amp / (1.0 + 1.0 / ratio), w_c1, w_t1, e11, e21, center_x, center_y
-        )
-        f_2 = self.chameleon.light_3d(
-            r, amp / (1.0 + ratio), w_c2, w_t2, e12, e22, center_x, center_y
-        )
-        return f_1 + f_2
+        pass
 
 
 @export
@@ -384,10 +372,4 @@ class TripleChameleon(object):
         :param center_y:
         :return:
         """
-        amp1 = amp / (1.0 + 1.0 / ratio12 + 1.0 / ratio13)
-        amp2 = amp1 / ratio12
-        amp3 = amp1 / ratio13
-        f_1 = self.chameleon.light_3d(r, amp1, w_c1, w_t1, e11, e21, center_x, center_y)
-        f_2 = self.chameleon.light_3d(r, amp2, w_c2, w_t2, e12, e22, center_x, center_y)
-        f_3 = self.chameleon.light_3d(r, amp3, w_c3, w_t3, e13, e23, center_x, center_y)
-        return f_1 + f_2 + f_3
+        pass

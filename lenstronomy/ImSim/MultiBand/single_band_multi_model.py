@@ -440,21 +440,7 @@ class SingleBandMultiModel(ImageLinearFit, ImageModel):
         :param kwargs_ps: list of dicts containing point source keyword arguments
         :return: number of linear coefficients to be solved for in the linear inversion
         """
-        (
-            kwargs_lens_i,
-            kwargs_source_i,
-            kwargs_lens_light_i,
-            kwargs_ps_i,
-            kwargs_extinction_i,
-        ) = self.select_kwargs(kwargs_lens, kwargs_source, kwargs_lens_light, kwargs_ps)
-
-        if self.linear_solver:
-            num = ImageLinearFit.num_param_linear(
-                self, kwargs_lens_i, kwargs_source_i, kwargs_lens_light_i, kwargs_ps_i
-            )
-        else:
-            num = 0
-        return num
+        pass
 
     def linear_response_matrix(
         self,
@@ -514,16 +500,7 @@ class SingleBandMultiModel(ImageLinearFit, ImageModel):
             selected list.
         :return: diagonal covariance errors at the positions (x_grid, y_grid)
         """
-        if self._index_source is None or model_index_select is False:
-            kwargs_source_i = kwargs_source
-        else:
-            kwargs_source_i = [kwargs_source[k] for k in self._index_source]
-        if self.linear_solver:
-            return ImageLinearFit.error_map_source(
-                self, kwargs_source_i, x_grid, y_grid, cov_param
-            )
-        else:
-            return np.zeros_like(x_grid)
+        pass
 
     def error_response(self, kwargs_lens, kwargs_ps, kwargs_special):
         """Returns the 1d array of the error estimate corresponding to the data
@@ -560,10 +537,7 @@ class SingleBandMultiModel(ImageLinearFit, ImageModel):
         :param kwargs_special: keyword arguments corresponding to "special" parameters
         :return: 2d array of size of the image
         """
-        _, _, _, _, kwargs_extinction_i = self.select_kwargs(
-            kwargs_extinction=kwargs_extinction
-        )
-        return ImageModel.extinction_map(self, kwargs_extinction_i, kwargs_special)
+        pass
 
     def linear_param_from_kwargs(self, kwargs_source, kwargs_lens_light, kwargs_ps):
         """Inverse function of update_linear() returning the linear amplitude list for
@@ -575,19 +549,7 @@ class SingleBandMultiModel(ImageLinearFit, ImageModel):
         :param kwargs_ps: list of dicts containing point source keyword arguments
         :return: list of linear coefficients
         """
-        _, kwargs_source_i, kwargs_lens_light_i, kwargs_ps_i, _ = self.select_kwargs(
-            kwargs_lens=None,
-            kwargs_source=kwargs_source,
-            kwargs_lens_light=kwargs_lens_light,
-            kwargs_ps=kwargs_ps,
-            kwargs_extinction=None,
-        )
-        if self.linear_solver:
-            return ImageLinearFit.linear_param_from_kwargs(
-                self, kwargs_source_i, kwargs_lens_light_i, kwargs_ps_i
-            )
-        else:
-            return []
+        pass
 
     def select_kwargs(
         self,

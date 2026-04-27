@@ -123,4 +123,4 @@ class PseudoJaffeEllipsePotential(LensProfileBase):
         :param e2:
         :return:
         """
-        return self.spherical.mass_3d_lens(r, sigma0, Ra, Rs)
+        pass

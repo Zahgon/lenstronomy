@@ -298,33 +298,7 @@ class ShapeletSet(object):
         :param numPix: number of pixel of the grid
         :return: list of shapelets drawn on pixel grid, centered.
         """
-        num_param = int((num_order + 2) * (num_order + 1) / 2)
-        kernel_list = []
-        x_grid, y_grid = util.make_grid(numPix, deltapix=deltaPix, subgrid_res=1)
-        n1 = 0
-        n2 = 0
-        H_x, H_y = self.shapelets.pre_calc(
-            x_grid, y_grid, beta, num_order, center_x=center_x, center_y=center_y
-        )
-        for i in range(num_param):
-            kwargs_source_shapelet = {
-                "center_x": 0,
-                "center_y": 0,
-                "n1": n1,
-                "n2": n2,
-                "beta": beta,
-                "amp": 1,
-            }
-            kernel = self.shapelets.function(H_x, H_y, **kwargs_source_shapelet)
-            kernel = util.array2image(kernel)
-            kernel_list.append(kernel)
-            if n1 == 0:
-                n1 = n2 + 1
-                n2 = 0
-            else:
-                n1 -= 1
-                n2 += 1
-        return kernel_list
+        pass
 
     def decomposition(self, image, x, y, n_max, beta, deltaPix, center_x=0, center_y=0):
         """Decomposes an image into the shapelet coefficients in same order as for the
@@ -339,28 +313,4 @@ class ShapeletSet(object):
         :param center_y:
         :return:
         """
-        num_param = int((n_max + 1) * (n_max + 2) / 2)
-        param_list = np.zeros(num_param)
-        amp_norm = 1.0 / beta**2 * deltaPix**2
-        n1 = 0
-        n2 = 0
-        H_x, H_y = self.shapelets.pre_calc(x, y, beta, n_max, center_x, center_y)
-        for i in range(num_param):
-            kwargs_source_shapelet = {
-                "center_x": center_x,
-                "center_y": center_y,
-                "n1": n1,
-                "n2": n2,
-                "beta": beta,
-                "amp": amp_norm,
-            }
-            base = self.shapelets.function(H_x, H_y, **kwargs_source_shapelet)
-            param = np.sum(image * base)
-            param_list[i] = param
-            if n1 == 0:
-                n1 = n2 + 1
-                n2 = 0
-            else:
-                n1 -= 1
-                n2 += 1
-        return param_list
+        pass

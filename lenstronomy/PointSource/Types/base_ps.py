@@ -110,11 +110,7 @@ class PSBase(object):
         :param lens_model_class: LensModel() class instance
         :return: internal `LensModel` class updated
         """
-        self._lens_model = lens_model_class
-        if lens_model_class is None:
-            self._solver = None
-        else:
-            self._solver = LensEquationSolver(lens_model_class)
+        pass
 
 
 def _expand_to_array(array, num):

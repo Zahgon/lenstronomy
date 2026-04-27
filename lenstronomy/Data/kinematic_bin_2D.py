@@ -63,23 +63,12 @@ class KinBin(object):
         :param data: data value in each bin
         :param bin_mask: mask indicating which pixels belong to which bin
         """
-        binned_image = np.zeros_like(bin_mask)
-        for idx, value in enumerate(data):
-            binned_image[bin_mask == idx] = value
-        return binned_image
+        pass
 
     def kin_bin2kwargs(self):
         """Creates the kwargs needed for the 2D kinematic likelihood."""
-        kwargs = {
-            "image": self.binned_image(self.data, self.bin_mask),
-            "deltaPix": self.PixelGrid.pixel_width,
-            "transform_pix2angle": self._pix2a,
-            "ra_at_xy0": self._ra_at_xy_0,
-            "dec_at_xy0": self._dec_at_xy_0,
-        }
-        return kwargs
+        pass
 
     def kin_grid(self):
         """Creates a pixel grid that satisfy the kinematics coordinates system."""
-        x_grid, y_grid = self.PixelGrid.pixel_coordinates
-        return x_grid, y_grid
+        pass

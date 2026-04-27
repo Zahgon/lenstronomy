@@ -64,10 +64,7 @@ class MultiBandUpdateManager(UpdateManager):
         :param frame_list_fixed: list of indexes of frames whose lens models to be fixed
         :return: updated fixed lens model parameter in the FittingSequence()
         """
-        for j in frame_list_fixed:
-            if self._index_lens_model_list[j] is not None:
-                for i in self._index_lens_model_list[j]:
-                    self._lens_fixed[i] = self._kwargs_temp["kwargs_lens"][i]
+        pass
 
     def undo_frame_fixed(self, frame_list):
         """
@@ -76,10 +73,7 @@ class MultiBandUpdateManager(UpdateManager):
             parameters in the class creation
         :return: updated fixed lens model parameter in the FittingSequence()
         """
-        for j in frame_list:
-            if self._index_lens_model_list[j] is not None:
-                for i in self._index_lens_model_list[j]:
-                    self._lens_fixed[i] = copy.deepcopy(self._kwargs_lens_fixed_init[i])
+        pass
 
     def fix_not_computed(self, free_bands):
         """Fix all the lens models that are part of a imaging band that is not set to be
@@ -90,12 +84,4 @@ class MultiBandUpdateManager(UpdateManager):
             that the lens model is being fitted for
         :return: None
         """
-        undo_frame_list = []
-        fix_frame_list = []
-        for i in range(len(free_bands)):
-            if free_bands[i] is True:
-                undo_frame_list.append(i)
-            else:
-                fix_frame_list.append(i)
-        self.undo_frame_fixed(undo_frame_list)
-        self.keep_frame_fixed(fix_frame_list)
+        pass

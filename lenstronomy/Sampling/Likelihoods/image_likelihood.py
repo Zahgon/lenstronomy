@@ -92,7 +92,7 @@ class ImageLikelihood(object):
 
         :return: number of image data points
         """
-        return self.imSim.num_data_evaluate
+        pass
 
     def num_param_linear(
         self,
@@ -108,9 +108,7 @@ class ImageLikelihood(object):
 
         :return:  number of linear parameters solved for during the image reconstruction process
         """
-        return self.imSim.num_param_linear(
-            kwargs_lens, kwargs_source, kwargs_lens_light, kwargs_ps
-        )
+        pass
 
     def reset_point_source_cache(self, cache=True):
         """

@@ -40,7 +40,7 @@ class PSF(object):
         :param y: y-coordinate of light ray
         :return: x', y' displaced by the two-dimensional PSF distribution function
         """
-        return self._psf.displace_psf(x, y)
+        pass
 
     def convolution_kernel(self, delta_pix, num_pix=21):
         """Normalized convolution kernel.
@@ -49,7 +49,7 @@ class PSF(object):
         :param num_pix: number of pixels per axis of the kernel
         :return: 2d numpy array of kernel
         """
-        return self._psf.convolution_kernel(delta_pix, num_pix)
+        pass
 
     def convolution_kernel_grid(self, x, y):
         """
@@ -58,22 +58,22 @@ class PSF(object):
         :param y: y-coordinate of light ray
         :return: psf value at x and y grid positions
         """
-        return self._psf.convolution_kernel_grid(x, y)
+        pass
 
     @property
     def psf_fwhm(self):
         """PSF FWHM in arcsec."""
-        return self._psf.fwhm
+        pass
 
     @property
     def psf_multi_gauss_sigmas(self):
         """Sigmas of a multi gaussian expansion of the PSF used in jampy."""
-        return self._psf.multi_gauss_sigmas
+        pass
 
     @property
     def psf_multi_gauss_amplitudes(self):
         """Amplitudes of a multi gaussian expansion of the PSF used in jampy."""
-        return self._psf.multi_gauss_amplitudes
+        pass
 
 
 @export
@@ -94,7 +94,7 @@ class PSFGaussian(object):
         :param y: y-coordinate of light ray
         :return: x', y' displaced by the two-dimensional PSF distribution function
         """
-        return velocity_util.displace_PSF_gaussian(x, y, self._fwhm)
+        pass
 
     def convolution_kernel(self, delta_pix, num_pix=21):
         """Normalized convolution kernel.
@@ -103,9 +103,7 @@ class PSFGaussian(object):
         :param num_pix: number of pixels per axis of the kernel
         :return: 2d numpy array of kernel
         """
-
-        kernel = kernel_util.kernel_gaussian(num_pix, delta_pix, self._fwhm)
-        return kernel
+        pass
 
     def convolution_kernel_grid(self, x, y):
         """
@@ -114,23 +112,22 @@ class PSFGaussian(object):
         :param y: y-coordinate of light ray
         :return: psf value at x and y grid positions
         """
-        sigma = util.fwhm2sigma(self._fwhm)
-        return kernel_util.kernel_gaussian_grid(x, y, sigma)
+        pass
 
     @property
     def fwhm(self):
         """Retrieve FWHM of PSF if stored as a private variable."""
-        return self._fwhm
+        pass
 
     @property
     def multi_gauss_sigmas(self):
         """Sigmas of a multi gaussian expansion of the PSF."""
-        return util.fwhm2sigma(self._fwhm)
+        pass
 
     @property
     def multi_gauss_amplitudes(self):
         """Amplitudes of a multi gaussian expansion of the PSF."""
-        return 1.0
+        pass
 
 
 @export
@@ -156,7 +153,7 @@ class PSFMoffat(object):
         :param y: y-coordinate of light ray
         :return: x', y' displaced by the two-dimensional PSF distribution function
         """
-        return velocity_util.displace_PSF_moffat(x, y, self._fwhm, self._moffat_beta)
+        pass
 
     def convolution_kernel(self, delta_pix, num_pix=21):
         """Normalized convolution kernel.
@@ -165,14 +162,7 @@ class PSFMoffat(object):
         :param num_pix: number of pixels per axis of the kernel
         :return: 2d numpy array of kernel
         """
-
-        kernel = kernel_util.kernel_moffat(
-            num_pix=num_pix,
-            delta_pix=delta_pix,
-            fwhm=self._fwhm,
-            moffat_beta=self._moffat_beta,
-        )
-        return kernel
+        pass
 
     def convolution_kernel_grid(self, x, y):
         """
@@ -181,35 +171,26 @@ class PSFMoffat(object):
         :param y: y-coordinate of light ray
         :return: psf value at x and y grid positions
         """
-        return kernel_util.kernel_moffat_grid(x, y, self._fwhm, self._moffat_beta)
+        pass
 
     @property
     def fwhm(self):
         """Retrieve FWHM of PSF if stored as a private variable."""
-        return self._fwhm
+        pass
 
     @property
     def multi_gauss_sigmas(self):
         """Sigmas of a multi gaussian expansion of the PSF."""
-        return self._multi_gauss_sigmas
+        pass
 
     @property
     def multi_gauss_amplitudes(self):
         """Amplitudes of a multi gaussian expansion of the PSF."""
-        return self._multi_gauss_amps
+        pass
 
     def _moffat_multi_gaussian(self):
         """Approximate Moffat as a multi-gaussian kernel."""
-        r_array = np.logspace(-2, np.log10(10 * self._fwhm), num=100)
-        alpha = velocity_util.moffat_fwhm_alpha(self._fwhm, self._moffat_beta)
-        psf_array = Moffat().function(
-            x=r_array, y=0, amp=1, alpha=alpha, beta=self._moffat_beta
-        )
-        amps, sigmas, _ = mge.mge_1d(r_array, psf_array, N=self._n_gauss_approx)
-        amps = np.asarray(amps)
-        sigmas = np.asarray(sigmas)
-        amps = amps / amps.sum()
-        return amps, sigmas
+        pass
 
 
 class PSFMultiGaussian(object):
@@ -238,24 +219,10 @@ class PSFMultiGaussian(object):
         :param num_pix: number of pixels per axis of the kernel
         :return: 2d numpy array of kernel
         """
-        kernel = np.zeros((num_pix, num_pix))
-        x_grid, y_grid = util.make_grid(num_pix, delta_pix)
-        x_grid = x_grid.reshape(num_pix, num_pix)
-        y_grid = y_grid.reshape(num_pix, num_pix)
-        for amp, sigma in zip(self._amplitudes, self._sigmas):
-            kernel += (
-                self._gaussian.function(x_grid, y_grid, amp=amp, sigma=sigma)
-                * delta_pix**2
-            )
-        kernel /= np.sum(kernel)
-        return kernel
+        pass
 
     def convolution_kernel_grid(self, x, y):
-        kernel = np.zeros_like(x)
-        for amp, sigma in zip(self._amplitudes, self._sigmas):
-            kernel += self._gaussian.function(x, y, amp=amp, sigma=sigma)
-        kernel /= np.sum(kernel)
-        return kernel
+        pass
 
     def displace_psf(self, x, y):
         raise NotImplementedError("displace_psf not implemented for Multi-Gaussian PSF")
@@ -263,17 +230,17 @@ class PSFMultiGaussian(object):
     @property
     def fwhm(self):
         """Retrieve FWHM of PSF if stored as a private variable."""
-        return self._fwhm
+        pass
 
     @property
     def multi_gauss_sigmas(self):
         """Sigmas of a multi gaussian expansion of the PSF."""
-        return self._sigmas
+        pass
 
     @property
     def multi_gauss_amplitudes(self):
         """Amplitudes of a multi gaussian expansion of the PSF."""
-        return self._amplitudes
+        pass
 
 
 class PSFPixel(object):
@@ -304,16 +271,10 @@ class PSFPixel(object):
         self._fwhm = fwhm
 
     def convolution_kernel(self, delta_pix, num_pix):
-        if num_pix != self._kernel_size:
-            raise ValueError("PSF grid does not match kernel shape")
-        if not np.isclose(delta_pix, self._delta_pix, rtol=0.01):
-            raise ValueError("PSF delta_pix does not match kernel pixel scale")
-        return self._kernel
+        pass
 
     def convolution_kernel_grid(self, x, y):
-        if np.shape(x)[0] != self._kernel_size:
-            raise ValueError("PSF grid does not match kernel shape")
-        return self._kernel
+        pass
 
     def displace_psf(self, x, y):
         raise NotImplementedError("displace_psf not implemented for Pixel PSF")
@@ -321,27 +282,27 @@ class PSFPixel(object):
     @property
     def fwhm(self):
         """Retrieve FWHM of PSF if stored as a private variable."""
-        return self._fwhm
+        pass
 
     @property
     def multi_gauss_sigmas(self):
         """Sigmas of a multi gaussian expansion of the PSF."""
-        return None
+        pass
 
     @property
     def multi_gauss_amplitudes(self):
         """Amplitudes of a multi gaussian expansion of the PSF."""
-        return None
+        pass
 
     @property
     def supersampling_factor(self):
         """Retrieve supersampling factor if stored as a private variable."""
-        return self._supersampling_factor
+        pass
 
     @property
     def kenrel_size(self):
         """Retrieve kernel size if stored as a private variable."""
-        return self._kernel_size
+        pass
 
 
 def _radial_profile_from_kernel(kernel, pixel_scale, n_bins=100):

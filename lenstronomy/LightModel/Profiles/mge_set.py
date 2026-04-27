@@ -41,7 +41,7 @@ class MGESet(object):
 
         :return:
         """
-        return self._ncomp
+        pass
 
     def _sigma(self, sigma_min, sigma_width):
         """Logarithmically scaled sigmas.
@@ -89,11 +89,7 @@ class MGESet(object):
         :param center_y: center of profile
         :return: total flux
         """
-        sigma = self._sigma(sigma_min=sigma_min, sigma_width=sigma_width)
-        flux = 0
-        for i in range(len(amp)):
-            flux += self.gaussian.total_flux(amp[i], sigma[i], center_x, center_y)
-        return flux
+        pass
 
     def function_split(self, x, y, amp, sigma_min, sigma_width, center_x=0, center_y=0):
         """Split surface brightness in individual components.
@@ -126,8 +122,4 @@ class MGESet(object):
         :param sigma_width: sigma_min + sigma_width is maximum Gaussian sigma
         :return: 3D brightness per angular volume element
         """
-        sigma = self._sigma(sigma_min=sigma_min, sigma_width=sigma_width)
-        f_ = np.zeros_like(r, dtype=float)
-        for i in range(len(amp)):
-            f_ += self.gaussian.light_3d(r, amp[i], sigma[i])
-        return f_
+        pass

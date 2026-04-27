@@ -150,26 +150,7 @@ class PointSource(object):
             have not been set
         :return: updated self instances
         """
-        if (
-            min_distance is not None
-            and "min_distance" not in self._kwargs_lens_eqn_solver
-            and only_from_unspecified
-        ):
-            self._kwargs_lens_eqn_solver["min_distance"] = min_distance
-        if only_from_unspecified:
-            self._kwargs_lens_eqn_solver["search_window"] = (
-                self._kwargs_lens_eqn_solver.get("search_window", search_window)
-            )
-            self._kwargs_lens_eqn_solver["x_center"] = self._kwargs_lens_eqn_solver.get(
-                "x_center", x_center
-            )
-            self._kwargs_lens_eqn_solver["y_center"] = self._kwargs_lens_eqn_solver.get(
-                "y_center", y_center
-            )
-        else:
-            self._kwargs_lens_eqn_solver["search_window"] = search_window
-            self._kwargs_lens_eqn_solver["x_center"] = x_center
-            self._kwargs_lens_eqn_solver["y_center"] = y_center
+        pass
 
     def update_lens_model(self, lens_model_class):
         """
@@ -177,10 +158,7 @@ class PointSource(object):
         :param lens_model_class: instance of LensModel class
         :return: update instance of lens model class
         """
-        self.delete_lens_model_cache()
-        self._lens_model = lens_model_class
-        for model in self._point_source_list:
-            model.update_lens_model(lens_model_class=lens_model_class)
+        pass
 
     def delete_lens_model_cache(self):
         """Deletes the variables saved for a specific lens model.
@@ -347,15 +325,7 @@ class PointSource(object):
         :param kwargs_lens: lens model keyword argument list
         :return: int
         """
-        n = 0
-        ra_pos_list, dec_pos_list = self.image_position(kwargs_ps, kwargs_lens)
-        for i, model in enumerate(self.point_source_type_list):
-            if self._flux_from_point_source_list[i]:
-                if self._fixed_magnification_list[i]:
-                    n += 1
-                else:
-                    n += len(ra_pos_list[i])
-        return n
+        pass
 
     def image_amplitude(self, kwargs_ps, kwargs_lens, k=None):
         """Returns the image amplitudes.
@@ -388,16 +358,7 @@ class PointSource(object):
         :param kwargs_lens: lens model keyword argument list
         :return: list of intrinsic (unlensed) point source amplitudes
         """
-        amp_list = []
-        for i, model in enumerate(self._point_source_list):
-            source_amp = model.source_amplitude(
-                kwargs_ps=kwargs_ps[i], kwargs_lens=kwargs_lens
-            )
-            if self._flux_from_point_source_list[i]:
-                amp_list.append(source_amp)
-            else:
-                amp_list.append(np.zeros_like(source_amp))
-        return amp_list
+        pass
 
     def linear_response_set(self, kwargs_ps, kwargs_lens=None, with_amp=False):
         """
@@ -472,16 +433,7 @@ class PointSource(object):
         :return: list of linear amplitude parameters
         :rtype: list
         """
-        param = []
-        for k, model in enumerate(self._point_source_list):
-            if self._flux_from_point_source_list[k]:
-                kwargs = kwargs_list[k]
-                if self._fixed_magnification_list[k]:
-                    param.append(kwargs["source_amp"])
-                else:
-                    for a in kwargs["point_amp"]:
-                        param.append(a)
-        return param
+        pass
 
     def check_image_positions(self, kwargs_ps, kwargs_lens, tolerance=0.001):
         """Checks whether the point sources in kwargs_ps satisfy the lens equation with
@@ -493,21 +445,7 @@ class PointSource(object):
             backwards to be tolerated
         :return: bool: True, if requirement on tolerance is fulfilled, False if not.
         """
-        x_image_list, y_image_list = self.image_position(kwargs_ps, kwargs_lens)
-        for i, model in enumerate(self.point_source_type_list):
-            if model in ["LENSED_POSITION", "SOURCE_POSITION"]:
-                x_pos = x_image_list[i]
-                y_pos = y_image_list[i]
-                # TODO: ray-trace to specific source redshift
-                x_source, y_source = self._lens_model.ray_shooting(
-                    x_pos, y_pos, kwargs_lens
-                )
-                dist = np.sqrt(
-                    (x_source - x_source[0]) ** 2 + (y_source - y_source[0]) ** 2
-                )
-                if np.max(dist) > tolerance:
-                    return False
-        return True
+        pass
 
     def set_amplitudes(self, amp_list, kwargs_ps):
         """Translates the amplitude parameters into the convention of the keyword
@@ -521,18 +459,7 @@ class PointSource(object):
         :param kwargs_ps: list of point source keywords
         :return: overwrites kwargs_ps with new amplitudes
         """
-        kwargs_list = copy.deepcopy(kwargs_ps)
-        for i, model in enumerate(self.point_source_type_list):
-            if self._flux_from_point_source_list[i]:
-                amp = amp_list[i]
-                if model == "UNLENSED":
-                    kwargs_list[i]["point_amp"] = amp
-                elif model in ["LENSED_POSITION", "SOURCE_POSITION"]:
-                    if self._fixed_magnification_list[i] is True:
-                        kwargs_list[i]["source_amp"] = amp
-                    else:
-                        kwargs_list[i]["point_amp"] = amp
-        return kwargs_list
+        pass
 
     @classmethod
     def check_positive_flux(cls, kwargs_ps):

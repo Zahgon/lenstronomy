@@ -106,67 +106,7 @@ class Optimizer(object):
         :return: an instance of the Optimizer class using the decoupled multi-plane
          formalism for ray tracing.
         """
-        (
-            lens_model_fixed,
-            lens_model_free,
-            kwargs_lens_fixed,
-            kwargs_lens_free,
-            z_source,
-            z_split,
-            cosmo_bkg,
-        ) = setup_lens_model(lens_model, kwargs_lens_model, index_lens_split)
-        (
-            x,
-            y,
-            alpha_x_foreground,
-            alpha_y_foreground,
-            alpha_beta_subx,
-            alpha_beta_suby,
-        ) = coordinates_and_deflections(
-            lens_model_fixed,
-            lens_model_free,
-            kwargs_lens_fixed,
-            kwargs_lens_free,
-            x_image,
-            y_image,
-            z_split,
-            z_source,
-            cosmo_bkg,
-        )
-        npix, interp_points = None, None
-        coordinate_type = "MULTIPLE_IMAGES"
-        kwargs_decoupled = decoupled_multiplane_class_setup(
-            lens_model_free,
-            x,
-            y,
-            alpha_x_foreground,
-            alpha_y_foreground,
-            alpha_beta_subx,
-            alpha_beta_suby,
-            z_split,
-            coordinate_type,
-            interp_points,
-            x_image,
-            y_image,
-        )
-        lens_model_decoupled = LensModel(**kwargs_decoupled)
-        # we have to reset the keyword arguments of the parameter class here
-        parameter_class.kwargs_lens = kwargs_lens_free
-
-        return Optimizer(
-            x_image,
-            y_image,
-            lens_model_decoupled,
-            parameter_class,
-            tol_source,
-            tol_simplex_func,
-            simplex_n_iterations,
-            pso_convergence_mean,
-            particle_swarm,
-            re_optimize,
-            re_optimize_scale,
-            kwargs_decoupled["kwargs_multiplane_model"],
-        )
+        pass
 
     @classmethod
     def full_raytracing(
@@ -208,32 +148,7 @@ class Optimizer(object):
         :param tol_simplex_func: tolerance for the downhill simplex optimization
         :param simplex_n_iterations: number of iterations per dimension for the downhill simplex optimization
         """
-
-        fast_rayshooting = MultiplaneFast(
-            x_image,
-            y_image,
-            z_lens,
-            z_source,
-            lens_model_list,
-            redshift_list,
-            astropy_instance,
-            parameter_class,
-            foreground_rays,
-            tol_source,
-        )
-        return Optimizer(
-            x_image,
-            y_image,
-            fast_rayshooting,
-            parameter_class,
-            tol_source,
-            tol_simplex_func,
-            simplex_n_iterations,
-            pso_convergence_mean,
-            particle_swarm,
-            re_optimize,
-            re_optimize_scale,
-        )
+        pass
 
     @property
     def kwargs_multiplane_model(self):
@@ -241,7 +156,7 @@ class Optimizer(object):
 
         :return: the keyword arguments for the decoupled multi-plane class if they are specified
         """
-        return self._kwargs_multiplane_model
+        pass
 
     def optimize(
         self,
@@ -262,59 +177,11 @@ class Optimizer(object):
         :param minimize_method:  optimization algorithm to be used by scipy.optimize.minimize
         :return: keyword arguments that map (x_image, y_image) to the same source coordinate (source_x, source_y)
         """
-        if seed is not None:
-            np.random.seed(seed)
-        if self._particle_swarm:
-            if threadCount > 1:
-                pool = choose_pool(mpi=False, processes=threadCount)
-            else:
-                pool = None
-            kwargs = self._fit_pso(n_particles, n_iterations, pool, verbose)
-
-        else:
-            kwargs = self._param_class.kwargs_lens
-        kwargs_lens_final, source_penalty = self._optimization(
-            kwargs, verbose, minimize_method
-        )
-        source_x_array, source_y_array = self.ray_shooting_method(
-            self.x_image, self.y_image, kwargs
-        )
-        source_x, source_y = np.mean(source_x_array), np.mean(source_y_array)
-
-        if verbose:
-            print("optimization done.")
-            print("Recovered source position: ", (source_x_array, source_y_array))
-
-        return kwargs_lens_final, [source_x, source_y]
+        pass
 
     def _fit_pso(self, n_particles, n_iterations, pool, verbose):
         """Executes the PSO."""
-
-        low_bounds, high_bounds = self._param_class.bounds(
-            self._re_optimize, self._re_optimize_scale
-        )
-
-        pso = ParticleSwarmOptimizer(
-            self._logL,
-            low_bounds,
-            high_bounds,
-            n_particles,
-            pool,
-            args=[self._tol_source],
-        )
-
-        args_best, info = pso.optimize(
-            n_iterations, verbose, early_stop_tolerance=self._pso_convergence_mean
-        )
-        kwargs = self._param_class.args_to_kwargs(args_best)
-        if verbose:
-            print("PSO done... ")
-            print(
-                "source plane chi^2: ",
-                self.source_plane_penalty(args_best),
-            )
-            print("total chi^2: ", self._penalty_function(args_best))
-        return kwargs
+        pass
 
     def _optimization(self, kwargs, verbose, method="Nelder-Mead"):
         """
@@ -327,26 +194,7 @@ class Optimizer(object):
         must return a dictionary with the "x" and "fun" properties, as described in the scipy OptimizeResult class docs
         :return: best-fit keyword arguments, and source-plane punishing term used to enforce solution of lens eqn.
         """
-        args_init = self._param_class.kwargs_to_args(kwargs)
-        if verbose:
-            print("starting optimization... ")
-        if callable(method):
-            opt = method(self._penalty_function, x0=args_init)
-        else:
-            scipy_options = {
-                "adaptive": True,
-                "fatol": self._tol_simplex_func,
-                "maxiter": self._simplex_n_iterations * len(args_init),
-            }
-            opt = minimize(
-                self._penalty_function,
-                x0=args_init,
-                method=method,
-                options=scipy_options,
-            )
-        kwargs = self._param_class.args_to_kwargs(opt["x"])
-        source_penalty = opt["fun"]
-        return kwargs, source_penalty
+        pass
 
     def _logL(self, args_lens, *args, **kwargs):
         """

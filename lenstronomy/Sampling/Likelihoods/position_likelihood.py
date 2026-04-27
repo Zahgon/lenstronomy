@@ -319,13 +319,7 @@ class PositionLikelihood(object):
 
         :return: integer, number of data points associated with the class instance
         """
-        num = 0
-        if self._image_position_likelihood is True:
-            for i in range(
-                len(self._ra_image_list)
-            ):  # sum over the images of the different model components
-                num += len(self._ra_image_list[i]) * 2
-        return num
+        pass
 
 
 # Equation (13) in Birrer & Treu 2019

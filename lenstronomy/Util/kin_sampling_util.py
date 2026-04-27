@@ -186,12 +186,7 @@ class KinNNImageAlign(object):
         :param color: plotting color
         :param alpha: plotting alpha
         """
-        ell_cond_2d = np.isclose(orig_image, 0.1, rtol=5e-02)
-        ell_cond = ell_cond_2d.flatten()
-        plt.scatter(
-            xcoords[ell_cond], ycoords[ell_cond], color=color, alpha=alpha, s=10
-        )
-        plt.scatter(xcoords, ycoords, color=color, alpha=alpha, s=1)
+        pass
 
     def spectragrid_in_radec(self):
         """Calculates ra and dec coordinates of spectra input coordinate grid.

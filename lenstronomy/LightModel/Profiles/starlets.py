@@ -146,15 +146,7 @@ class SLIT_Starlets(object):
         :param n_scales: number of decomposition scales
         :return: reconstructed signal as 1D array of shape (n_scales*n_pixels,)
         """
-        if len(image.shape) == 1:
-            image_2d = util.array2image(image)
-        elif len(image.shape) == 2:
-            image_2d = image
-        else:
-            raise ValueError(
-                "image has not the right shape (1D or 2D arrays are supported for starlets decomposition)"
-            )
-        return util.cube2array(self.decomposition_2d(image_2d, n_scales))
+        pass
 
     def decomposition_2d(self, image, n_scales):
         """2D starlet transform from starlet coefficients stored in coeffs.
@@ -165,13 +157,7 @@ class SLIT_Starlets(object):
         :return: reconstructed signal as 2D array of shape (n_scales, sqrt(n_pixels),
             sqrt(n_pixels))
         """
-        if self.use_pysap and not self._second_gen:
-            coeffs = self._transform(image, n_scales)
-        else:
-            coeffs = starlets_util.transform(
-                image, n_scales, second_gen=self._second_gen
-            )
-        return coeffs
+        pass
 
     def _inverse_transform(self, coeffs, n_scales, n_pixels):
         """Reconstructs image from starlet coefficients."""
@@ -190,14 +176,7 @@ class SLIT_Starlets(object):
 
     def _transform(self, image, n_scales):
         """Decomposes an image into starlets coefficients."""
-        self._check_transform_pysap(n_scales, image.size)
-        self._transf.data = image
-        self._transf.analysis()
-        if self._show_pysap_plots:
-            self._transf.show()
-        coeffs = self._transf.analysis_data
-        coeffs = self._pysap2coeffs(coeffs)
-        return coeffs
+        pass
 
     def _check_transform_pysap(self, n_scales, n_pixels):
         """If needed, update the loaded pySAP transform to correct number of scales."""
@@ -214,7 +193,7 @@ class SLIT_Starlets(object):
 
     def _pysap2coeffs(self, coeffs):
         """Convert pySAP decomposition coefficients to numpy array."""
-        return np.asarray(coeffs)
+        pass
 
     def _coeffs2pysap(self, coeffs):
         """Convert coefficients stored in numpy array to list required by pySAP."""
@@ -225,15 +204,8 @@ class SLIT_Starlets(object):
 
     def _load_pysap(self, force_no_pysap):
         """Load pySAP module."""
-        if force_no_pysap:
-            return False, None
-        try:
-            import pysap
-        except ImportError:
-            return False, None
-        else:
-            return True, pysap
+        pass
 
     def delete_cache(self):
         """Delete the cached interpolated image."""
-        self.interpol.delete_cache()
+        pass

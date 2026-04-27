@@ -81,15 +81,7 @@ class MultiPatchPlot(MultiPatchReconstruction):
         :param kwargs: plotting keyword arguments
         :return: matplotlib instance
         """
-        return self._plot(
-            ax,
-            image=self._image_joint,
-            coords=self._pixel_grid_joint,
-            log_scale=log_scale,
-            text=text,
-            colorbar_label=colorbar_label,
-            **kwargs
-        )
+        pass
 
     def model_plot(
         self,
@@ -105,15 +97,7 @@ class MultiPatchPlot(MultiPatchReconstruction):
         :param kwargs: plotting keyword arguments
         :return: matplotlib instance
         """
-        return self._plot(
-            ax,
-            image=self._model_joint,
-            coords=self._pixel_grid_joint,
-            log_scale=log_scale,
-            text=text,
-            colorbar_label=colorbar_label,
-            **kwargs
-        )
+        pass
 
     def source_plot(
         self,
@@ -136,19 +120,7 @@ class MultiPatchPlot(MultiPatchReconstruction):
         :param kwargs: plotting keyword arguments
         :return: matplotlib instance
         """
-        source, coords = self.source(
-            num_pix=num_pix, delta_pix=delta_pix, center=center
-        )
-        return self._plot(
-            ax,
-            image=source,
-            coords=coords,
-            log_scale=log_scale,
-            text=text,
-            colorbar_label=colorbar_label,
-            dist_scale=dist_scale,
-            **kwargs
-        )
+        pass
 
     def normalized_residual_plot(
         self,
@@ -169,19 +141,7 @@ class MultiPatchPlot(MultiPatchReconstruction):
         :param kwargs: plotting keyword arguments
         :return: matplotlib instance
         """
-        return self._plot(
-            ax,
-            image=self._norm_residuals_joint,
-            coords=self._pixel_grid_joint,
-            v_min=v_min,
-            v_max=v_max,
-            log_scale=log_scale,
-            text=text,
-            colorbar_label=colorbar_label,
-            cmap=cmap,
-            white_on_black=white_on_black,
-            **kwargs
-        )
+        pass
 
     def convergence_plot(
         self,
@@ -199,17 +159,7 @@ class MultiPatchPlot(MultiPatchReconstruction):
         :param kwargs: plotting keyword arguments
         :return: matplotlib instance
         """
-        return self._plot(
-            ax,
-            image=self._kappa_joint,
-            coords=self._pixel_grid_joint,
-            log_scale=log_scale,
-            v_min=v_min,
-            v_max=v_max,
-            text=text,
-            colorbar_label=colorbar_label,
-            **kwargs
-        )
+        pass
 
     def magnification_plot(
         self,
@@ -229,45 +179,14 @@ class MultiPatchPlot(MultiPatchReconstruction):
         :param kwargs: plotting keyword arguments
         :return: matplotlib instance
         """
-        return self._plot(
-            ax,
-            image=self._magnification_joint,
-            coords=self._pixel_grid_joint,
-            log_scale=log_scale,
-            v_min=v_min,
-            v_max=v_max,
-            text=text,
-            colorbar_label=colorbar_label,
-            cmap=cmap,
-            white_on_black=white_on_black,
-            **kwargs
-        )
+        pass
 
     def plot_main(self, **kwargs):
         """Print the main plots together in a joint frame.
 
         :return:
         """
-
-        f, axes = plt.subplots(2, 3, figsize=(16, 8))
-        self.data_plot(ax=axes[0, 0], **kwargs)
-        self.model_plot(ax=axes[0, 1], image_names=True, **kwargs)
-        kwargs_residuals = copy.deepcopy(kwargs)
-        if "v_min" in kwargs_residuals:
-            kwargs_residuals.pop("v_min")
-        if "v_max" in kwargs_residuals:
-            kwargs_residuals.pop("v_max")
-        self.normalized_residual_plot(
-            ax=axes[0, 2], v_min=-6, v_max=6, **kwargs_residuals
-        )
-        self.source_plot(ax=axes[1, 0], delta_pix=0.01, num_pix=100, **kwargs)
-        self.convergence_plot(ax=axes[1, 1], **kwargs)
-        self.magnification_plot(ax=axes[1, 2], **kwargs)
-        f.tight_layout()
-        f.subplots_adjust(
-            left=None, bottom=None, right=None, top=None, wspace=0.0, hspace=0.05
-        )
-        return f, axes
+        pass
 
     def _plot(
         self,
@@ -295,71 +214,4 @@ class MultiPatchPlot(MultiPatchReconstruction):
         :param white_on_black: boolean, if True, prints white text on black background, otherwise the opposite
         :return: matplotlib axis instance
         """
-        if white_on_black:
-            text_k = "w"
-            bkg_k = "k"
-        else:
-            text_k = "k"
-            bkg_k = "w"
-
-        if cmap is None:
-            cmap = self._cmap
-        frame_size = np.max(coords.width)
-
-        if log_scale:
-            if v_min is None:
-                v_min = self._v_min_default
-            if v_max is None:
-                v_max = self._v_max_default
-            image_plot = np.log10(image)
-        else:
-            image_plot = image
-        im = ax.matshow(
-            image_plot,
-            origin="lower",
-            extent=[0, frame_size, 0, frame_size],
-            cmap=cmap,
-            vmin=v_min,
-            vmax=v_max,
-        )  # , vmin=0, vmax=2
-
-        ax.get_xaxis().set_visible(False)
-        ax.get_yaxis().set_visible(False)
-        ax.autoscale(False)
-
-        if not no_support:
-            text_dist = "{:.1f}".format(dist_scale) + '"'
-            if "no_scale_bar" not in kwargs or not kwargs["no_scale_bar"]:
-                plot_util.scale_bar(
-                    ax,
-                    frame_size,
-                    dist=dist_scale,
-                    text=text_dist,
-                    font_size=font_size,
-                    color=text_k,
-                )
-            if "no_text" not in kwargs or not kwargs["no_text"]:
-                plot_util.text_description(
-                    ax,
-                    frame_size,
-                    text=text,
-                    color=text_k,
-                    backgroundcolor=bkg_k,
-                    font_size=font_size,
-                )
-
-            if "no_arrow" not in kwargs or not kwargs["no_arrow"]:
-                plot_util.coordinate_arrows(
-                    ax,
-                    frame_size,
-                    coords,
-                    color=text_k,
-                    arrow_size=arrow_size,
-                    font_size=font_size,
-                )
-
-            divider = make_axes_locatable(ax)
-            cax = divider.append_axes("right", size="5%", pad=0.05)
-            cb = plt.colorbar(im, cax=cax, orientation="vertical")
-            cb.set_label(colorbar_label, fontsize=font_size)
-        return ax
+        pass

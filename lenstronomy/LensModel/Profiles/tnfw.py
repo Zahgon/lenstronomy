@@ -203,23 +203,7 @@ class TNFW(LensProfileBase):
         :param r_trunc: truncation radius (angular units)
         :return: M(<r)
         """
-
-        x = r * Rs**-1
-        x = np.maximum(x, self._s)
-        func = (
-            r_trunc**2
-            * (
-                -2 * x * (1 + r_trunc**2)
-                + 4 * (1 + x) * r_trunc * np.arctan(x / r_trunc)
-                - 2 * (1 + x) * (-1 + r_trunc**2) * np.log(Rs)
-                + 2 * (1 + x) * (-1 + r_trunc**2) * np.log(Rs * (1 + x))
-                + 2 * (1 + x) * (-1 + r_trunc**2) * np.log(Rs * r_trunc)
-                - (1 + x) * (-1 + r_trunc**2) * np.log(Rs**2 * (x**2 + r_trunc**2))
-            )
-        ) / (2.0 * (1 + x) * (1 + r_trunc**2) ** 2)
-
-        m_3d = 4 * np.pi * Rs**3 * rho0 * func
-        return m_3d
+        pass
 
     def tnfw_potential(self, R, Rs, rho0, r_trunc):
         """Lensing potential of truncated NFW profile.
@@ -429,4 +413,4 @@ class TNFW(LensProfileBase):
         :param Rs: scale radius
         :return: deflection angle at RS
         """
-        return NFW.rho02alpha(rho0, Rs)
+        pass

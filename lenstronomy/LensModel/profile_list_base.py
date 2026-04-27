@@ -174,56 +174,7 @@ class ProfileListBase(object):
         z_source_convention=None,
         use_jax=False,
     ):
-        if lens_redshift_list is None:
-            lens_redshift_list = [None] * len(lens_model_list)
-        if profile_kwargs_list is None:
-            profile_kwargs_list = [{} for _ in range(len(lens_model_list))]
-
-        # use_jax can be either a bool or list of bools to select specific models to be imported from jaxtronomy
-        # If it's a bool, convert to list of bools
-        if isinstance(use_jax, bool):
-            use_jax = [use_jax] * len(lens_model_list)
-        if True in use_jax:
-            from jaxtronomy.LensModel.profile_list_base import (
-                lens_class as lens_class_jax,
-            )
-
-        func_list = []
-        imported_classes = []
-        imported_profile_kwargs = []
-        for i, lens_type in enumerate(lens_model_list):
-            if lens_type in ["NFW_MC", "NFW_MC_ELLIPSE_POTENTIAL"]:
-                profile_kwargs_list[i]["z_lens"] = lens_redshift_list[i]
-                profile_kwargs_list[i]["z_source"] = z_source_convention
-            if use_jax[i] is True:
-                init_lens_class = lens_class_jax
-            else:
-                init_lens_class = lens_class
-
-            # Creates another instance for dynamic profiles
-            if lens_type in DYNAMIC_PROFILES:
-                lensmodel_class = init_lens_class(
-                    lens_type,
-                    profile_kwargs=profile_kwargs_list[i],
-                )
-            # Otherwise checks if a profile with specific initialization settings has
-            # already been created
-            else:
-                if (lens_type, profile_kwargs_list[i]) not in imported_profile_kwargs:
-                    lensmodel_class = init_lens_class(
-                        lens_type,
-                        profile_kwargs=profile_kwargs_list[i],
-                    )
-                    imported_classes.append(lensmodel_class)
-                    imported_profile_kwargs.append((lens_type, profile_kwargs_list[i]))
-                else:
-                    index = imported_profile_kwargs.index(
-                        (lens_type, profile_kwargs_list[i])
-                    )
-                    lensmodel_class = imported_classes[index]
-
-            func_list.append(lensmodel_class)
-        return func_list
+        pass
 
     def _bool_list(self, k=None):
         """Returns a bool list of the length of the lens models if k = None: returns
@@ -276,7 +227,7 @@ class ProfileListBase(object):
 
         :return: list of parameter names for each lens model
         """
-        return self._param_name_list
+        pass
 
     def check_parameters(self, kwargs_list):
         """Checks whether the parameter list is consistent with the parameters required
@@ -286,27 +237,7 @@ class ProfileListBase(object):
         :return: None or raise ValueError with error message of what parameter is not
             supported.
         """
-
-        name_list = self.param_name_list
-        if len(kwargs_list) != len(name_list):
-            raise ValueError(
-                "length of input parameter list %s does not match length of lens models %s"
-                % (len(kwargs_list), len(name_list))
-            )
-        for i, names in enumerate(name_list):
-            for key in kwargs_list[i]:
-                if key not in names:
-                    raise ValueError(
-                        "parameter %s in lens model is not part of model %s (%s). "
-                        "Parameters allowed are %s"
-                        % (key, i, self._model_list[i], names)
-                    )
-            for name in names:
-                if name not in kwargs_list[i]:
-                    raise ValueError(
-                        "Lens model %s (%s) requires parameter %s which is not provided in input."
-                        % (i, self._model_list[i], name)
-                    )
+        pass
 
 
 def lens_class(

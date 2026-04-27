@@ -198,7 +198,7 @@ class RadialInterpolate(LensProfileBase):
         """
 
         def _integrand(x):
-            return x * 2 * np.pi * self._kappa_r_interp(x, r_bin, kappa_r)
+            pass
 
         m_slice_list = []
         r_min = 0
@@ -222,7 +222,7 @@ class RadialInterpolate(LensProfileBase):
         if not hasattr(self, "_interp_potential"):
 
             def _integrand(x):
-                return self.alpha(x, r_bin, kappa_r)
+                pass
 
             pot_slice_list = []
             r_min = 0

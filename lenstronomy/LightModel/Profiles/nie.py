@@ -61,8 +61,7 @@ class NIE(LightProfileBase):
         :param center_y: center of profile
         :return: light density at 3d radius
         """
-        rho = self._amp2rho(amp)
-        return rho / (r**2 + s_scale**2)
+        pass
 
     @staticmethod
     def _amp2rho(amp):
@@ -72,5 +71,4 @@ class NIE(LightProfileBase):
         :param amp:
         :return: rho
         """
-        factor = np.pi
-        return amp / 2 / factor
+        pass

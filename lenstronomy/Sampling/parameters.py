@@ -535,7 +535,7 @@ class Param(object):
 
         :return: total number of point source images
         """
-        return self._num_images
+        pass
 
     @property
     def linear_solver(self):
@@ -543,7 +543,7 @@ class Param(object):
 
         :return: boolean
         """
-        return self._linear_solver
+        pass
 
     def args2kwargs(self, args, bijective=False, jax=False):
         """
@@ -644,39 +644,14 @@ class Param(object):
         :param kwargs_tracer_source: tracer of the source light keyword argument list
         :return: numpy array of parameters
         """
-        args = self.lensParams.set_params(kwargs_lens)
-        args += self.sourceParams.set_params(kwargs_source)
-        args += self.lensLightParams.set_params(kwargs_lens_light)
-        args += self.pointSourceParams.set_params(kwargs_ps)
-        args += self.specialParams.set_params(kwargs_special)
-        args += self.extinctionParams.set_params(kwargs_extinction)
-        args += self.tracerSourceParams.set_params(kwargs_tracer_source)
-        return np.array(args, dtype=float)
+        pass
 
     def param_limits(self):
         """
 
         :return: lower and upper limits of the arguments being sampled
         """
-        lower_limit = self.kwargs2args(
-            kwargs_lens=self.lensParams.lower_limit,
-            kwargs_source=self.sourceParams.lower_limit,
-            kwargs_lens_light=self.lensLightParams.lower_limit,
-            kwargs_ps=self.pointSourceParams.lower_limit,
-            kwargs_special=self.specialParams.lower_limit,
-            kwargs_extinction=self.extinctionParams.lower_limit,
-            kwargs_tracer_source=self.tracerSourceParams.lower_limit,
-        )
-        upper_limit = self.kwargs2args(
-            kwargs_lens=self.lensParams.upper_limit,
-            kwargs_source=self.sourceParams.upper_limit,
-            kwargs_lens_light=self.lensLightParams.upper_limit,
-            kwargs_ps=self.pointSourceParams.upper_limit,
-            kwargs_special=self.specialParams.upper_limit,
-            kwargs_extinction=self.extinctionParams.upper_limit,
-            kwargs_tracer_source=self.tracerSourceParams.upper_limit,
-        )
-        return lower_limit, upper_limit
+        pass
 
     def num_param(self):
         """
@@ -709,11 +684,7 @@ class Param(object):
 
         :return: number of linear basis set coefficients that are solved for
         """
-        num = 0
-        num += self.sourceParams.num_param_linear()
-        num += self.lensLightParams.num_param_linear()
-        num += self.pointSourceParams.num_param_linear()
-        return num
+        pass
 
     def image2source_plane(
         self, kwargs_source, kwargs_lens, kwargs_special=None, image_plane=False
@@ -846,16 +817,7 @@ class Param(object):
         kwargs_logsampling_lens: list of list of parameters to sample in log10 :param
         log_sampling_lens: [[i_1, ['param_name1', 'param_name2', ...]], [...], ...]
         :return: updated kwargs_logsampling_lens."""
-        for setting in log_sampling_lens:
-            i_1, param_list = setting
-            if type(param_list) == list:
-                kwargs_logsampling_lens[i_1] = param_list
-            else:
-                raise TypeError(
-                    "Bad format for constraint setting: got %s. This should be in the format [[i_1, ['param_name1', 'param_name2', ...]], [...], ...]"
-                    % param_list
-                )
-        return kwargs_logsampling_lens
+        pass
 
     @staticmethod
     def _fix_joint_param(kwargs_list_2, joint_setting_list):
@@ -865,12 +827,7 @@ class Param(object):
         :param joint_setting_list: [[i_1, k_2, ['param_name1', 'param_name2', ...]], [...], ...]
         :return: fixes entries in kwargs_list_2 that are joint with other kwargs_list as defined in joint_setting_list
         """
-        kwargs_list_2_update = copy.deepcopy(kwargs_list_2)
-        for setting in joint_setting_list:
-            i_1, k_2, param_list = setting
-            for param_name in param_list:
-                kwargs_list_2_update[k_2][param_name] = 0
-        return kwargs_list_2_update
+        pass
 
     def update_lens_scaling(self, kwargs_special, kwargs_lens, inverse=False):
         """Multiplies the scaling parameters of the profiles.
@@ -927,16 +884,7 @@ class Param(object):
         return kwargs_lens_updated
 
     def _add_fixed_lens(self, kwargs_fixed, kwargs_init):
-        kwargs_fixed_update = copy.deepcopy(kwargs_fixed)
-        if self._solver is True:
-            if kwargs_init is None:
-                raise ValueError(
-                    "kwargs_lens_init must be specified when the point source solver is enabled!"
-                )
-            kwargs_fixed_update = self._solver_module.add_fixed_lens(
-                kwargs_fixed_update, kwargs_init
-            )
-        return kwargs_fixed_update
+        pass
 
     def update_kwargs_model(self, kwargs_special):
         """Updates model keyword arguments with redshifts being sampled.
@@ -1003,12 +951,7 @@ class Param(object):
         kwargs_lens: lens model keyword argument list :param kwargs_ps: point source
         model keyword argument list :return: Euclidean distance between the ray-shooting
         of the image positions."""
-        if self._solver is True:
-            image_x, image_y = kwargs_ps[0]["ra_image"], kwargs_ps[0]["dec_image"]
-            dist = self._solver_module.check_solver(image_x, image_y, kwargs_lens)
-            return np.max(dist)
-        else:
-            return 0
+        pass
 
     @property
     def fixed_kwargs_list(self):
@@ -1016,61 +959,11 @@ class Param(object):
 
         :return: list of fixed keyword arguments
         """
-
-        return (
-            self.lensParams.kwargs_fixed,
-            self.sourceParams.kwargs_fixed,
-            self.lensLightParams.kwargs_fixed,
-            self.pointSourceParams.kwargs_fixed,
-            self.specialParams.kwargs_fixed,
-            self.extinctionParams.kwargs_fixed,
-            self.tracerSourceParams.kwargs_fixed,
-        )
+        pass
 
     def print_setting(self):
         """Prints the setting of the parameter class.
 
         :return:
         """
-        num, param_list = self.num_param()
-        num_linear = self.num_param_linear()
-
-        # TODO print settings of specialParams?
-        print("The following model options are chosen:")
-        print("Lens models:", self._lens_model_list)
-        print("Source models:", self._source_light_model_list)
-        print("Lens light models:", self._lens_light_model_list)
-        print("Point source models:", self._point_source_model_list)
-        print("===================")
-        print("The following parameters are being fixed:")
-        print("Lens:", self.lensParams.kwargs_fixed)
-        print("Source:", self.sourceParams.kwargs_fixed)
-        print("Lens light:", self.lensLightParams.kwargs_fixed)
-        print("Point source:", self.pointSourceParams.kwargs_fixed)
-        print("Tracer Source:", self.tracerSourceParams.kwargs_fixed)
-        print("===================")
-        print("Joint parameters for different models")
-        print("Joint lens with lens:", self._joint_lens_with_lens)
-        print(
-            "Joint lens light with lens light:", self._joint_lens_light_with_lens_light
-        )
-        print("Joint source with source:", self._joint_source_with_source)
-        print("Joint lens with light:", self._joint_lens_with_light)
-        print("Joint source with point source:", self._joint_source_with_point_source)
-        print(
-            "Joint lens light with point source:",
-            self._joint_lens_light_with_point_source,
-        )
-        print(
-            "Joint source light with tracer source:",
-            self._joint_source_light_with_tracer,
-        )
-        print("Mass scaling:", self._num_scale_factor, "groups")
-        print("General lens scaling:", self._general_scaling_masks)
-        print("===================")
-        print("Number of non-linear parameters being sampled: ", num)
-        print("Parameters being sampled: ", param_list)
-        print("Number of linear parameters being solved for: ", num_linear)
-        print("===================")
-        print("The log10 of following parameters is being sampled:")
-        print("Lens:", self.lensParams.kwargs_logsampling)
+        pass

@@ -189,13 +189,7 @@ class MultiGaussian(LensProfileBase):
         :param scale_factor: global factor applied to each amplitude
         :return: total 3D mass evaluated within `r`
         """
-        # Initialize total enclosed mass
-        mass_3d = np.zeros_like(R, dtype=float)
-        # Loop through each Gaussian component
-        for i in range(len(amp)):
-            # Add enclosed mass of ith Gaussian to total
-            mass_3d += self.gaussian.mass_3d_lens(R, scale_factor * amp[i], sigma[i])
-        return mass_3d
+        pass
 
 
 class MultiGaussianEllipsePotential(LensProfileBase):
@@ -377,9 +371,4 @@ class MultiGaussianEllipsePotential(LensProfileBase):
         :param scale_factor: global factor applied to each amplitude
         :return: total 3D mass evaluated within `r`
         """
-        mass_3d = np.zeros_like(R, dtype=float)
-        for i in range(len(amp)):
-            mass_3d += self.gaussian_ellipse_potential.mass_3d_lens(
-                R, scale_factor * amp[i], sigma[i], e1, e2
-            )
-        return mass_3d
+        pass

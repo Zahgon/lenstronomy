@@ -53,8 +53,7 @@ class PseudoJaffe(object):
         :param Ra:
         :return:
         """
-        rho0 = self.lens.sigma2rho(amp, Ra, Rs)
-        return self.lens.density(r, rho0, Ra, Rs)
+        pass
 
 
 class PseudoJaffeEllipse(object):
@@ -114,4 +113,4 @@ class PseudoJaffeEllipse(object):
         :param Rs:
         :return:
         """
-        return self.spherical.light_3d(r, amp, Ra, Rs)
+        pass

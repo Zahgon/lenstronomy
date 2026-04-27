@@ -41,8 +41,7 @@ class DataAPI(SingleBand):
 
         :return: instance of Data() class
         """
-        data_class = ImageData(**self.kwargs_data)
-        return data_class
+        pass
 
     @property
     def kwargs_data(self):
@@ -50,37 +49,4 @@ class DataAPI(SingleBand):
 
         :return: keyword arguments for ImageData class instance
         """
-        # default pixel grid
-        if self._kwargs_pixel_grid is None:
-            (
-                _,
-                _,
-                ra_at_xy_0,
-                dec_at_xy_0,
-                _,
-                _,
-                transform_pix2angle,
-                _,
-            ) = util.make_grid_with_coordtransform(
-                numPix=self.numpix,
-                deltapix=self.pixel_scale,
-                subgrid_res=1,
-                left_lower=False,
-                inverse=False,
-            )
-        # user defined pixel grid
-        else:
-            ra_at_xy_0 = self._kwargs_pixel_grid["ra_at_xy_0"]
-            dec_at_xy_0 = self._kwargs_pixel_grid["dec_at_xy_0"]
-            transform_pix2angle = self._kwargs_pixel_grid["transform_pix2angle"]
-        # CCD gain corrected exposure time to allow a direct Poisson estimates based on IID counts
-        scaled_exposure_time = self.flux_iid(1)
-        kwargs_data = {
-            "image_data": np.zeros((self.numpix, self.numpix)),
-            "ra_at_xy_0": ra_at_xy_0,
-            "dec_at_xy_0": dec_at_xy_0,
-            "transform_pix2angle": transform_pix2angle,
-            "background_rms": self.background_noise,
-            "exposure_time": scaled_exposure_time,
-        }
-        return kwargs_data
+        pass

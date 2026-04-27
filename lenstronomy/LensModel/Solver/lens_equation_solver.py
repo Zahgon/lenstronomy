@@ -633,32 +633,7 @@ class LensEquationSolver(object):
          abs(magnification) larger than this number
         :returns: (exact) angular position of (multiple) images ra_pos, dec_pos in units of angle
         """
-
-        x_mins, y_mins = self.image_position_from_source(
-            sourcePos_x,
-            sourcePos_y,
-            kwargs_lens,
-            min_distance=min_distance,
-            search_window=search_window,
-            precision_limit=precision_limit,
-            num_iter_max=num_iter_max,
-            arrival_time_sort=arrival_time_sort,
-            initial_guess_cut=initial_guess_cut,
-            verbose=verbose,
-            x_center=x_center,
-            y_center=y_center,
-            num_random=num_random,
-            non_linear=non_linear,
-            magnification_limit=magnification_limit,
-        )
-        mag_list = np.abs(self.lensModel.magnification(x_mins, y_mins, kwargs_lens))
-        x_mins_sorted = util.selectBest(x_mins, mag_list, numImages)
-        y_mins_sorted = util.selectBest(y_mins, mag_list, numImages)
-        if arrival_time_sort:
-            x_mins_sorted, y_mins_sorted = self.sort_arrival_times(
-                x_mins_sorted, y_mins_sorted, kwargs_lens
-            )
-        return x_mins_sorted, y_mins_sorted
+        pass
 
     def sort_arrival_times(self, x_mins, y_mins, kwargs_lens):
         """Sort arrival times (fermat potential) of image positions in increasing order
@@ -696,11 +671,4 @@ def analytical_lens_model_support(lens_model_list):
     :return: True if analytical solver can be used, False if not
     :rtype: bool
     """
-    model_list = copy.deepcopy(lens_model_list)
-    if "CONVERGENCE" in model_list:
-        index_convergence = lens_model_list.index("CONVERGENCE")
-        model_list.pop(index_convergence)
-    if model_list in SUPPORTED_LENS_MODELS_ANALYTICAL:
-        return True
-    else:
-        return False
+    pass

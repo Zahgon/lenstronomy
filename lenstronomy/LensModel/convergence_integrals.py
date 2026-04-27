@@ -50,30 +50,7 @@ def potential_from_kappa_grid_adaptive(
         degraded pixels
     :return: lensing potential in a 2d grid at positions x_grid, y_grid
     """
-    kappa_low_res = image_util.re_size(kappa_high_res, factor=low_res_factor)
-    num_pix = len(kappa_high_res) * 2
-    if num_pix % 2 == 0:
-        num_pix += 1
-    grid_spacing_low_res = grid_spacing * low_res_factor
-    kernel = potential_kernel(num_pix, grid_spacing)
-    kernel_low_res, kernel_high_res = kernel_util.split_kernel(
-        kernel, high_res_kernel_size, low_res_factor
-    )
-    kernel_low_res /= low_res_factor**2
-    # , normalized = False
-
-    f_high_res = (
-        scp.fftconvolve(kappa_high_res, kernel_high_res, mode="same")
-        / np.pi
-        * grid_spacing**2
-    )
-    f_high_res = image_util.re_size(f_high_res, low_res_factor)
-    f_low_res = (
-        scp.fftconvolve(kappa_low_res, kernel_low_res, mode="same")
-        / np.pi
-        * grid_spacing_low_res**2
-    )
-    return f_high_res + f_low_res
+    pass
 
 
 @export
@@ -116,48 +93,7 @@ def deflection_from_kappa_grid_adaptive(
         degraded pixels
     :return: numerical deflection angles in x- and y- direction
     """
-    kappa_low_res = image_util.re_size(kappa_high_res, factor=low_res_factor)
-    num_pix = len(kappa_high_res) * 2
-    if num_pix % 2 == 0:
-        num_pix += 1
-
-    kernel_x, kernel_y = deflection_kernel(num_pix, grid_spacing)
-    grid_spacing_low_res = grid_spacing * low_res_factor
-
-    kernel_low_res_x, kernel_high_res_x = kernel_util.split_kernel(
-        kernel_x, high_res_kernel_size, low_res_factor
-    )
-    kernel_low_res_x /= low_res_factor**2
-    # , normalized=False
-    f_x_high_res = (
-        scp.fftconvolve(kappa_high_res, kernel_high_res_x, mode="same")
-        / np.pi
-        * grid_spacing**2
-    )
-    f_x_high_res = image_util.re_size(f_x_high_res, low_res_factor)
-    f_x_low_res = (
-        scp.fftconvolve(kappa_low_res, kernel_low_res_x, mode="same")
-        / np.pi
-        * grid_spacing_low_res**2
-    )
-    f_x = f_x_high_res + f_x_low_res
-
-    kernel_low_res_y, kernel_high_res_y = kernel_util.split_kernel(
-        kernel_y, high_res_kernel_size, low_res_factor, normalized=False
-    )
-    f_y_high_res = (
-        scp.fftconvolve(kappa_high_res, kernel_high_res_y, mode="same")
-        / np.pi
-        * grid_spacing**2
-    )
-    f_y_high_res = image_util.re_size(f_y_high_res, low_res_factor)
-    f_y_low_res = (
-        scp.fftconvolve(kappa_low_res, kernel_low_res_y, mode="same")
-        / np.pi
-        * grid_spacing_low_res**2
-    )
-    f_y = f_y_high_res + f_y_low_res
-    return f_x, f_y
+    pass
 
 
 @export

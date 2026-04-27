@@ -91,71 +91,8 @@ class MultiplaneFast(object):
             documentation in QuadOptimizer.param_manager)
         :return: the xy coordinate of each ray traced back to the source plane
         """
-        index = self._param_class.to_vary_index
-        # these do not depend on kwargs_lens_array
-        x, y, alpha_x, alpha_y = self._ray_shooting_fast_foreground()
-        # evaluate main deflector deflection angles
-
-        (
-            x,
-            y,
-            alpha_x,
-            alpha_y,
-        ) = self.lens_model_to_vary.lens_model.ray_shooting_partial_comoving(
-            x,
-            y,
-            alpha_x,
-            alpha_y,
-            self._z_lens,
-            self._z_lens,
-            kwargs_lens[0:index],
-            include_z_start=True,
-        )
-        # ray trace through background halos
-        x, y, _, _ = self.lens_model_fixed.lens_model.ray_shooting_partial_comoving(
-            x,
-            y,
-            alpha_x,
-            alpha_y,
-            self._z_lens,
-            self._z_source,
-            kwargs_lens[index:],
-            check_convention=False,
-        )
-        beta_x, beta_y = self.lens_model_fixed.lens_model.co_moving2angle_source(x, y)
-        return beta_x, beta_y
+        pass
 
     def _ray_shooting_fast_foreground(self):
         """Does the ray tracing through the foreground halos only once."""
-
-        if self._foreground_rays is None:
-            # These do not depend on the kwargs being optimized for
-            kw = self._param_class.kwargs_lens
-            index = self._param_class.to_vary_index
-            kwargs_lens = kw[index:]
-
-            x0, y0 = np.zeros_like(self._x_image), np.zeros_like(self._y_image)
-
-            (
-                x,
-                y,
-                alpha_x,
-                alpha_y,
-            ) = self.lens_model_fixed.lens_model.ray_shooting_partial_comoving(
-                x0,
-                y0,
-                self._x_image,
-                self._y_image,
-                z_start=0.0,
-                z_stop=self._z_lens,
-                kwargs_lens=kwargs_lens,
-            )
-
-            self._foreground_rays = (x, y, alpha_x, alpha_y)
-
-        return (
-            self._foreground_rays[0],
-            self._foreground_rays[1],
-            self._foreground_rays[2],
-            self._foreground_rays[3],
-        )
+        pass

@@ -90,9 +90,7 @@ def add_background(image, sigma_bkd):
     :param sigma_bkd: background noise (sigma)
     :return: a realisation of Gaussian noise of the same size as image
     """
-    nx, ny = np.shape(image)
-    background = np.random.randn(nx, ny) * sigma_bkd
-    return background
+    pass
 
 
 @export
@@ -105,20 +103,14 @@ def add_poisson(image, exp_time):
     :param exp_time: exposure time
     :return: Poisson noise realization of input image
     """
-
-    # Gaussian approximation for Poisson distribution, normalized to exposure time
-    sigma = np.sqrt(np.abs(image) / exp_time)
-    nx, ny = np.shape(image)
-    poisson = np.random.randn(nx, ny) * sigma
-    return poisson
+    pass
 
 
 @export
 def rotateImage(img, angle):
     """Querries scipy.ndimage.rotate routine :param img: image to be rotated :param
     angle: angle to be rotated (radian) :return: rotated image."""
-    imgR = ndimage.rotate(img, angle, reshape=False)
-    return imgR
+    pass
 
 
 @export
@@ -129,8 +121,7 @@ def shift_image(img, shift):
     :param shift: sequence containing x and y shift in pixels
     :return: shifted image
     """
-    img_s = ndimage.shift(img, shift)
-    return img_s
+    pass
 
 
 @export
@@ -145,10 +136,7 @@ def re_size_array(x_in, y_in, input_values, x_out, y_out):
     :param y_out:
     :return:
     """
-    from scipy.interpolate import RectBivariateSpline
-
-    func = RectBivariateSpline(x_in, y_in, z=input_values, kx=1, ky=1, s=0)
-    return func(x_out, y_out)
+    pass
 
 
 @export
@@ -159,12 +147,7 @@ def symmetry_average(image, symmetry):
     :param symmetry:
     :return:
     """
-    img_sym = np.zeros_like(image)
-    angle = 360.0 / symmetry
-    for i in range(symmetry):
-        img_sym += rotateImage(image, angle * i)
-    img_sym /= symmetry
-    return img_sym
+    pass
 
 
 @export
@@ -197,20 +180,7 @@ def coordInImage(x_coord, y_coord, num_pix, deltapix):
 
     :returns: image positions within the pixel image
     """
-    idex = []
-    min_ = -deltapix * num_pix / 2
-    max_ = deltapix * num_pix / 2
-    for i in range(len(x_coord)):  # sum over image positions
-        if (
-            x_coord[i] < min_
-            or x_coord[i] > max_
-            or y_coord[i] < min_
-            or y_coord[i] > max_
-        ):
-            idex.append(i)
-    x_coord = np.delete(x_coord, idex, axis=0)
-    y_coord = np.delete(y_coord, idex, axis=0)
-    return x_coord, y_coord
+    pass
 
 
 @export
@@ -243,51 +213,14 @@ def rebin_image(bin_size, image, wht_map, sigma_bkg, ra_coords, dec_coords, idex
     :param bin_size: number of pixels (per axis) to merge
     :return:
     """
-    numPix = int(len(image) / bin_size)
-    numPix_precut = numPix * bin_size
-    factor = int(len(image) / numPix)
-    if not numPix * bin_size == len(image):
-        image_precut = image[0:numPix_precut, 0:numPix_precut]
-    else:
-        image_precut = image
-    image_resized = re_size(image_precut, factor)
-    image_resized *= bin_size**2
-    wht_map_resized = re_size(wht_map[0:numPix_precut, 0:numPix_precut], factor)
-    sigma_bkg_resized = bin_size * sigma_bkg
-    ra_coords_resized = re_size(ra_coords[0:numPix_precut, 0:numPix_precut], factor)
-    dec_coords_resized = re_size(dec_coords[0:numPix_precut, 0:numPix_precut], factor)
-    idex_mask_resized = re_size(idex_mask[0:numPix_precut, 0:numPix_precut], factor)
-    idex_mask_resized[idex_mask_resized > 0] = 1
-    return (
-        image_resized,
-        wht_map_resized,
-        sigma_bkg_resized,
-        ra_coords_resized,
-        dec_coords_resized,
-        idex_mask_resized,
-    )
+    pass
 
 
 @export
 def rebin_coord_transform(factor, x_at_radec_0, y_at_radec_0, Mpix2coord, Mcoord2pix):
     """Adopt coordinate system and transformation between angular and pixel coordinates
     of a re-binned image."""
-    factor = int(factor)
-    Mcoord2pix_resized = Mcoord2pix / factor
-    Mpix2coord_resized = Mpix2coord * factor
-    x_at_radec_0_resized = (x_at_radec_0 + 0.5) / factor - 0.5
-    y_at_radec_0_resized = (y_at_radec_0 + 0.5) / factor - 0.5
-    ra_at_xy_0_resized, dec_at_xy_0_resized = util.map_coord2pix(
-        -x_at_radec_0_resized, -y_at_radec_0_resized, 0, 0, Mpix2coord_resized
-    )
-    return (
-        ra_at_xy_0_resized,
-        dec_at_xy_0_resized,
-        x_at_radec_0_resized,
-        y_at_radec_0_resized,
-        Mpix2coord_resized,
-        Mcoord2pix_resized,
-    )
+    pass
 
 
 @export
@@ -296,17 +229,7 @@ def stack_images(image_list, wht_list, sigma_list):
 
     :return:
     """
-    image_stacked = np.zeros_like(image_list[0])
-    wht_stacked = np.zeros_like(image_stacked)
-    sigma_stacked = 0.0
-    for i in range(len(image_list)):
-        image_stacked += image_list[i] * wht_list[i]
-        sigma_stacked += sigma_list[i] ** 2 * np.median(wht_list[i])
-        wht_stacked += wht_list[i]
-    image_stacked /= wht_stacked
-    sigma_stacked /= np.median(wht_stacked)
-    wht_stacked /= len(wht_list)
-    return image_stacked, wht_stacked, np.sqrt(sigma_stacked)
+    pass
 
 
 @export
@@ -318,28 +241,7 @@ def cut_edges(image, num_pix):
     :param num_pix: square size of cut out image
     :return: cutout image with size numPix
     """
-    nx, ny = image.shape
-    if nx < num_pix or ny < num_pix:
-        raise ValueError(
-            "image can not be resized, in routine cut_edges with image shape (%s %s) "
-            "and desired new shape (%s %s)" % (nx, ny, num_pix, num_pix)
-        )
-    if (nx % 2 == 0 and ny % 2 == 1) or (nx % 2 == 1 and ny % 2 == 0):
-        raise ValueError(
-            "image with odd and even axis (%s %s) not supported for re-sizing"
-            % (nx, ny)
-        )
-    if (nx % 2 == 0 and num_pix % 2 == 1) or (nx % 2 == 1 and num_pix % 2 == 0):
-        raise ValueError(
-            "image can only be re-sized from even to even or odd to odd number."
-        )
-
-    x_min = int((nx - num_pix) / 2)
-    y_min = int((ny - num_pix) / 2)
-    x_max = nx - x_min
-    y_max = ny - y_min
-    resized = image[x_min:x_max, y_min:y_max]
-    return copy.deepcopy(resized)
+    pass
 
 
 @export
@@ -350,14 +252,7 @@ def radial_profile(data, center):
     :param center: center [x, y] from which pixel to compute the radial profile
     :return: radial profile (in units pixel)
     """
-    y, x = np.indices(data.shape)
-    r = np.sqrt((x - center[0]) ** 2 + (y - center[1]) ** 2)
-    r = r.astype(int)
-
-    tbin = np.bincount(r.ravel(), data.ravel())
-    nr = np.bincount(r.ravel())
-    radialprofile = tbin / nr
-    return radialprofile
+    pass
 
 
 @export

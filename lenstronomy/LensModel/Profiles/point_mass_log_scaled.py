@@ -76,5 +76,4 @@ class PointMassLogScaled(LensProfileBase):
         :param log10_theta_E: log10 of the Einstein radius (in arcsec)
         :return: 3D mass enclosed within radius r
         """
-        theta_E = self._theta_e(log10_theta_E)
-        return self.point_mass.mass_3d_lens(r, theta_E)
+        pass

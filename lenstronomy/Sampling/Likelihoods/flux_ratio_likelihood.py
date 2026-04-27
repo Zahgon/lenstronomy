@@ -137,8 +137,4 @@ class FluxRatioLikelihood(object):
 
         :return: integer, number of data points associated with the flux ratios
         """
-        num = 0
-        for k in range(self._num_point_sources):
-            if self._flux_ratio_measurement_bool[k] is True:
-                num += len(self._flux_ratios[k])
-        return num
+        pass

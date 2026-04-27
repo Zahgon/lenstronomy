@@ -121,15 +121,7 @@ class JointLinear(MultiLinear):
 
         :return: 1d numpy array
         """
-        d = []
-        for i in range(self._num_bands):
-            if self._compute_bool[i] is True:
-                d_i = self._imageModel_list[i].data_response
-                if len(d) == 0:
-                    d = d_i
-                else:
-                    d = np.append(d, d_i)
-        return d
+        pass
 
     def _array2image_list(self, array):
         """Maps 1d vector of joint exposures in list of 2d images of single exposures.

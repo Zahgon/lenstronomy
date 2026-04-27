@@ -23,15 +23,11 @@ class SersicUtil(object):
     def k_bn(self, n, Re):
         """Returns normalisation of the sersic profile such that Re is the half light
         radius given n_sersic slope."""
-        bn = self.b_n(n)
-        k = bn * Re ** (-1.0 / n)
-        return k, bn
+        pass
 
     def k_Re(self, n, k):
         """"""
-        bn = self.b_n(n)
-        Re = (bn / k) ** n
-        return Re
+        pass
 
     @staticmethod
     def b_n(n):
@@ -166,17 +162,7 @@ class SersicUtil(object):
         :param n_sersic: Sersic index
         :return: integrated flux to infinity
         """
-        bn = self.b_n(n_sersic)
-        return (
-            I_eff
-            * r_eff**2
-            * 2
-            * np.pi
-            * n_sersic
-            * np.exp(bn)
-            / bn ** (2 * n_sersic)
-            * scipy.special.gamma(2 * n_sersic)
-        )
+        pass
 
     def total_flux(self, amp, R_sersic, n_sersic, e1=0, e2=0, **kwargs):
         """Computes analytical integral to compute total flux of the Sersic profile.
@@ -189,14 +175,7 @@ class SersicUtil(object):
         :param e2: eccentricity
         :return: Analytic integral of the total flux of the Sersic profile
         """
-        # compute product average half-light radius
-        if self._sersic_major_axis:
-            phi_G, q = param_util.ellipticity2phi_q(e1, e2)
-            # translate semi-major axis R_eff into product averaged definition for circularization
-            r_eff = R_sersic * np.sqrt(q)
-        else:
-            r_eff = R_sersic
-        return self._total_flux(r_eff=r_eff, I_eff=amp, n_sersic=n_sersic)
+        pass
 
     def _R_stable(self, R):
         """Floor R_ at self._smoothing for numerical stability.

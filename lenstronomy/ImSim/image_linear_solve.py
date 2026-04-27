@@ -320,13 +320,7 @@ class ImageLinearFit(ImageModel):
 
         :return: number of linear coefficients to be solved for in the linear inversion
         """
-        num = 0
-
-        if self._pixelbased_bool is False:
-            num += self.SourceModel.num_param_linear(kwargs_source)
-            num += self.LensLightModel.num_param_linear(kwargs_lens_light)
-        num += self.PointSource.num_basis(kwargs_ps, kwargs_lens)
-        return num
+        pass
 
     def linear_response_matrix(
         self,
@@ -434,11 +428,7 @@ class ImageLinearFit(ImageModel):
         :param kwargs_ps: list of dicts containing point source keyword arguments
         :return: list of linear coefficients
         """
-        param = []
-        param += self.SourceModel.linear_param_from_kwargs(kwargs_source)
-        param += self.LensLightModel.linear_param_from_kwargs(kwargs_lens_light)
-        param += self.PointSource.linear_param_from_kwargs(kwargs_ps)
-        return param
+        pass
 
     def update_pixel_kwargs(self, kwargs_source, kwargs_lens_light):
         """Update kwargs arguments for pixel-based profiles with fixed properties such
@@ -480,21 +470,7 @@ class ImageLinearFit(ImageModel):
         :param cov_param: covariance matrix of liner inversion parameters
         :return: diagonal covariance errors at the positions (x_grid, y_grid)
         """
-
-        error_map = np.zeros_like(x_grid)
-        basis_functions, n_source = self.SourceModel.functions_split(
-            x_grid, y_grid, kwargs_source
-        )
-        basis_functions = np.array(basis_functions)
-
-        if cov_param is not None:
-            for i in range(len(error_map)):
-                error_map[i] = (
-                    basis_functions[:, i]
-                    .T.dot(cov_param[:n_source, :n_source])
-                    .dot(basis_functions[:, i])
-                )
-        return error_map
+        pass
 
     def point_source_linear_response_set(
         self, kwargs_ps, kwargs_lens, kwargs_special=None, with_amp=True

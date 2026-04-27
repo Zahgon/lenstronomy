@@ -62,34 +62,7 @@ class FluxCalibration(object):
         :param print_key: string, print statement
         :return: multi_band_list, [chi2_list, pos_list, vel_list]
         """
-        init_pos = self.chain.get_args(self.chain.multi_band_list)
-        pool = choose_pool(mpi=mpi, processes=threadCount)
-        num_param = self.chain.num_param
-        lower_limit = [scaling_lower_limit] * num_param
-        upper_limit = [scaling_upper_limit] * num_param
-
-        pso = ParticleSwarmOptimizer(
-            self.chain, lower_limit, upper_limit, n_particles, pool=pool
-        )
-        pso.set_global_best(
-            init_pos, [0] * len(init_pos), self.chain.likelihood(init_pos)
-        )
-
-        if pool.is_master():
-            print("Computing the %s ..." % print_key)
-
-        time_start = time.time()
-
-        result, [chi2_list, pos_list, vel_list] = pso.optimize(n_iterations)
-
-        multi_band_list = self.chain.update_data(result)
-
-        if pool.is_master():
-            time_end = time.time()
-            print("parameters found: ", result)
-            print(time_end - time_start, "time used for ", print_key)
-            print("Calibration completed for bands %s." % self._calibrate_bands)
-        return multi_band_list, [chi2_list, pos_list, vel_list]
+        pass
 
 
 class CalibrationLikelihood(object):
@@ -149,11 +122,7 @@ class CalibrationLikelihood(object):
         :param multi_band_list: list of multi_band [[kwargs_data, kwargs_psf, kwargs_numeric], [...], ...]
         :return:
         """
-        args = []
-        for i, band in enumerate(multi_band_list):
-            if self._calibrate_bands[i]:
-                args.append(band[0].get("flux_scaling", 1))
-        return args
+        pass
 
     @property
     def num_param(self):

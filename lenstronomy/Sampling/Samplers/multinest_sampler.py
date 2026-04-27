@@ -97,65 +97,7 @@ class MultiNestSampler(NestedSampler):
         :param kwargs_run: kwargs directly passed to pymultinest.run
         :return: samples, means, logZ, logZ_err, logL, stats
         """
-        print("prior type :", self.prior_type)
-        print("parameter names :", self.param_names)
-
-        if self._pymultinest_installed:
-            self._pymultinest.run(
-                self.log_likelihood,
-                self.prior,
-                self.n_dims,
-                outputfiles_basename=self.files_basename,
-                resume=False,
-                verbose=True,
-                init_MPI=self._use_mpi,
-                **kwargs_run
-            )
-
-            analyzer = self._Analyzer(
-                self.n_dims, outputfiles_basename=self.files_basename
-            )
-            samples = analyzer.get_equal_weighted_posterior()[:, :-1]
-            data = analyzer.get_data()  # gets data from the *.txt output file
-            stats = analyzer.get_stats()
-
-        else:
-            # in case MultiNest was not compiled properly, for unit tests
-            samples = np.zeros((1, self.n_dims))
-            data = np.zeros((self.n_dims, 3))
-            stats = {
-                "global evidence": np.zeros(self.n_dims),
-                "global evidence error": np.zeros(self.n_dims),
-                "modes": [{"mean": np.zeros(self.n_dims)}],
-            }
-
-        logL = -0.5 * data[:, 1]  # since the second data column is -2*logL
-        logZ = stats["global evidence"]
-        logZ_err = stats["global evidence error"]
-        # or better to use stats['marginals'][:]['median'] ???
-        means = stats["modes"][0]["mean"]
-
-        print(
-            "MultiNest output files have been saved to {}*".format(self.files_basename)
-        )
-
-        if self._rm_output and self._is_master:
-            shutil.rmtree(self._output_dir, ignore_errors=True)
-            print("MultiNest output directory removed")
-
-        return samples, means, logZ, logZ_err, logL, stats
+        pass
 
     def _check_install(self):
-        try:
-            import pymultinest
-            from pymultinest.analyse import Analyzer
-        except:
-            print(
-                "Warning : MultiNest/pymultinest not properly installed (results might be unexpected). \
-                    You can get it from : https://johannesbuchner.github.io/PyMultiNest/pymultinest.html"
-            )
-            self._pymultinest_installed = False
-        else:
-            self._pymultinest_installed = True
-            self._pymultinest = pymultinest
-            self._Analyzer = Analyzer
+        pass

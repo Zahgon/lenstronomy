@@ -104,8 +104,7 @@ class Hernquist(LensProfileBase):
         :param Rs: Hernquist radius
         :return: enclosed mass
         """
-        mass_3d = 2 * np.pi * Rs**3 * rho0 * r**2 / (r + Rs) ** 2
-        return mass_3d
+        pass
 
     def mass_3d_lens(self, r, sigma0, Rs):
         """Mass enclosed a 3d sphere or radius r for lens parameterisation This function
@@ -116,8 +115,7 @@ class Hernquist(LensProfileBase):
         :param Rs: Hernquist radius
         :return: enclosed mass in 3d
         """
-        rho0 = self.sigma2rho(sigma0, Rs)
-        return self.mass_3d(r, rho0, Rs)
+        pass
 
     def mass_2d(self, r, rho0, Rs):
         """Mass enclosed projected 2d sphere of radius r.
@@ -153,8 +151,7 @@ class Hernquist(LensProfileBase):
         :param Rs: Hernquist radius
         :return: total mass within profile
         """
-        m_tot = 2 * np.pi * rho0 * Rs**3
-        return m_tot
+        pass
 
     def function(self, x, y, sigma0, Rs, center_x=0, center_y=0):
         """Lensing potential, which is given by:
@@ -312,9 +309,4 @@ class Hernquist(LensProfileBase):
         :param center_y: y-center of the profile (units of angle)
         :return: gravitational potential at projected radius
         """
-        x_ = x - center_x
-        y_ = y - center_y
-        r = np.sqrt(x_**2 + y_**2)
-        M = self.mass_tot(rho0, Rs)
-        pot = M / (r + Rs)
-        return pot
+        pass

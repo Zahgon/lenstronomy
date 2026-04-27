@@ -155,8 +155,7 @@ class TNFWC(LensProfileBase):
         :param r_trunc: truncation radius [arcsec]
         :return: M(<r)
         """
-        integrand = lambda x: x**2 * self.density(x, Rs, rho0, r_core, r_trunc)
-        return 4 * np.pi * quad(integrand, 0, r)[0]
+        pass
 
     def mass_3d_lens(self, r, Rs, alpha_Rs, r_core, r_trunc):
         """Mass enclosed a 3d sphere or radius r. This function takes as input the
@@ -169,9 +168,7 @@ class TNFWC(LensProfileBase):
         :param r_trunc: truncation radius [arcsec]
         :return: M(<r)
         """
-        rho0 = self.alpha2rho0(alpha_Rs, Rs, r_core, r_trunc)
-        m_3d = self.mass_3d(r, Rs, rho0, r_core, r_trunc)
-        return m_3d
+        pass
 
     def mass_2d(self, R, Rs, rho0, r_core, r_trunc):
         """Mass enclosed a 2d cylinder or projected radius R.
@@ -320,4 +317,4 @@ class TNFWC(LensProfileBase):
         :param r_trunc: truncation radius [arcsec]
         :return: deflection angle at RS
         """
-        return self.nfw_alpha(Rs, Rs, rho0, r_core, r_trunc, Rs, 0.0)[0]
+        pass

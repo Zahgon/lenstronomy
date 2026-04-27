@@ -78,7 +78,7 @@ class FittingSequence(object):
 
         :return: list of fixed kwargs, see UpdateManager()
         """
-        return self._updateManager.fixed_kwargs
+        pass
 
     def fit_sequence(self, fitting_list):
         """
@@ -87,141 +87,7 @@ class FittingSequence(object):
          kwargs being the arguments passed to this option
         :return: fitting results
         """
-        chain_list = []
-        for i, fitting in enumerate(fitting_list):
-            fitting_type = fitting[0]
-            kwargs = fitting[1]
-
-            if fitting_type in [
-                "PSO",
-                "SIMPLEX",
-                "MCMC",
-                "emcee",
-                "zeus",
-                "Cobaya",
-                "dynesty",
-                "dyPolyChord",
-                "MultiNest",
-                "nested_sampling",
-                "Nautilus",
-            ]:
-                self._updateManager.check_initial_state()
-            if fitting_type == "restart":
-                self._updateManager.set_init_state()
-                self._updateManager.check_initial_state()
-
-            elif fitting_type == "update_settings":
-                self.update_settings(**kwargs)
-
-            elif fitting_type == "set_param_value":
-                self.set_param_value(**kwargs)
-
-            elif fitting_type == "fix_not_computed":
-                self.fix_not_computed(**kwargs)
-
-            elif fitting_type == "psf_iteration":
-                self.psf_iteration(**kwargs)
-
-            elif fitting_type == "align_images":
-                self.align_images(**kwargs)
-
-            elif fitting_type == "calibrate_images":
-                self.flux_calibration(**kwargs)
-
-            elif fitting_type == "PSO":
-                kwargs_result, chain, param = self.pso(**kwargs)
-                self._updateManager.update_param_state(**kwargs_result)
-
-                chain_list.append([fitting_type, chain, param])
-
-            elif fitting_type == "SIMPLEX":
-                kwargs_result = self.simplex(**kwargs)
-                self._updateManager.update_param_state(**kwargs_result)
-                chain_list.append([fitting_type, kwargs_result])
-
-            elif fitting_type in ["MCMC", "emcee", "zeus"]:
-                if fitting_type == "MCMC":
-                    print("MCMC selected. Sampling with default option emcee.")
-                    fitting_type = "emcee"
-                if "init_samples" not in kwargs:
-                    kwargs["init_samples"] = self._mcmc_init_samples
-                elif kwargs["init_samples"] is None:
-                    kwargs["init_samples"] = self._mcmc_init_samples
-                mcmc_output = self.mcmc(**kwargs, sampler_type=fitting_type)
-                kwargs_result = self._result_from_mcmc(mcmc_output)
-                self._updateManager.update_param_state(**kwargs_result)
-                chain_list.append(mcmc_output)
-
-            elif fitting_type == "Cobaya":
-                print("Using the Metropolis--Hastings MCMC sampler in Cobaya.")
-                param_class = self.param_class
-                kwargs_temp = self._updateManager.parameter_state
-                mean_start = param_class.kwargs2args(**kwargs_temp)
-                kwargs_sigma = self._updateManager.sigma_kwargs
-                sigma_start = np.array(param_class.kwargs2args(**kwargs_sigma))
-                # pass the likelihood and starting info to the sampler
-                sampler = CobayaSampler(self.likelihoodModule, mean_start, sigma_start)
-                # run the sampler
-                updated_info, sampler_type, best_fit_values = sampler.run(**kwargs)
-                # change the best-fit values returned by cobaya into lenstronomy kwargs format
-                best_fit_kwargs = self.param_class.args2kwargs(
-                    best_fit_values, bijective=True
-                )
-                # collect the products
-                mh_output = [updated_info, sampler_type, best_fit_kwargs]
-                # append the products to the chain list
-                chain_list.append(mh_output)
-
-            elif fitting_type in [
-                "dynesty",
-                "dyPolyChord",
-                "MultiNest",
-                "nested_sampling",
-            ]:
-                if fitting_type == "nested_sampling":
-                    print(
-                        "Nested sampling selected. Sampling with default option dynesty."
-                    )
-                    fitting_type = "dynesty"
-                ns_output = self.nested_sampling(**kwargs, sampler_type=fitting_type)
-                chain_list.append(ns_output)
-
-            elif fitting_type == "Nautilus":
-                # do importance nested sampling with Nautilus
-                nautilus = NautilusSampler(
-                    likelihood_module=self.likelihoodModule, mpi=self._mpi, **kwargs
-                )
-                samples, means, log_z, log_z_err, log_l, results_object = nautilus.run(
-                    **kwargs
-                )
-                chain_list.append(
-                    [
-                        fitting_type,
-                        samples,
-                        nautilus.param_names,
-                        log_l,
-                        log_z,
-                        log_z_err,
-                        results_object,
-                    ]
-                )
-                if kwargs.get("verbose", False):
-                    print(len(samples), "number of points sampled")
-                kwargs_result = self.best_fit_from_samples(
-                    results_object["points"], results_object["log_l"]
-                )
-                self._updateManager.update_param_state(**kwargs_result)
-
-            else:
-                raise ValueError(
-                    "fitting_sequence {} is not supported. Please use: 'PSO', 'SIMPLEX', "
-                    "'MCMC' or 'emcee', 'zeus', 'Cobaya', "
-                    "'dynesty', 'dyPolyChord',  'Multinest', 'Nautilus, '"
-                    "'psf_iteration', 'restart', 'update_settings', 'calibrate_images' or "
-                    "'align_images'".format(fitting_type)
-                )
-
-        return chain_list
+        pass
 
     def best_fit(self, bijective=False):
         """
@@ -230,8 +96,7 @@ class FittingSequence(object):
          are inverted. If you do not use those options, there is no effect.
         :return: best fit model of the current state of the FittingSequence class
         """
-
-        return self._updateManager.best_fit(bijective=bijective)
+        pass
 
     def update_state(self, kwargs_update):
         """Updates current best fit state to the input model keywords specified.
@@ -239,7 +104,7 @@ class FittingSequence(object):
         :param kwargs_update: format of kwargs_result
         :return: None
         """
-        self._updateManager.update_param_state(**kwargs_update)
+        pass
 
     def best_fit_likelihood(self, verbose=False):
         """Returns the log likelihood of the best fit model of the current state of this
@@ -248,13 +113,7 @@ class FittingSequence(object):
         :param verbose: bool, if True, prints likelihood statements
         :return: log likelihood, float
         """
-        kwargs_result = self.best_fit(bijective=True)
-        param_class = self.param_class
-        likelihoodModule = self.likelihoodModule
-        logL = likelihoodModule.logL(
-            param_class.kwargs2args(**kwargs_result), verbose=verbose
-        )
-        return logL
+        pass
 
     @property
     def bic(self):
@@ -262,14 +121,7 @@ class FittingSequence(object):
 
         :return: bic value, float
         """
-        num_data = self.likelihoodModule.num_data
-        num_param_nonlinear = self.param_class.num_param()[0]
-        num_param_linear = self.param_class.num_param_linear()
-        num_param = num_param_nonlinear + num_param_linear
-        bic = analysis_util.bic_model(
-            self.best_fit_likelihood(verbose=False), num_data, num_param
-        )
-        return bic
+        pass
 
     @property
     def param_class(self):
@@ -277,7 +129,7 @@ class FittingSequence(object):
 
         :return: Param() class instance reflecting the current state of FittingSequence
         """
-        return self._updateManager.param_class
+        pass
 
     @property
     def likelihoodModule(self):
@@ -285,12 +137,7 @@ class FittingSequence(object):
 
         :return: Likelihood() class instance reflecting the current state of FittingSequence
         """
-        kwargs_model = self._updateManager.kwargs_model
-        kwargs_likelihood = self._updateManager.kwargs_likelihood
-        likelihoodModule = LikelihoodModule(
-            self.kwargs_data_joint, kwargs_model, self.param_class, **kwargs_likelihood
-        )
-        return likelihoodModule
+        pass
 
     def simplex(self, n_iterations, method="Nelder-Mead"):
         """Downhill simplex optimization using the Nelder-Mead algorithm.
@@ -300,15 +147,7 @@ class FittingSequence(object):
             scipy.optimize.minimize
         :return: result of the best fit
         """
-
-        param_class = self.param_class
-        kwargs_temp = self._updateManager.parameter_state
-        init_pos = param_class.kwargs2args(**kwargs_temp)
-        sampler = Sampler(likelihoodModule=self.likelihoodModule)
-        result = sampler.simplex(init_pos, n_iterations, method)
-
-        kwargs_result = param_class.args2kwargs(result, bijective=True)
-        return kwargs_result
+        pass
 
     def mcmc(
         self,
@@ -348,69 +187,7 @@ class FittingSequence(object):
         :return: list of output arguments, e.g. MCMC samples, parameter names, logL distances of all samples specified
          by the specific sampler used
         """
-        param_class = self.param_class
-        # run PSO
-        mcmc_class = Sampler(likelihoodModule=self.likelihoodModule)
-        kwargs_temp = self._updateManager.parameter_state
-        mean_start = param_class.kwargs2args(**kwargs_temp)
-        kwargs_sigma = self._updateManager.sigma_kwargs
-        sigma_start = np.array(param_class.kwargs2args(**kwargs_sigma)) * sigma_scale
-        num_param, param_list = param_class.num_param()
-        if n_walkers is None:
-            if walkerRatio is None:
-                raise ValueError(
-                    "MCMC sampler needs either n_walkers or walkerRatio as input argument"
-                )
-            n_walkers = num_param * walkerRatio
-        # run MCMC
-        if init_samples is not None and re_use_samples is True:
-            num_samples, num_param_prev = np.shape(init_samples)
-            if num_param_prev == num_param:
-                print("re-using previous samples to initialize the next MCMC run.")
-                idxs = np.random.choice(len(init_samples), n_walkers)
-                initpos = init_samples[idxs]
-            else:
-                raise ValueError(
-                    "Can not re-use previous MCMC samples as number of parameters have changed!"
-                )
-        else:
-            initpos = None
-
-        if sampler_type == "zeus":
-            # check if zeus is specified, if not default to emcee
-            samples, dist = mcmc_class.mcmc_zeus(
-                n_walkers,
-                n_run,
-                n_burn,
-                mean_start,
-                sigma_start,
-                mpi=self._mpi,
-                threadCount=threadCount,
-                progress=progress,
-                initpos=initpos,
-                backend_filename=backend_filename,
-                **kwargs_zeus
-            )
-            output = [sampler_type, samples, param_list, dist]
-        else:
-            # sample with emcee
-            samples, dist = mcmc_class.mcmc_emcee(
-                n_walkers,
-                n_run,
-                n_burn,
-                mean_start,
-                sigma_start,
-                mpi=self._mpi,
-                threadCount=threadCount,
-                progress=progress,
-                initpos=initpos,
-                backend_filename=backend_filename,
-                start_from_backend=start_from_backend,
-            )
-            output = [sampler_type, samples, param_list, dist]
-
-        self._mcmc_init_samples = samples  # overwrites previous samples to continue from there in the next MCMC run
-        return output
+        pass
 
     def pso(
         self, n_particles, n_iterations, sigma_scale=1, print_key="PSO", threadCount=1
@@ -427,37 +204,7 @@ class FittingSequence(object):
             each iteration [lnlikelihood, parameters, velocities], list of parameters in
             same order as in chain
         """
-
-        param_class = self.param_class
-        kwargs_temp = self._updateManager.parameter_state
-        init_pos = param_class.kwargs2args(**kwargs_temp)
-        kwargs_sigma = self._updateManager.sigma_kwargs
-        sigma_start = param_class.kwargs2args(**kwargs_sigma)
-        lower_start = np.array(init_pos) - np.array(sigma_start) * sigma_scale
-        upper_start = np.array(init_pos) + np.array(sigma_start) * sigma_scale
-
-        # Make sure the initial positions are within the limits
-        lower_limit = param_class.kwargs2args(**self._updateManager.lower_kwargs)
-        upper_limit = param_class.kwargs2args(**self._updateManager.upper_kwargs)
-        lower_start = np.maximum(lower_start, lower_limit)
-        upper_start = np.minimum(upper_start, upper_limit)
-
-        num_param, param_list = param_class.num_param()
-        # run PSO
-        sampler = Sampler(likelihoodModule=self.likelihoodModule)
-        result, chain = sampler.pso(
-            n_particles,
-            n_iterations,
-            lower_start,
-            upper_start,
-            init_pos=init_pos,
-            threadCount=threadCount,
-            mpi=self._mpi,
-            print_key=print_key,
-            verbose=self._verbose,
-        )
-        kwargs_result = param_class.args2kwargs(result, bijective=True)
-        return kwargs_result, chain, param_list
+        pass
 
     def nested_sampling(
         self,
@@ -515,77 +262,7 @@ class FittingSequence(object):
         :return: list of output arguments : samples, mean inferred values, log-
             likelihood, log-evidence, error on log-evidence for each sample
         """
-        mean_start, sigma_start = self._prepare_sampling(prior_type)
-
-        if sampler_type == "dyPolyChord":
-            if "resume_dyn_run" in kwargs_run and kwargs_run["resume_dyn_run"] is True:
-                resume_dyn_run = True
-            else:
-                resume_dyn_run = False
-            sampler = DyPolyChordSampler(
-                self.likelihoodModule,
-                prior_type=prior_type,
-                prior_means=mean_start,
-                prior_sigmas=sigma_start,
-                width_scale=width_scale,
-                sigma_scale=sigma_scale,
-                output_dir=output_dir,
-                output_basename=output_basename,
-                polychord_settings=polychord_settings,
-                remove_output_dir=remove_output_dir,
-                resume_dyn_run=resume_dyn_run,
-                use_mpi=self._mpi,
-            )
-            samples, means, logZ, logZ_err, logL, results_object = sampler.run(
-                dypolychord_dynamic_goal, kwargs_run
-            )
-
-        elif sampler_type == "MultiNest":
-            sampler = MultiNestSampler(
-                self.likelihoodModule,
-                prior_type=prior_type,
-                prior_means=mean_start,
-                prior_sigmas=sigma_start,
-                width_scale=width_scale,
-                sigma_scale=sigma_scale,
-                output_dir=output_dir,
-                output_basename=output_basename,
-                remove_output_dir=remove_output_dir,
-                use_mpi=self._mpi,
-            )
-            samples, means, logZ, logZ_err, logL, results_object = sampler.run(
-                kwargs_run
-            )
-        else:
-            sampler = DynestySampler(
-                self.likelihoodModule,
-                prior_type=prior_type,
-                prior_means=mean_start,
-                prior_sigmas=sigma_start,
-                width_scale=width_scale,
-                sigma_scale=sigma_scale,
-                bound=dynesty_bound,
-                sample=dynesty_sample,
-                use_mpi=self._mpi,
-            )
-            samples, means, logZ, logZ_err, logL, results_object = sampler.run(
-                kwargs_run
-            )
-
-        # update current best fit values
-        self._update_state(samples[-1])
-
-        output = [
-            sampler_type,
-            samples,
-            sampler.param_names,
-            logL,
-            logZ,
-            logZ_err,
-            results_object,
-        ]
-
-        return output
+        pass
 
     def psf_iteration(self, compute_bands=None, **kwargs_psf_iter):
         """Iterative PSF reconstruction.
@@ -596,40 +273,7 @@ class FittingSequence(object):
             PSFIteration.update_iterative() definition
         :return: 0, updated PSF is stored in self.multi_band_list
         """
-        kwargs_model = self._updateManager.kwargs_model
-        kwargs_likelihood = self._updateManager.kwargs_likelihood
-        likelihood_mask_list = kwargs_likelihood.get("image_likelihood_mask_list", None)
-        kwargs_pixelbased = kwargs_likelihood.get("kwargs_pixelbased", None)
-        kwargs_temp = self.best_fit(bijective=False)
-        if compute_bands is None:
-            compute_bands = [True] * len(self.multi_band_list)
-
-        for band_index in range(len(self.multi_band_list)):
-            if compute_bands[band_index] is True:
-                kwargs_psf = self.multi_band_list[band_index][1]
-                kwargs_psf_before = copy.deepcopy(kwargs_psf)
-                image_model = SingleBandMultiModel(
-                    self.multi_band_list,
-                    kwargs_model,
-                    likelihood_mask_list=likelihood_mask_list,
-                    band_index=band_index,
-                    kwargs_pixelbased=kwargs_pixelbased,
-                )
-                psf_iter = PsfFitting(image_model_class=image_model)
-                kwargs_psf = psf_iter.update_iterative(
-                    kwargs_psf, kwargs_params=kwargs_temp, **kwargs_psf_iter
-                )
-                self.multi_band_list[band_index][1] = kwargs_psf
-                self._psf_iteration_memory.append(
-                    {
-                        "sequence": self._psf_iteration_index,
-                        "band": band_index,
-                        "psf_before": kwargs_psf_before,
-                        "psf_after": kwargs_psf,
-                    }
-                )
-        self._psf_iteration_index += 1
-        return 0
+        pass
 
     def align_images(
         self,
@@ -659,47 +303,7 @@ class FittingSequence(object):
             alignment to the model parameters
         :return: 0, updated coordinate system for the band(s)
         """
-        kwargs_model = self._updateManager.kwargs_model
-        kwargs_likelihood = self._updateManager.kwargs_likelihood
-        likelihood_mask_list = kwargs_likelihood.get("image_likelihood_mask_list", None)
-        kwargs_temp = self.best_fit(bijective=False)
-        if compute_bands is None:
-            compute_bands = [True] * len(self.multi_band_list)
-
-        for i in range(len(self.multi_band_list)):
-            if compute_bands[i] is True:
-                alignmentFitting = AlignmentFitting(
-                    self.multi_band_list,
-                    kwargs_model,
-                    kwargs_temp,
-                    band_index=i,
-                    likelihood_mask_list=likelihood_mask_list,
-                    align_offset=align_offset,
-                    align_rotation=align_rotation,
-                )
-
-                kwargs_data, chain = alignmentFitting.pso(
-                    n_particles=n_particles,
-                    n_iterations=n_iterations,
-                    delta_shift=delta_shift,
-                    delta_rot=delta_rot,
-                    threadCount=threadCount,
-                    mpi=self._mpi,
-                    print_key="Alignment fitting for band %s ..." % i,
-                    verbose=self._verbose,
-                )
-                if self._verbose:
-                    print("Align completed for band %s." % i)
-                    print(
-                        "ra_shift: %s,  dec_shift: %s, phi_rot: %s"
-                        % (
-                            kwargs_data.get("ra_shift", 0),
-                            kwargs_data.get("dec_shift", 0),
-                            kwargs_data.get("phi_rot", 0),
-                        )
-                    )
-                self.multi_band_list[i][0] = kwargs_data
-        return 0
+        pass
 
     def flux_calibration(
         self,
@@ -723,28 +327,7 @@ class FittingSequence(object):
         :param scaling_upper_limit: upper limit of flux scaling
         :return: 0, updated coordinate system for the band(s)
         """
-        kwargs_model = self._updateManager.kwargs_model
-        kwargs_temp = self.best_fit(bijective=False)
-        multi_band_type = self.kwargs_data_joint.get("multi_band_type", "multi-linear")
-        kwargs_imaging = self.likelihoodModule.kwargs_imaging
-
-        calibration_fitting = FluxCalibration(
-            kwargs_imaging=kwargs_imaging,
-            kwargs_model=kwargs_model,
-            kwargs_params=kwargs_temp,
-            calibrate_bands=calibrate_bands,
-        )
-
-        multi_band_list, chain = calibration_fitting.pso(
-            n_particles=n_particles,
-            n_iterations=n_iterations,
-            threadCount=threadCount,
-            mpi=self._mpi,
-            scaling_lower_limit=scaling_lower_limit,
-            scaling_upper_limit=scaling_upper_limit,
-        )
-        self.multi_band_list = multi_band_list
-        return 0
+        pass
 
     def update_settings(
         self,
@@ -799,35 +382,7 @@ class FittingSequence(object):
         :param change_sigma_lens_light: [[i_model, ['param_name1', 'param_name2', ...], [value1, value2, ...]]]
         :return: 0, the settings are overwritten for the next fitting step to come
         """
-        self._updateManager.update_options(
-            kwargs_model, kwargs_constraints, kwargs_likelihood
-        )
-        self._updateManager.update_fixed(
-            lens_add_fixed,
-            source_add_fixed,
-            lens_light_add_fixed,
-            ps_add_fixed,
-            special_add_fixed,
-            tracer_source_add_fixed,
-            lens_remove_fixed,
-            source_remove_fixed,
-            lens_light_remove_fixed,
-            ps_remove_fixed,
-            special_remove_fixed,
-            tracer_source_remove_fixed,
-        )
-        self._updateManager.update_limits(
-            change_source_lower_limit,
-            change_source_upper_limit,
-            change_lens_lower_limit,
-            change_lens_upper_limit,
-        )
-        self._updateManager.update_sigmas(
-            change_sigma_lens=change_sigma_lens,
-            change_sigma_source=change_sigma_source,
-            change_sigma_lens_light=change_sigma_lens_light,
-        )
-        return 0
+        pass
 
     def set_param_value(self, **kwargs):
         """Set a parameter to a specific value. `kwargs` are below.
@@ -843,7 +398,7 @@ class FittingSequence(object):
         :return: 0, the value of the param is overwritten
         :rtype:
         """
-        self._updateManager.update_param_value(**kwargs)
+        pass
 
     def fix_not_computed(self, free_bands):
         """Fixes lens model parameters of imaging bands/frames that are not computed and
@@ -854,21 +409,10 @@ class FittingSequence(object):
             bands, if False: set fixed lens model
         :return: None
         """
-        self._updateManager.fix_not_computed(free_bands=free_bands)
+        pass
 
     def _prepare_sampling(self, prior_type):
-        if prior_type == "gaussian":
-            mean_start = self.param_class.kwargs2args(
-                **self._updateManager.parameter_state
-            )
-            sigma_start = self.param_class.kwargs2args(
-                **self._updateManager.sigma_kwargs
-            )
-            mean_start = np.array(mean_start)
-            sigma_start = np.array(sigma_start)
-        else:
-            mean_start, sigma_start = None, None
-        return mean_start, sigma_start
+        pass
 
     def _update_state(self, result):
         """
@@ -876,8 +420,7 @@ class FittingSequence(object):
         :param result: array of parameters being sampled (e.g. result of MCMC chain)
         :return: None, updates the parameter state of the class instance
         """
-        kwargs_result = self.param_class.args2kwargs(result, bijective=True)
-        self._updateManager.update_param_state(**kwargs_result)
+        pass
 
     def _result_from_mcmc(self, mcmc_output):
         """
@@ -885,8 +428,7 @@ class FittingSequence(object):
         :param mcmc_output: list returned by self.mcmc()
         :return: kwargs_result like returned by self.pso(), from best logL MCMC sample
         """
-        _, samples, _, logL_values = mcmc_output
-        return self.best_fit_from_samples(samples, logL_values)
+        pass
 
     def best_fit_from_samples(self, samples, logl):
         """Return best fit (max likelihood) value of samples in lenstronomy conventions.
@@ -895,13 +437,7 @@ class FittingSequence(object):
         :param logl: likelihood values for each sample
         :return: kwargs_result in lenstronomy convention
         """
-        # get index of best logL sample
-        best_fit_index = np.argmax(logl)
-        best_fit_sample = samples[best_fit_index, :]
-        best_fit_result = best_fit_sample.tolist()
-        # get corresponding kwargs
-        kwargs_result = self.param_class.args2kwargs(best_fit_result, bijective=True)
-        return kwargs_result
+        pass
 
     @property
     def psf_iteration_memory(self):
@@ -915,4 +451,4 @@ class FittingSequence(object):
 
         :return: list of all psf corrections
         """
-        return self._psf_iteration_memory
+        pass

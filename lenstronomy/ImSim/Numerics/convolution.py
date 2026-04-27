@@ -46,16 +46,14 @@ class PixelKernelConvolution(object):
             the original kernel.
         :return: pixel kernel centered
         """
-        if num_pix is not None:
-            return kernel_util.cut_psf(self._kernel, num_pix)
-        return self._kernel
+        pass
 
     def copy_transpose(self):
         """
 
         :return: copy of the class with kernel set to the transpose of original one
         """
-        return PixelKernelConvolution(self._kernel.T, convolution_type=self._type)
+        pass
 
     def convolution2d(self, image):
         """
@@ -352,13 +350,7 @@ class MultiGaussianConvolution(object):
         :param num_pix: int, size of kernel (odd number per axis)
         :return: pixel kernel centered
         """
-        from lenstronomy.LightModel.Profiles.gaussian import MultiGaussian
-
-        mg = MultiGaussian()
-        x, y = util.make_grid(numPix=num_pix, deltapix=1)
-        kernel = mg.function(x, y, amp=self._fraction_list, sigma=self._sigmas_scaled)
-        kernel = util.array2image(kernel)
-        return kernel / np.sum(kernel)
+        pass
 
 
 @export
@@ -423,5 +415,4 @@ class MGEConvolution(object):
 
         :return: difference between true kernel and MGE approximation
         """
-        kernel_mge = self._mge_conv.pixel_kernel(num_pix=len(self._kernel))
-        return self._kernel - kernel_mge
+        pass

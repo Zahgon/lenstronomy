@@ -66,7 +66,7 @@ class CoredDensity2(LensProfileBase):
         """
 
         def _integrand(x):
-            return self.alpha_r(x, sigma0=sigma0, r_core=r_core)
+            pass
 
         f_ = quad(_integrand, 0, r)[0]
         return f_
@@ -217,15 +217,7 @@ class CoredDensity2(LensProfileBase):
         :param r_core: core radius
         :return: mass enclosed 3d radius
         """
-        r_ = np.sqrt(r**2 + r_core**2)
-        return (
-            2
-            * np.pi
-            * sigma0
-            * r_core**2
-            * (r_ * np.log(r_ + r) - np.log(r_core) * r_ - r)
-            / r_
-        )
+        pass
 
     def mass_3d_lens(self, r, sigma0, r_core):
         """Mass enclosed a 3d sphere or radius r given a lens parameterization with
@@ -236,4 +228,4 @@ class CoredDensity2(LensProfileBase):
         :param r_core: core radius
         :return: mass enclosed 3d radius
         """
-        return self.mass_3d(r, sigma0, r_core)
+        pass

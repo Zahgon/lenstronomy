@@ -290,7 +290,7 @@ class NFW_ELLIPSE_CSE(LensProfileBase):
         :param e2:
         :return:
         """
-        return self.nfw.mass_3d_lens(r, Rs, alpha_Rs)
+        pass
 
     def _normalization(self, alpha_Rs, Rs, q):
         """Applying to eqn 7 and 8 in Oguri 2021 from phenomenological definition.

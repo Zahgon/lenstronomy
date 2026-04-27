@@ -254,39 +254,7 @@ class LightModelBase(object):
         :param k: integer or list of integers for selecting subsets of light profiles.
         :return: flux density
         """
-        kwargs_list_standard = self._transform_kwargs(kwargs_list)
-        r = np.array(r, dtype=float)
-        flux = np.zeros_like(r)
-        bool_list = self._bool_list(k=k)
-        for i, func in enumerate(self.func_list):
-            if bool_list[i] is True:
-                kwargs = {
-                    k: v
-                    for k, v in kwargs_list_standard[i].items()
-                    if k not in ["center_x", "center_y"]
-                }
-                if self.profile_type_list[i] in [
-                    "DOUBLE_CHAMELEON",
-                    "CHAMELEON",
-                    "HERNQUIST",
-                    "HERNQUIST_ELLIPSE",
-                    "PJAFFE",
-                    "PJAFFE_ELLIPSE",
-                    "GAUSSIAN",
-                    "GAUSSIAN_ELLIPSE",
-                    "MULTI_GAUSSIAN",
-                    "MULTI_GAUSSIAN_ELLIPSE",
-                    "NIE",
-                    "POWER_LAW",
-                    "TRIPLE_CHAMELEON",
-                ]:
-                    flux += func.light_3d(r, **kwargs)
-                else:
-                    raise ValueError(
-                        "Light model %s does not support a 3d light distribution!"
-                        % self.profile_type_list[i]
-                    )
-        return flux
+        pass
 
     def total_flux(self, kwargs_list, norm=False, k=None):
         """Computes the total flux of each individual light profile. This allows to
@@ -300,52 +268,7 @@ class LightModelBase(object):
         :param k: int, if set, only evaluates the specific light model
         :return: list of (total) flux values attributed to each profile
         """
-        kwargs_list_standard = self._transform_kwargs(kwargs_list)
-        norm_flux_list = []
-        bool_list = self._bool_list(k=k)
-        for i, model in enumerate(self.profile_type_list):
-            if bool_list[i] is True:
-                if model in [
-                    "SERSIC",
-                    "SERSIC_ELLIPSE",
-                    "SERSIC_ELLIPSE_FLEXION",
-                    "INTERPOL",
-                    "GAUSSIAN",
-                    "GAUSSIAN_ELLIPSE",
-                    "MULTI_GAUSSIAN",
-                    "MULTI_GAUSSIAN_ELLIPSE",
-                    "MGE_SET",
-                    "MGE_SET_ELLIPSE",
-                    "LINE_PROFILE",
-                    "HERNQUIST",
-                    "HERNQUIST_ELLIPSE",
-                    "PL_SERSIC",
-                ]:
-                    kwargs_new = kwargs_list_standard[i].copy()
-                    if norm is True:
-                        if model in [
-                            "MULTI_GAUSSIAN",
-                            "MULTI_GAUSSIAN_ELLIPSE",
-                            "MGE_SET",
-                            "MGE_SET_ELLIPSE",
-                        ]:
-                            new = {
-                                "amp": np.array(kwargs_new["amp"])
-                                / np.sum(kwargs_new["amp"])
-                            }
-                        else:
-                            new = {"amp": 1}
-                        kwargs_new.update(new)
-                    norm_flux = self.func_list[i].total_flux(**kwargs_new)
-                    norm_flux_list.append(norm_flux)
-                else:
-                    raise ValueError(
-                        "profile %s does not support flux normlization." % model
-                    )
-                #  TODO implement total flux for e.g. 'HERNQUIST', 'HERNQUIST_ELLIPSE', 'PJAFFE', 'PJAFFE_ELLIPSE',
-                # 'GAUSSIAN', 'GAUSSIAN_ELLIPSE', 'POWER_LAW', 'NIE', 'CHAMELEON', 'DOUBLE_CHAMELEON' ,
-                # 'TRIPLE_CHAMELEON', 'UNIFORM'
-        return norm_flux_list
+        pass
 
     @property
     def param_name_list(self):
@@ -353,10 +276,7 @@ class LightModelBase(object):
 
         :return: list of lists of strings (for each light model separately)
         """
-        name_list = []
-        for i, func in enumerate(self.func_list):
-            name_list.append(func.param_names)
-        return name_list
+        pass
 
     @property
     def param_name_list_latex(self):
@@ -364,13 +284,7 @@ class LightModelBase(object):
 
         :return: list of lists of strings (for each light model separately)
         """
-        name_list = []
-        for i, func in enumerate(self.func_list):
-            if hasattr(func, "param_names_latex"):
-                name_list.append(func.param_names_latex)
-            else:
-                name_list.append(func.param_names)
-        return name_list
+        pass
 
     def check_parameters(self, kwargs_list):
         """Checks whether the parameter list is consistent with the parameters required
@@ -380,33 +294,11 @@ class LightModelBase(object):
         :return: None or raise ValueError with error message of what parameter is not
             supported.
         """
-
-        name_list = self.param_name_list
-        if len(kwargs_list) != len(name_list):
-            raise ValueError(
-                "length of input parameter list %s does not match length of light models %s"
-                % (len(kwargs_list), len(name_list))
-            )
-        for i, names in enumerate(name_list):
-            for key in kwargs_list[i]:
-                if key not in names:
-                    raise ValueError(
-                        "parameter %s in light model is not part of model %s (%s). "
-                        "Parameters allowed are %s"
-                        % (key, i, self.profile_type_list[i], names)
-                    )
-            for name in names:
-                if name not in kwargs_list[i]:
-                    raise ValueError(
-                        "Light model %s (%s) requires parameter %s which is not provided in input."
-                        % (i, self.profile_type_list[i], name)
-                    )
+        pass
 
     def delete_interpol_caches(self):
         """Call the delete_cache method of INTERPOL profiles."""
-        for i, model in enumerate(self.profile_type_list):
-            if model in ["INTERPOL", "SLIT_STARLETS", "SLIT_STARLETS_GEN2"]:
-                self.func_list[i].delete_cache()
+        pass
 
     def _transform_kwargs(self, kwargs_list):
         """

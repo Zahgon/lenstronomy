@@ -39,7 +39,7 @@ class DifferentialExtinction(object):
         """
         :return: True when a differential extinction is set, False otherwise
         """
-        return self._compute_bool
+        pass
 
     def extinction(self, x, y, kwargs_extinction=None, kwargs_special=None):
         """

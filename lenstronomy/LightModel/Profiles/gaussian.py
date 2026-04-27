@@ -53,7 +53,7 @@ class Gaussian(object):
         :param center_y: center of profile
         :return: total flux
         """
-        return amp
+        pass
 
     def light_3d(self, r, amp, sigma):
         """3D brightness per angular volume element.
@@ -63,9 +63,7 @@ class Gaussian(object):
         :param sigma: sigma of Gaussian in each direction
         :return: 3D brightness per angular volume element
         """
-        amp3d = amp / np.sqrt(2 * sigma**2) / np.sqrt(np.pi)
-        sigma3d = sigma
-        return self.function(r, 0, amp3d, sigma3d)
+        pass
 
 
 @export
@@ -127,7 +125,7 @@ class GaussianEllipse(object):
         :param center_y: center of profile
         :return: total flux
         """
-        return self.gaussian.total_flux(amp, sigma, center_x, center_y)
+        pass
 
     def light_3d(self, r, amp, sigma, e1=0, e2=0):
         """3D brightness per angular volume element.
@@ -139,7 +137,7 @@ class GaussianEllipse(object):
         :param e2: eccentricity modulus
         :return: 3D brightness per angular volume element
         """
-        return self.gaussian.light_3d(r, amp, sigma=sigma)
+        pass
 
 
 @export
@@ -191,10 +189,7 @@ class MultiGaussian(object):
         :param center_y: center of profile
         :return: total flux
         """
-        flux = 0
-        for i in range(len(amp)):
-            flux += self.gaussian.total_flux(amp[i], sigma[i], center_x, center_y)
-        return flux
+        pass
 
     def function_split(self, x, y, amp, sigma, center_x=0, center_y=0):
         """Split surface brightness in individual components.
@@ -222,10 +217,7 @@ class MultiGaussian(object):
         :param sigma: list of widths of individual Gaussian profiles
         :return: 3D brightness per angular volume element
         """
-        f_ = np.zeros_like(r, dtype=float)
-        for i in range(len(amp)):
-            f_ += self.gaussian.light_3d(r, amp[i], sigma[i])
-        return f_
+        pass
 
 
 @export
@@ -291,10 +283,7 @@ class MultiGaussianEllipse(object):
         :param center_y: center of profile
         :return: total flux
         """
-        flux = 0
-        for i in range(len(amp)):
-            flux += self.gaussian.total_flux(amp[i], sigma[i], center_x, center_y)
-        return flux
+        pass
 
     def function_split(self, x, y, amp, sigma, e1, e2, center_x=0, center_y=0):
         """Split surface brightness in individual components.
@@ -329,7 +318,4 @@ class MultiGaussianEllipse(object):
         :param e2: eccentricity modulus
         :return: 3D brightness per angular volume element
         """
-        f_ = np.zeros_like(r, dtype=float)
-        for i in range(len(amp)):
-            f_ += self.gaussian.light_3d(r, amp[i], sigma[i])
-        return f_
+        pass

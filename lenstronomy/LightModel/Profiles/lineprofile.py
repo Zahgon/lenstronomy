@@ -65,4 +65,4 @@ class LineProfile(object):
         :param start_y: dec-coordinate of start of line
         :return: total flux
         """
-        return amp * length * width
+        pass

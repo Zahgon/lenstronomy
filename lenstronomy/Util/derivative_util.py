@@ -35,7 +35,7 @@ def d_r_dxx(x, y):
     :param y:
     :return:
     """
-    return y**2 / (x**2 + y**2) ** (3.0 / 2)
+    pass
 
 
 @export
@@ -45,7 +45,7 @@ def d_r_dyy(x, y):
     :param y:
     :return:
     """
-    return x**2 / (x**2 + y**2) ** (3.0 / 2)
+    pass
 
 
 @export
@@ -55,7 +55,7 @@ def d_r_dxy(x, y):
     :param y:
     :return:
     """
-    return -x * y / (x**2 + y**2) ** (3 / 2.0)
+    pass
 
 
 @export
@@ -143,7 +143,7 @@ def d_y_diffr_dx(x, y):
     :param y:
     :return:
     """
-    return -x * y / (x**2 + y**2) ** (3 / 2.0)
+    pass
 
 
 @export

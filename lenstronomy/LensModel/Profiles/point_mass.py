@@ -94,4 +94,4 @@ class PointMass(LensProfileBase):
         :return: mass in units of M_sun
         :rtype: float
         """
-        return np.pi * theta_E**2
+        pass

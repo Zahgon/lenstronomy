@@ -201,24 +201,4 @@ class Solver2Point(object):
         :param kwargs_lens_init:
         :return:
         """
-        kwargs_fixed = kwargs_fixed_lens_list[0]
-        kwargs_lens = kwargs_lens_init[0]
-        if self._solver_type in ["CENTER"]:
-            kwargs_fixed["center_x"] = kwargs_lens["center_x"]
-            kwargs_fixed["center_y"] = kwargs_lens["center_y"]
-        elif self._solver_type in ["ELLIPSE"]:
-            kwargs_fixed["e1"] = kwargs_lens["e1"]
-            kwargs_fixed["e2"] = kwargs_lens["e2"]
-        elif self._solver_type == "SHAPELETS":
-            pass
-        elif self._solver_type == "THETA_E_PHI":
-            kwargs_fixed["theta_E"] = kwargs_lens["theta_E"]
-            kwargs_fixed_lens_list[1]["gamma2"] = 0
-        elif self._solver_type == "THETA_E_ELLIPSE":
-            kwargs_fixed["theta_E"] = kwargs_lens["theta_E"]
-            kwargs_fixed_lens_list[0]["e2"] = 0
-        else:
-            raise ValueError(
-                "Solver type %s not supported for 2-point solver!" % self._solver_type
-            )
-        return kwargs_fixed_lens_list
+        pass

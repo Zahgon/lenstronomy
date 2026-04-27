@@ -238,7 +238,7 @@ class HernquistEllipsePotential(LensProfileBase):
         :param e2: eccentricity component
         :return: enclosed mass
         """
-        return self.spherical.mass_3d(r, rho0, Rs)
+        pass
 
     def mass_3d_lens(self, r, sigma0, Rs, e1=0, e2=0):
         """Mass enclosed a 3D sphere or radius `r` in lensing parameterization.
@@ -251,4 +251,4 @@ class HernquistEllipsePotential(LensProfileBase):
         :param e2: eccentricity component
         :return: enclosed mass
         """
-        return self.spherical.mass_3d_lens(r, sigma0, Rs)
+        pass

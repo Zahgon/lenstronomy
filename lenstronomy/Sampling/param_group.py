@@ -91,10 +91,7 @@ class ModelParamGroup:
             `set_params()`
         :returns: As in each individual `set_params()`, a list of floats
         """
-        output_args = []
-        for group in each_group:
-            output_args += group.set_params(param_kwargs, *args, **kwargs)
-        return output_args
+        pass
 
     @staticmethod
     def compose_get_params(each_group, flat_args, i, *args, **kwargs):
@@ -168,13 +165,7 @@ class SingleParam(ModelParamGroup):
         :type kwargs_fixed: dict
         :returns: flattened array of parameters as floats
         """
-        if self.on:
-            output = []
-            for name in self.param_names:
-                if name not in kwargs_fixed:
-                    output.append(kwargs[name])
-            return output
-        return []
+        pass
 
     def get_params(self, args, i, kwargs_fixed, kwargs_upper=None, kwargs_lower=None):
         """Converts a flattened array of parameters back into a lenstronomy dictionary,
@@ -204,19 +195,15 @@ class SingleParam(ModelParamGroup):
 
     @property
     def kwargs_lower(self):
-        if not self.on:
-            return {}
-        return self._kwargs_lower
+        pass
 
     @property
     def kwargs_upper(self):
-        if not self.on:
-            return {}
-        return self._kwargs_upper
+        pass
 
     @property
     def on(self):
-        return self._on
+        pass
 
 
 class ArrayParam(ModelParamGroup):
@@ -272,14 +259,7 @@ class ArrayParam(ModelParamGroup):
         :type kwargs_fixed: dict of arrays
         :returns: flattened array of parameters as floats
         """
-        if not self.on:
-            return []
-
-        args = []
-        for name, count in self.param_names.items():
-            if name not in kwargs_fixed:
-                args.extend(kwargs[name])
-        return args
+        pass
 
     def get_params(self, args, i, kwargs_fixed, kwargs_lower=None, kwargs_upper=None):
         """Converts a flattened array of parameters back into a lenstronomy dictionary,
@@ -323,24 +303,12 @@ class ArrayParam(ModelParamGroup):
 
     @property
     def kwargs_lower(self):
-        if not self.on:
-            return {}
-
-        out = {}
-        for name, count in self.param_names.items():
-            out[name] = [self._kwargs_lower[name]] * count
-        return out
+        pass
 
     @property
     def kwargs_upper(self):
-        if not self.on:
-            return {}
-
-        out = {}
-        for name, count in self.param_names.items():
-            out[name] = [self._kwargs_upper[name]] * count
-        return out
+        pass
 
     @property
     def on(self):
-        return self._on
+        pass

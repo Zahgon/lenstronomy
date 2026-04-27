@@ -161,17 +161,7 @@ class Chameleon(LensProfileBase):
         :param center_y: dec center
         :return: mass enclosed 3d radius r
         """
-        theta_E_conv, w_c, w_t, s_scale_1, s_scale_2 = self.param_convert(
-            alpha_1, w_c, w_t, e1, e2
-        )
-        m_1 = self._nie_1.mass_3d_lens(
-            r, theta_E_conv, e1, e2, s_scale_1, center_x, center_y
-        )
-        m_2 = self._nie_2.mass_3d_lens(
-            r, theta_E_conv, e1, e2, s_scale_2, center_x, center_y
-        )
-        m_ = m_1 - m_2
-        return m_
+        pass
 
     def param_convert(self, alpha_1, w_c, w_t, e1, e2):
         """Convert the parameter alpha_1 (deflection angle one arcsecond from the
@@ -552,14 +542,7 @@ class DoubleChameleon(LensProfileBase):
         :param center_y: dec center
         :return: mass enclosed 3d radius
         """
-
-        m_1 = self._chameleon_1.mass_3d_lens(
-            r, alpha_1 / (1.0 + 1.0 / ratio), w_c1, w_t1, e11, e21, center_x, center_y
-        )
-        m_2 = self._chameleon_2.mass_3d_lens(
-            r, alpha_1 / (1.0 + ratio), w_c2, w_t2, e12, e22, center_x, center_y
-        )
-        return m_1 + m_2
+        pass
 
     def set_static(
         self,
@@ -919,17 +902,7 @@ class TripleChameleon(LensProfileBase):
         :param center_y:
         :return: mass enclosed 3d radius
         """
-        amp1, amp2, amp3 = self._ratio_definition(alpha_1, ratio12, ratio13)
-        m_1 = self._chameleon_1.mass_3d_lens(
-            r, amp1, w_c1, w_t1, e11, e21, center_x, center_y
-        )
-        m_2 = self._chameleon_2.mass_3d_lens(
-            r, amp2, w_c2, w_t2, e12, e22, center_x, center_y
-        )
-        m_3 = self._chameleon_3.mass_3d_lens(
-            r, amp3, w_c3, w_t3, e13, e23, center_x, center_y
-        )
-        return m_1 + m_2 + m_3
+        pass
 
     def set_static(
         self,

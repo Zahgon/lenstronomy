@@ -36,7 +36,7 @@ class Background(object):
         :param z: redshift
         :return: scale factor
         """
-        return 1.0 / (1 + z)
+        pass
 
     def d_xy(self, z_observer, z_source):
         """
@@ -79,8 +79,7 @@ class Background(object):
 
         :return: value in M_sol/Mpc^3
         """
-        h = self.cosmo.H(0).value / 100.0
-        return 3 * h**2 / (8 * np.pi * const.G) * 10**10 * const.Mpc / const.M_sun
+        pass
 
     def rho_crit_z(self, z):
         """Critical density of the universe at given redshift.
@@ -88,8 +87,7 @@ class Background(object):
         :param z: redshift
         :return: critical densith in physical [M_sun/Mpc^3]
         """
-        h = self.cosmo.H(0).value / 100.0
-        return self.rhoc * (self.cosmo.efunc(z)) ** 2 * h**2
+        pass
 
     def beta_double_source_plane(self, z_lens, z_source_1, z_source_2):
         """Model prediction of ratio of scaled deflection angles.

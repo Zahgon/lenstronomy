@@ -36,14 +36,7 @@ class KinematicNN:
         return self.generator.generate_map(input_p)
 
     def plot_map(self, ax, input_p):
-        self.check_bounds(input_p)
-        im = ax.imshow(self.generate_map(input_p))
-        ax.set_title("Prediction")
-        divider = make_axes_locatable(ax)
-        cax = divider.append_axes("right", size="5%", pad=0.05)
-        cb = plt.colorbar(im, cax=cax)
-        cb.set_label(r"$v_{\rm rms}$ [km/s]")
-        return ax
+        pass
 
     def check_bounds(self, input_p, same_orientation=True, verbose=False):
         """Checks to see if input parameters lie in bounds used for the training set.

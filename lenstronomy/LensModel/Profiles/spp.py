@@ -151,18 +151,7 @@ class SPP(LensProfileBase):
         :param gamma: power law slope of mass profile
         :returns: 2D projected density parameter (theta_E)
         """
-        fac = (
-            np.sqrt(np.pi)
-            * special.gamma(1.0 / 2 * (-1 + gamma))
-            / special.gamma(gamma / 2.0)
-            * 2
-            / (3 - gamma)
-            * rho0
-        )
-
-        # fac = theta_E**(gamma - 1)
-        theta_E = fac ** (1.0 / (gamma - 1))
-        return theta_E
+        pass
 
     @staticmethod
     def theta2rho(theta_E, gamma):
@@ -193,8 +182,7 @@ class SPP(LensProfileBase):
         :param gamma: power law slope of mass profile
         :returns: mass enclosed in the sphere
         """
-        mass_3d = 4 * np.pi * rho0 / (-gamma + 3) * r ** (-gamma + 3)
-        return mass_3d
+        pass
 
     def mass_3d_lens(self, r, theta_E, gamma):
         """Calculates the mass enclosed in a 3D sphere of radius r using lens model
@@ -205,8 +193,7 @@ class SPP(LensProfileBase):
         :param gamma: power law slope of mass profile
         :returns: mass enclosed in the sphere
         """
-        rho0 = self.theta2rho(theta_E, gamma)
-        return self.mass_3d(r, rho0, gamma)
+        pass
 
     def mass_2d(self, r, rho0, gamma):
         """Calculates the mass enclosed in a projected circle of radius r.
@@ -251,12 +238,7 @@ class SPP(LensProfileBase):
         :param center_y: y-coordinate of the lens center
         :returns: gravitational potential
         """
-        x_ = x - center_x
-        y_ = y - center_y
-        r = np.sqrt(x_**2 + y_**2)
-        mass_3d = self.mass_3d(r, rho0, gamma)
-        pot = mass_3d / r
-        return pot
+        pass
 
     @staticmethod
     def density(r, rho0, gamma):

@@ -97,9 +97,7 @@ class DipoleUtil(object):
         """
         :return: center of mass
         """
-        com_x = (Fm * center1_x + center2_x) / (Fm + 1.0)
-        com_y = (Fm * center1_y + center2_y) / (Fm + 1.0)
-        return com_x, com_y
+        pass
 
     @staticmethod
     def mass_ratio(theta_E, theta_E_sub):
@@ -109,7 +107,7 @@ class DipoleUtil(object):
         :param theta_E_sub:
         :return:
         """
-        return (theta_E / theta_E_sub) ** 2
+        pass
 
     @staticmethod
     def angle(center1_x, center1_y, center2_x, center2_y):

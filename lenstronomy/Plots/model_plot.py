@@ -157,11 +157,7 @@ class ModelPlot(object):
         :param band_index: index of imaging band to be plotted
         :return: bandplot() instance of selected band, raises when band is not computed
         """
-        i = self._index_list[band_index]
-        if i == -1:
-            raise ValueError("band %s is not computed or out of range." % band_index)
-        i = int(i)
-        return self._band_plot_list[i]
+        pass
 
     def reconstruction_all_bands(self, **kwargs):
         """
@@ -170,27 +166,7 @@ class ModelPlot(object):
         :return: 3 x n_data plot with data, model, reduced residual plots of all the images/bands that are being modeled
 
         """
-        n_bands = len(self._band_plot_list)
-        import matplotlib.pyplot as plt
-
-        f, axes = plt.subplots(n_bands, 3, figsize=(12, 4 * n_bands))
-        if n_bands == 1:  # make sure axis can be called as 2d array
-            _axes = np.empty((1, 3), dtype=object)
-            _axes[:] = axes
-            axes = _axes
-        i = 0
-        for band_index in self._index_list:
-            if band_index >= 0:
-                axes[i, 0].set_title("image " + str(band_index))
-                self.data_plot(ax=axes[i, 0], band_index=band_index, **kwargs)
-                self.model_plot(
-                    ax=axes[i, 1], image_names=True, band_index=band_index, **kwargs
-                )
-                self.normalized_residual_plot(
-                    ax=axes[i, 2], v_min=-6, v_max=6, band_index=band_index, **kwargs
-                )
-                i += 1
-        return f, axes
+        pass
 
     def data_plot(self, band_index=0, **kwargs):
         """Illustrates data.
@@ -199,8 +175,7 @@ class ModelPlot(object):
         :param kwargs: arguments of plotting
         :return: plot instance
         """
-        plot_band = self._select_band(band_index)
-        return plot_band.data_plot(**kwargs)
+        pass
 
     def model_plot(self, band_index=0, **kwargs):
         """Illustrates model.
@@ -209,8 +184,7 @@ class ModelPlot(object):
         :param kwargs: arguments of plotting
         :return: plot instance
         """
-        plot_band = self._select_band(band_index)
-        return plot_band.model_plot(**kwargs)
+        pass
 
     def convergence_plot(self, band_index=0, **kwargs):
         """Illustrates lensing convergence in data frame.
@@ -219,8 +193,7 @@ class ModelPlot(object):
         :param kwargs: arguments of plotting
         :return: plot instance
         """
-        plot_band = self._select_band(band_index)
-        return plot_band.convergence_plot(**kwargs)
+        pass
 
     def substructure_plot(self, band_index=0, **kwargs):
         """Illustrates substructure in the lens system.
@@ -229,8 +202,7 @@ class ModelPlot(object):
         :param kwargs: arguments of plotting
         :return: plot instance
         """
-        plot_band = self._select_band(band_index)
-        return plot_band.substructure_plot(**kwargs)
+        pass
 
     def normalized_residual_plot(self, band_index=0, **kwargs):
         """Illustrates normalized residuals between data and model fit.
@@ -239,8 +211,7 @@ class ModelPlot(object):
         :param kwargs: arguments of plotting
         :return: plot instance
         """
-        plot_band = self._select_band(band_index)
-        return plot_band.normalized_residual_plot(**kwargs)
+        pass
 
     def absolute_residual_plot(self, band_index=0, **kwargs):
         """Illustrates absolute residuals between data and model fit.
@@ -249,8 +220,7 @@ class ModelPlot(object):
         :param kwargs: arguments of plotting
         :return: plot instance
         """
-        plot_band = self._select_band(band_index)
-        return plot_band.absolute_residual_plot(**kwargs)
+        pass
 
     def source_plot(self, band_index=0, **kwargs):
         """Illustrates reconstructed source (de-lensed de-convolved)
@@ -259,8 +229,7 @@ class ModelPlot(object):
         :param kwargs: arguments of plotting
         :return: plot instance
         """
-        plot_band = self._select_band(band_index)
-        return plot_band.source_plot(**kwargs)
+        pass
 
     def error_map_source_plot(self, band_index=0, **kwargs):
         """Illustrates surface brightness variance in the reconstruction in the source
@@ -270,8 +239,7 @@ class ModelPlot(object):
         :param kwargs: arguments of plotting
         :return: plot instance
         """
-        plot_band = self._select_band(band_index)
-        return plot_band.error_map_source_plot(**kwargs)
+        pass
 
     def magnification_plot(self, band_index=0, **kwargs):
         """Illustrates lensing magnification in the field of view of the data frame.
@@ -280,8 +248,7 @@ class ModelPlot(object):
         :param kwargs: arguments of plotting
         :return: plot instance
         """
-        plot_band = self._select_band(band_index)
-        return plot_band.magnification_plot(**kwargs)
+        pass
 
     def deflection_plot(self, band_index=0, **kwargs):
         """Illustrates lensing deflections on the field of view of the data frame.
@@ -290,8 +257,7 @@ class ModelPlot(object):
         :param kwargs: arguments of plotting
         :return: plot instance
         """
-        plot_band = self._select_band(band_index)
-        return plot_band.deflection_plot(**kwargs)
+        pass
 
     def decomposition_plot(self, band_index=0, **kwargs):
         """Illustrates decomposition of model components.
@@ -300,8 +266,7 @@ class ModelPlot(object):
         :param kwargs: arguments of plotting
         :return: plot instance
         """
-        plot_band = self._select_band(band_index)
-        return plot_band.decomposition_plot(**kwargs)
+        pass
 
     def subtract_from_data_plot(self, band_index=0, **kwargs):
         """Subtracts individual model components from the data.
@@ -310,8 +275,7 @@ class ModelPlot(object):
         :param kwargs: arguments of plotting
         :return: plot instance
         """
-        plot_band = self._select_band(band_index)
-        return plot_band.subtract_from_data_plot(**kwargs)
+        pass
 
     def plot_main(self, band_index=0, **kwargs):
         """Plot a set of 'main' modelling diagnostics.
@@ -320,8 +284,7 @@ class ModelPlot(object):
         :param kwargs: arguments of plotting
         :return: plot instance
         """
-        plot_band = self._select_band(band_index)
-        return plot_band.plot_main(**kwargs)
+        pass
 
     def plot_separate(self, band_index=0):
         """Plot a set of 'main' modelling diagnostics.
@@ -329,8 +292,7 @@ class ModelPlot(object):
         :param band_index: index of band
         :return: plot instance
         """
-        plot_band = self._select_band(band_index)
-        return plot_band.plot_separate()
+        pass
 
     def plot_subtract_from_data_all(self, band_index=0):
         """Plot a set of 'main' modelling diagnostics.
@@ -338,8 +300,7 @@ class ModelPlot(object):
         :param band_index: index of band
         :return: plot instance
         """
-        plot_band = self._select_band(band_index)
-        return plot_band.plot_subtract_from_data_all()
+        pass
 
     def plot_extinction_map(self, band_index=0, **kwargs):
         """
@@ -348,8 +309,7 @@ class ModelPlot(object):
         :param kwargs: arguments of plotting
         :return: plot instance of differential extinction map
         """
-        plot_band = self._select_band(band_index)
-        return plot_band.plot_extinction_map(**kwargs)
+        pass
 
     def source(self, band_index=0, **kwargs):
         """
@@ -358,8 +318,7 @@ class ModelPlot(object):
         :param kwargs: keyword arguments accessible in model_band_plot.source()
         :return: 2d array of source surface brightness
         """
-        plot_band = self._select_band(band_index)
-        return plot_band.source(**kwargs)
+        pass
 
     def single_band_chi2(self, band_index=0):
         """
@@ -367,5 +326,4 @@ class ModelPlot(object):
         :param band_index: index of band
         :return: the reduced chi-square value of the band as a float
         """
-        plot_band = self._select_band(band_index)
-        return plot_band.reduced_x2
+        pass

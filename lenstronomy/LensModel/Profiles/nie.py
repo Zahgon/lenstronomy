@@ -148,8 +148,7 @@ class NIE(LensProfileBase):
         :param center_y: profile center
         :return: 3d mass density at 3d radius r
         """
-        rho0 = 1 / 2 * theta_E / np.pi
-        return rho0 * 4 * np.pi * (r - s_scale * np.arctan(r / s_scale))
+        pass
 
     def param_conv(self, theta_E, e1, e2, s_scale):
         if self._static is True:

@@ -186,12 +186,7 @@ class PL_Sersic(object):
 
         x_c = (r_c/s)^nu
         """
-        s, u, nu = self.calculate_param(R_sersic, n_sersic)
-        rcvs = r_c / s
-        x_c = rcvs**nu
-        # continuity: j(r_c) = amp
-        j0 = amp * (rcvs**u) * np.exp(x_c)
-        return s, u, nu, j0, x_c
+        pass
 
     def total_flux(self, amp, R_sersic, n_sersic, alpha_c, r_c, e1=0, e2=0, **kwargs):
         """Analytic total flux from the *3D* luminosity density j(r):
@@ -201,17 +196,4 @@ class PL_Sersic(object):
 
         where Gamma(a,x) is the upper incomplete gamma function.
         """
-        if alpha_c >= 3.0:
-            raise ValueError(
-                "alpha_c must be < 3 for finite total flux in the inner power-law part."
-            )
-
-        s, u, nu, j0, x_c = self._s_u_nu_j0(amp, R_sersic, n_sersic, r_c)
-
-        a = (3.0 - u) / nu
-        # upper incomplete gamma: Γ(a,x) = Γ(a) * gammaincc(a,x)
-        Gamma_upper = gamma(a) * gammaincc(a, x_c)
-
-        inner = amp * r_c**3 / (3.0 - alpha_c)
-        outer = j0 * s**3 / nu * Gamma_upper
-        return 4.0 * np.pi * (inner + outer)
+        pass

@@ -81,7 +81,7 @@ class TracerLikelihood(object):
 
         :return: number of image data points
         """
-        return self.tracerModel.num_data_evaluate
+        pass
 
     def reset_point_source_cache(self, cache=True):
         """

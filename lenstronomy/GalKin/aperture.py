@@ -58,14 +58,14 @@ class Aperture(object):
         :param dec: angular coordinate of photon/ray
         :return: bool, True if photon/ray is within the slit, False otherwise, int of the segment of the IFU
         """
-        return self._aperture.aperture_select(ra, dec)
+        pass
 
     def aperture_sample(self, supersampling_factor):
         """
 
         :return: regular (x, y) grid within the aperture to be sampled
         """
-        return self._aperture.aperture_sample(supersampling_factor)
+        pass
 
     def aperture_downsample(self, aperture_samples, supersampling_factor):
         """
@@ -74,14 +74,12 @@ class Aperture(object):
         :param supersampling_factor: supersampling factor
         :return: averaged values within the aperture into num_segments
         """
-        return self._aperture.aperture_downsample(
-            aperture_samples, supersampling_factor
-        )
+        pass
 
     @property
     def num_segments(self):
-        return self._aperture.num_segments
+        pass
 
     @property
     def delta_pix(self):
-        return self._aperture.delta_pix
+        pass

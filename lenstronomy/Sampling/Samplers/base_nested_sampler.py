@@ -53,41 +53,7 @@ class NestedSampler(object):
         :param u: unit hypercube, sampled by the algorithm
         :return: hypercube in parameter space
         """
-
-        # MultiNest passes its own type. Make a copy of the original and create
-        # a Python version.
-        u_orig = u
-        u = np.array([u[i] for i in range(self.n_dims)])
-
-        if self.prior_type == "gaussian":
-            p = utils.cube2args_gaussian(
-                u,
-                self.lowers,
-                self.uppers,
-                self.means,
-                self.sigmas,
-                self.n_dims,
-                copy=True,
-            )
-        elif self.prior_type == "uniform":
-            p = utils.cube2args_uniform(
-                u, self.lowers, self.uppers, self.n_dims, copy=True
-            )
-        else:
-            raise ValueError(
-                'prior type %s not supported! Chose "gaussian" or "uniform".'
-            )
-
-        # MultiNest expects that we modify the origal array instead of
-        # returning the transformed parameters.
-        for i in range(self.n_dims):
-            # But for PolyChord, this is read-only.
-            try:
-                u_orig[i] = p[i]
-            except ValueError:
-                pass
-
-        return p
+        pass
 
     def log_likelihood(self, p, *args):
         """Compute the log-likelihood given list of parameters.

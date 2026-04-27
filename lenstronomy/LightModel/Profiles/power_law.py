@@ -62,9 +62,7 @@ class PowerLaw(object):
         :param e2:
         :return:
         """
-        rho0 = self._amp2rho(amp, gamma)
-        rho = rho0 / r**gamma
-        return rho
+        pass
 
     @staticmethod
     def _amp2rho(amp, gamma):
@@ -74,9 +72,4 @@ class PowerLaw(object):
         :param gamma:
         :return:
         """
-        factor = (
-            np.sqrt(np.pi)
-            * special.gamma(1.0 / 2 * (-1 + gamma))
-            / special.gamma(gamma / 2.0)
-        )
-        return amp / factor
+        pass

@@ -75,25 +75,16 @@ class AnalyticKinematics(Anisotropy):
     @property
     def max_integrate(self):
         """Get the maximum range of integration."""
-        return self._max_integrate
+        pass
 
     @property
     def min_integrate(self):
         """Get the minimum range of integration."""
-        return self._min_integrate
+        pass
 
     def _rho0_r0_gamma(self, theta_E, gamma):
         # equation (14) in Suyu+ 2010
-        return (
-            -1
-            * math.gamma(gamma / 2)
-            / (np.sqrt(np.pi) * math.gamma((gamma - 3) / 2.0))
-            * theta_E**gamma
-            / self._cosmo.arcsec2phys_lens(theta_E)
-            * self._cosmo.epsilon_crit
-            * const.M_sun
-            / const.Mpc**3
-        )
+        pass
 
     @staticmethod
     def _get_hernquist_scale_radius(kwargs_light):
@@ -101,17 +92,7 @@ class AnalyticKinematics(Anisotropy):
 
         :param kwargs_light: keyword arguments of the light profile
         """
-        if "a" not in kwargs_light:
-            if "Rs" in kwargs_light:
-                a = kwargs_light["Rs"]
-            elif "r_eff" in kwargs_light:
-                a = 0.551 * kwargs_light["r_eff"]
-            else:
-                raise ValueError("Hernquist half-light radius can not be determined!")
-        else:
-            a = kwargs_light["a"]
-
-        return a
+        pass
 
     @classmethod
     def draw_light(cls, kwargs_light):
@@ -121,11 +102,7 @@ class AnalyticKinematics(Anisotropy):
         :return: 3d radius (if possible), 2d projected radius, x-projected coordinate,
             y-projected coordinate
         """
-        a = cls._get_hernquist_scale_radius(kwargs_light)
-
-        r = vel_util.draw_hernquist(a)
-        R, x, y = vel_util.project2d_random(r)
-        return r, R, x, y
+        pass
 
     def _sigma_s2(self, r, R, r_ani, a, gamma, rho0_r0_gamma):
         """Projected velocity dispersion :param r: 3d radius of the light tracer
@@ -134,10 +111,7 @@ class AnalyticKinematics(Anisotropy):
         gamma: power-law slope of the mass profile :param rho0_r0_gamma: combination of
         Einstein radius and power-law slope as equation (14) in Suyu+ 2010 :return:
         projected velocity dispersion."""
-        beta = self.beta_r(r, **{"r_ani": r_ani})
-        return (1 - beta * R**2 / r**2) * self._sigma_r2_interp(
-            r, a, gamma, rho0_r0_gamma, r_ani
-        )
+        pass
 
     def sigma_s2(self, r, R, kwargs_mass, kwargs_light, kwargs_anisotropy):
         """Returns unweighted los velocity dispersion for a specified projected radius,
@@ -155,10 +129,7 @@ class AnalyticKinematics(Anisotropy):
         :return: line-of-sight projected velocity dispersion at projected radius R from
             3d radius r
         """
-        a, gamma, rho0_r0_gamma, r_ani = self._read_out_params(
-            kwargs_mass, kwargs_light, kwargs_anisotropy
-        )
-        return self._sigma_s2(r, R, r_ani, a, gamma, rho0_r0_gamma), 1
+        pass
 
     def sigma_r2(self, r, kwargs_mass, kwargs_light, kwargs_anisotropy):
         """Equation (19) in Suyu+ 2010.
@@ -169,10 +140,7 @@ class AnalyticKinematics(Anisotropy):
         :param kwargs_anisotropy: anisotropy keyword arguments
         :return: velocity dispersion in [m/s]
         """
-        a, gamma, rho0_r0_gamma, r_ani = self._read_out_params(
-            kwargs_mass, kwargs_light, kwargs_anisotropy
-        )
-        return self._sigma_r2(r, a, gamma, rho0_r0_gamma, r_ani)
+        pass
 
     def _read_out_params(self, kwargs_mass, kwargs_light, kwargs_anisotropy):
         """Reads the relevant parameters out of the keyword arguments and transforms
@@ -183,33 +151,11 @@ class AnalyticKinematics(Anisotropy):
         :param kwargs_anisotropy: anisotropy keyword arguments
         :return: a (Rs of Hernquist profile), gamma, rho0_r0_gamma, r_ani
         """
-        a = self._get_hernquist_scale_radius(kwargs_light)
-
-        if "rho0_r0_gamma" not in kwargs_mass:
-            kwargs_mass["rho0_r0_gamma"] = self._rho0_r0_gamma(
-                kwargs_mass["theta_E"], kwargs_mass["gamma"]
-            )
-
-        gamma = kwargs_mass["gamma"]
-        rho0_r0_gamma = kwargs_mass["rho0_r0_gamma"]
-        r_ani = kwargs_anisotropy["r_ani"]
-
-        return a, gamma, rho0_r0_gamma, r_ani
+        pass
 
     def _sigma_r2(self, r, a, gamma, rho0_r0_gamma, r_ani):
         """Equation (19) in Suyu+ 2010."""
-        # first term
-        prefac1 = 4 * np.pi * const.G * a ** (-gamma) * rho0_r0_gamma / (3 - gamma)
-        prefac2 = r * (r + a) ** 3 / (r**2 + r_ani**2)
-        # TODO check whether interpolation functions can speed this up
-        hyp1 = vel_util.hyp_2F1(a=2 + gamma, b=gamma, c=3 + gamma, z=1.0 / (1 + r / a))
-        hyp2 = vel_util.hyp_2F1(a=3, b=gamma, c=1 + gamma, z=-a / r)
-        fac = r_ani**2 / a**2 * hyp1 / (
-            (2 + gamma) * (r / a + 1) ** (2 + gamma)
-        ) + hyp2 / (gamma * (r / a) ** gamma)
-        return (
-            prefac1 * prefac2 * fac * (const.arcsec * self._cosmo.dd * const.Mpc) ** 2
-        )
+        pass
 
     def _sigma_r2_interp(self, r, a, gamma, rho0_r0_gamma, r_ani):
         """
@@ -221,19 +167,7 @@ class AnalyticKinematics(Anisotropy):
         :param r_ani:
         :return:
         """
-        if not hasattr(self, "_interp_sigma_r2"):
-            min_log = np.log10(self._min_integrate)
-            max_log = np.log10(self._max_integrate)
-            r_array = np.logspace(min_log, max_log, self._interp_grid_num)
-            I_R_sigma2_array = []
-            for r_i in r_array:
-                I_R_sigma2_array.append(
-                    self._sigma_r2(r_i, a, gamma, rho0_r0_gamma, r_ani)
-                )
-            self._interp_sigma_r2 = interp1d(
-                np.log(r_array), np.array(I_R_sigma2_array), fill_value="extrapolate"
-            )
-        return self._interp_sigma_r2(np.log(r))
+        pass
 
     def _I_R_sigma2(self, R, kwargs_mass, kwargs_light, kwargs_anisotropy):
         """Equation A15 in Mamon&Lokas 2005 as a logarithmic numerical integral (if
@@ -249,46 +183,7 @@ class AnalyticKinematics(Anisotropy):
             parameters.
         :return: integral of A15 in Mamon&Lokas 2005
         """
-        R = max(R, self._min_integrate)
-        max_integrate = (
-            self._max_integrate
-        )  # make sure the integration of the Jeans equation is performed further out than the interpolation
-
-        if self._log_int is True:
-            min_log = np.log(R)
-            max_log = np.log(max_integrate)
-            dlogr = (max_log - min_log) / (self._interp_grid_num - 1)
-            r_array = np.logspace(
-                min_log + dlogr / 2.0,
-                max_log + dlogr / 2.0,
-                self._interp_grid_num,
-                base=np.e,
-            )
-            dlog_r = np.log(r_array[2]) - np.log(r_array[1])
-            IR_sigma2_ = self._integrand_suyu10_eq21(
-                r_array, R, kwargs_mass, kwargs_light, kwargs_anisotropy
-            )
-            IR_sigma2_dr = IR_sigma2_ * dlog_r * r_array
-        else:
-            r_array = np.linspace(
-                start=R, stop=self._max_interpolate, num=self._interp_grid_num
-            )
-            dr = r_array[2] - r_array[1]
-            IR_sigma2_ = self._integrand_suyu10_eq21(
-                r_array + dr / 2.0, R, kwargs_mass, kwargs_light, kwargs_anisotropy
-            )
-            IR_sigma2_dr = IR_sigma2_ * dr
-
-        IR_sigma2 = 2 * np.sum(IR_sigma2_dr)  # integral from angle to
-
-        kwargs_light_copy = deepcopy(kwargs_light)
-        if "r_eff" in kwargs_light_copy:
-            kwargs_light_copy["Rs"] = kwargs_light_copy["r_eff"] * 0.551
-            kwargs_light_copy["amp"] = 1
-            kwargs_light_copy.pop("r_eff")
-        IR = self.light_profile.light_2d_finite(R, [kwargs_light_copy])
-
-        return IR_sigma2, IR
+        pass
 
     def _integrand_suyu10_eq21(
         self, r, R, kwargs_mass, kwargs_light, kwargs_anisotropy
@@ -306,21 +201,7 @@ class AnalyticKinematics(Anisotropy):
             the parameters.
         :return: integrand of Eq. 21 from Suyu et al. (2010)
         """
-        a, gamma, rho0_r0_gamma, r_ani = self._read_out_params(
-            kwargs_mass, kwargs_light, kwargs_anisotropy
-        )
-        kwargs_light_copy = deepcopy(kwargs_light)
-        if "r_eff" in kwargs_light_copy:
-            kwargs_light_copy["Rs"] = kwargs_light_copy["r_eff"] * 0.551
-            kwargs_light_copy["amp"] = 1
-            kwargs_light_copy.pop("r_eff")
-
-        return (
-            self._sigma_s2(r, R, r_ani, a, gamma, rho0_r0_gamma)
-            * r
-            / np.sqrt(r**2 - R**2)
-            * self.light_profile.light_3d(r, [kwargs_light_copy])
-        )
+        pass
 
     def I_R_sigma2_and_IR(self, R, kwargs_mass, kwargs_light, kwargs_anisotropy):
         """Return I(R)*sigma^2 equation 20 in Suyu 2010 as interpolation in log space,
@@ -332,7 +213,7 @@ class AnalyticKinematics(Anisotropy):
         :param kwargs_anisotropy: stellar anisotropy keyword arguments
         :return:
         """
-        return self._I_R_sigma2(R, kwargs_mass, kwargs_light, kwargs_anisotropy)
+        pass
 
     def grav_potential(self, r, kwargs_mass):
         """Gravitational potential in SI units.
@@ -341,26 +222,11 @@ class AnalyticKinematics(Anisotropy):
         :param kwargs_mass:
         :return: gravitational potential
         """
-        theta_E = kwargs_mass["theta_E"]
-        gamma = kwargs_mass["gamma"]
-        mass_dimless = self._spp.mass_3d_lens(r, theta_E, gamma)
-        mass_dim = (
-            mass_dimless
-            * const.arcsec**2
-            * self._cosmo.dd
-            * self._cosmo.ds
-            / self._cosmo.dds
-            * const.Mpc
-            * const.c**2
-            / (4 * np.pi * const.G)
-        )
-        grav_pot = -const.G * mass_dim / (r * const.arcsec * self._cosmo.dd * const.Mpc)
-        return grav_pot
+        pass
 
     def delete_cache(self):
         """Deletes temporary cache tight to a specific model.
 
         :return:
         """
-        if hasattr(self, "_interp_sigma_r2"):
-            del self._interp_sigma_r2
+        pass

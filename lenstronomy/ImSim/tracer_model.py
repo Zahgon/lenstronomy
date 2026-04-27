@@ -184,4 +184,4 @@ class TracerModelSource(ImageModel):
     @property
     def num_data_evaluate(self):
         """Number of data points to be used in the linear solver :return:"""
-        return int(np.sum(self.likelihood_mask))
+        pass

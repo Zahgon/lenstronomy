@@ -188,7 +188,7 @@ class SPLCORE(LensProfileBase):
         :param gamma: logarithmic slope at r -> infinity
         :return: mass inside radius r
         """
-        return 4 * np.pi * r_core**3 * rho0 * self._g(r / r_core, gamma)
+        pass
 
     def mass_3d_lens(self, r, sigma0, r_core, gamma):
         """Mass enclosed a 3d sphere or radius r.
@@ -199,8 +199,7 @@ class SPLCORE(LensProfileBase):
         :param gamma: logarithmic slope at r -> infinity
         :return: mass inside radius r
         """
-        rho0 = self._sigma2rho0(sigma0, r_core)
-        return self.mass_3d(r, rho0, r_core, gamma)
+        pass
 
     def mass_2d(self, r, rho0, r_core, gamma):
         """Mass enclosed projected 2d disk of radius r.

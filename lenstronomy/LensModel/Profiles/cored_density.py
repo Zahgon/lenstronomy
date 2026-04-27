@@ -208,12 +208,7 @@ class CoredDensity(LensProfileBase):
         :param r_core: core radius
         :return: mass enclosed 3d radius
         """
-        return (
-            8
-            * sigma0
-            * r_core**3
-            * (np.arctan(r / r_core) / (2 * r_core) - r / (2 * (r**2 + r_core**2)))
-        )
+        pass
 
     def mass_3d_lens(self, r, sigma0, r_core):
         """Mass enclosed a 3d sphere or radius r given a lens parameterization with
@@ -224,4 +219,4 @@ class CoredDensity(LensProfileBase):
         :param r_core: core radius
         :return: mass enclosed 3d radius
         """
-        return self.mass_3d(r, sigma0, r_core)
+        pass

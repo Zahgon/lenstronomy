@@ -136,7 +136,7 @@ class ModelAPI(object):
 
         :return: instance of lenstronomy LensModel class
         """
-        return self._lens_model_class
+        pass
 
     @property
     def lens_light_model_class(self):
@@ -144,7 +144,7 @@ class ModelAPI(object):
 
         :return: instance of lenstronomy LightModel class describing the non-lensed light profiles
         """
-        return self._lens_light_model_class
+        pass
 
     @property
     def source_model_class(self):
@@ -152,7 +152,7 @@ class ModelAPI(object):
 
         :return: instance of lenstronomy LightModel class describing the source light profiles
         """
-        return self._source_model_class
+        pass
 
     @property
     def point_source_model_class(self):
@@ -160,7 +160,7 @@ class ModelAPI(object):
 
         :return: instance of lenstronomy PointSource class describing the point sources (lensed and unlensed)
         """
-        return self._point_source_model_class
+        pass
 
     def physical2lensing_conversion(self, kwargs_mass):
         """
@@ -170,26 +170,4 @@ class ModelAPI(object):
          'concentration'
         :return: kwargs_lens in reduced deflection angles compatible with the `LensModel` instance of this module
         """
-        kwargs_lens = copy.deepcopy(kwargs_mass)
-        for i in range(len(kwargs_mass)):
-            kwargs_mass_i = kwargs_mass[i]
-            if self._lens_redshift_list is None:
-                z_lens = self._z_lens
-            else:
-                z_lens = self._lens_redshift_list[i]
-            lens_cosmo = LensCosmo(z_lens, self._z_source_convention, cosmo=self._cosmo)
-
-            if "sigma_v" in kwargs_mass_i:
-                sigma_v = kwargs_mass_i["sigma_v"]
-                theta_E = lens_cosmo.sis_sigma_v2theta_E(sigma_v)
-                kwargs_lens[i]["theta_E"] = theta_E
-                del kwargs_lens[i]["sigma_v"]
-            elif "M200" in kwargs_mass_i:
-                M200 = kwargs_mass_i["M200"]
-                c = kwargs_mass_i["concentration"]
-                Rs, alpha_RS = lens_cosmo.nfw_physical2angle(M200, c)
-                kwargs_lens[i]["Rs"] = Rs
-                kwargs_lens[i]["alpha_Rs"] = alpha_RS
-                del kwargs_lens[i]["M200"]
-                del kwargs_lens[i]["concentration"]
-        return kwargs_lens
+        pass

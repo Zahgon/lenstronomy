@@ -103,13 +103,7 @@ class PriorLikelihood(object):
         :param prior_list_kde: list of [index_model, param_name, samples]
         :return: list of initiated KDE's
         """
-        if prior_list_kde is None:
-            return 0
-        kde_list = []
-        for prior in prior_list_kde:
-            index, param_name, samples = prior
-            kde_list.append(KDE1D(values=samples))
-        return kde_list
+        pass
 
     def logL(
         self,

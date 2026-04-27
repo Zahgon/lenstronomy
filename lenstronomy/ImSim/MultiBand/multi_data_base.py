@@ -29,7 +29,7 @@ class MultiDataBase(object):
 
     @property
     def num_bands(self):
-        return self._num_bands
+        pass
 
     @property
     def num_response_list(self):
@@ -37,7 +37,7 @@ class MultiDataBase(object):
 
         :return: list of integers
         """
-        return self._num_response_list
+        pass
 
     def reset_point_source_cache(self, cache=True):
         """Deletes all the cache in the point source class and saves it from then on.
@@ -49,11 +49,7 @@ class MultiDataBase(object):
 
     @property
     def num_data_evaluate(self):
-        num = 0
-        for i in range(self._num_bands):
-            if self._compute_bool[i] is True:
-                num += self._imageModel_list[i].num_data_evaluate
-        return num
+        pass
 
     def num_param_linear(
         self, kwargs_lens, kwargs_source, kwargs_lens_light, kwargs_ps
@@ -62,13 +58,7 @@ class MultiDataBase(object):
 
         :return: number of linear coefficients to be solved for in the linear inversion
         """
-        num = 0
-        for i in range(self._num_bands):
-            if self._compute_bool[i] is True:
-                num += self._imageModel_list[i].num_param_linear(
-                    kwargs_lens, kwargs_source, kwargs_lens_light, kwargs_ps
-                )
-        return num
+        pass
 
     def reduced_residuals(self, model_list, error_map_list=None):
         """
@@ -77,16 +67,4 @@ class MultiDataBase(object):
         :param error_map_list: list of error maps
         :return:
         """
-        residual_list = []
-        if error_map_list is None:
-            error_map_list = np.zeros(self.num_bands)
-        index = 0
-        for i in range(self._num_bands):
-            if self._compute_bool[i] is True:
-                residual_list.append(
-                    self._imageModel_list[i].reduced_residuals(
-                        model_list[index], error_map=error_map_list[index]
-                    )
-                )
-                index += 1
-        return residual_list
+        pass

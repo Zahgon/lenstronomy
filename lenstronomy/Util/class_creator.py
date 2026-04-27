@@ -378,50 +378,7 @@ def create_im_sim(
      that they get overwritten by the linear solver solution.
     :return: MultiBand class instance
     """
-    if linear_solver is False and multi_band_type not in [
-        "single-band",
-        "multi-linear",
-    ]:
-        raise ValueError(
-            'setting "linear_solver" to False is only supported in "single-band" mode '
-            'or if "multi-linear" model has only one band.'
-        )
-
-    if multi_band_type == "multi-linear":
-        from lenstronomy.ImSim.MultiBand.multi_linear import MultiLinear
-
-        multiband = MultiLinear(
-            multi_band_list,
-            kwargs_model,
-            compute_bool=bands_compute,
-            likelihood_mask_list=image_likelihood_mask_list,
-            linear_solver=linear_solver,
-        )
-    elif multi_band_type == "joint-linear":
-        from lenstronomy.ImSim.MultiBand.joint_linear import JointLinear
-
-        multiband = JointLinear(
-            multi_band_list,
-            kwargs_model,
-            compute_bool=bands_compute,
-            likelihood_mask_list=image_likelihood_mask_list,
-        )
-    elif multi_band_type == "single-band":
-        from lenstronomy.ImSim.MultiBand.single_band_multi_model import (
-            SingleBandMultiModel,
-        )
-
-        multiband = SingleBandMultiModel(
-            multi_band_list,
-            kwargs_model,
-            likelihood_mask_list=image_likelihood_mask_list,
-            band_index=band_index,
-            kwargs_pixelbased=kwargs_pixelbased,
-            linear_solver=linear_solver,
-        )
-    else:
-        raise ValueError("type %s is not supported!" % multi_band_type)
-    return multiband
+    pass
 
 
 def create_tracer_model(tracer_data, kwargs_model, tracer_likelihood_mask=None):
@@ -433,34 +390,4 @@ def create_tracer_model(tracer_data, kwargs_model, tracer_likelihood_mask=None):
 
     :return:
     """
-    tracer_source_band = kwargs_model.get("tracer_source_band", 0)
-    tracer_source_class = LightModel(
-        light_model_list=kwargs_model.get("tracer_source_model_list", [])
-    )
-    tracer_partition = kwargs_model.get("tracer_partition", None)
-    kwargs_data, kwargs_psf, kwargs_numerics = tracer_data
-    (
-        lens_model_class,
-        source_model_class,
-        lens_light_model_class,
-        point_source_class,
-        extinction_class,
-    ) = create_class_instances(band_index=tracer_source_band, **kwargs_model)
-    data_class = ImageData(**kwargs_data)
-    psf_class = PSF(**kwargs_psf)
-    tracer_model = TracerModelSource(
-        data_class,
-        psf_class=psf_class,
-        lens_model_class=lens_model_class,
-        source_model_class=source_model_class,
-        lens_light_model_class=lens_light_model_class,
-        point_source_class=point_source_class,
-        extinction_class=extinction_class,
-        tracer_source_class=tracer_source_class,
-        kwargs_numerics=kwargs_numerics,
-        likelihood_mask=tracer_likelihood_mask,
-        psf_error_map_bool_list=None,
-        kwargs_pixelbased=None,
-        tracer_partition=tracer_partition,
-    )
-    return tracer_model
+    pass

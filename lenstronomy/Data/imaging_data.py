@@ -150,7 +150,7 @@ class ImageData(PixelGrid, ImageNoise):
 
         :return: 2d numpy array of data
         """
-        return self._data
+        pass
 
     def log_likelihood(self, model, mask, additional_error_map=0):
         """Computes the likelihood of the data given the model p(data|model) The

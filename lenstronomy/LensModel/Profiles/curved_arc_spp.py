@@ -86,14 +86,7 @@ class CurvedArcSPP(LensProfileBase):
         :param center_y: center of curved model definition
         :return: tangential_stretch, radial_stretch, curvature, direction
         """
-        r_curvature = np.sqrt(
-            (center_x_spp - center_x) ** 2 + (center_y_spp - center_y) ** 2
-        )
-        direction = np.arctan2(center_y - center_y_spp, center_x - center_x_spp)
-        tangential_stretch = 1 / (1 - (theta_E / r_curvature) ** (gamma - 1))
-        radial_stretch = 1 / (1 + (gamma - 2) * (theta_E / r_curvature) ** (gamma - 1))
-        curvature = 1.0 / r_curvature
-        return tangential_stretch, radial_stretch, curvature, direction
+        pass
 
     def function(
         self,

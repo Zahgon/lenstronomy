@@ -55,5 +55,4 @@ class Unlensed(PSBase):
             object
         :return: numpy array of amplitudes
         """
-        point_amp = kwargs_ps["point_amp"]
-        return np.array(point_amp)
+        pass

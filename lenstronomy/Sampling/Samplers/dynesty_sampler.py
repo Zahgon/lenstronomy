@@ -92,44 +92,7 @@ class DynestySampler(NestedSampler):
         :param kwargs_run: kwargs directly passed to DynamicNestedSampler.run_nested
         :return: samples, means, logZ, logZ_err, logL, results
         """
-        print("prior type :", self.prior_type)
-        print("parameter names :", self.param_names)
-
-        self._sampler.run_nested(**kwargs_run)
-
-        results = self._sampler.results
-        samples_w = results.samples  # weighted samples
-        log_l = results.logl
-        log_z = results.logz
-        log_z_err = results.logzerr
-
-        # Compute weighted mean and covariance.
-        weights = np.exp(results.logwt - log_z[-1])  # normalized weights
-        if np.sum(weights) != 1.0:
-            # TODO : clearly this is not optimal...
-            # weights should by definition be normalized, but it appears that for very small
-            # number of live points (typically in test routines),
-            # it is not *quite* the case (up to 6 decimals)
-            weights = weights / np.sum(weights)
-
-        means, covs = self._dyfunc.mean_and_cov(samples_w, weights)
-
-        # Resample weighted samples to get equally weighted (aka unweighted) samples
-        samples = self._dyfunc.resample_equal(samples_w, weights)
-
-        return samples, means, log_z, log_z_err, log_l, results
+        pass
 
     def _check_install(self):
-        try:
-            import dynesty
-            import dynesty.utils as dyfunc
-        except ImportError:
-            print(
-                "Warning : dynesty not properly installed (results might be unexpected). \
-                    You can get it with $pip install dynesty."
-            )
-            self._dynesty_installed = False
-        else:
-            self._dynesty_installed = True
-            self._dynesty = dynesty
-            self._dyfunc = dyfunc
+        pass

@@ -51,19 +51,7 @@ class LightCone(object):
             See description in the Interpolate() class. Only applicable for 'INTERPOL' and 'INTERPOL_SCALED' models.
         :return: LensModel instance, keyword argument list of lens model
         """
-        lens_model = LensModel(
-            lens_model_list=["INTERPOL"] * len(self._mass_map_list),
-            lens_redshift_list=self._redshift_list,
-            multi_plane=multi_plane,
-            z_source_convention=z_source,
-            cosmo=cosmo,
-            z_source=z_source,
-            profile_kwargs_list=kwargs_interp,
-        )
-        kwargs_lens = []
-        for mass_slice in self._mass_slice_list:
-            kwargs_lens.append(mass_slice.interpol_instance(z_source, cosmo))
-        return lens_model, kwargs_lens
+        pass
 
 
 class MassSlice(object):
@@ -108,29 +96,4 @@ class MassSlice(object):
         :return: keyword arguments of the interpolation instance with numerically
             computed deflection angles and lensing potential
         """
-        lens_cosmo = LensCosmo(z_lens=self._redshift, z_source=z_source, cosmo=cosmo)
-        mpc2arcsec = lens_cosmo.dd * const.arcsec
-        x_axes = self._x_axes_mpc / mpc2arcsec  # units of arc seconds in grid spacing
-        y_axes = self._y_axes_mpc / mpc2arcsec  # units of arc seconds in grid spacing
-
-        f_ = self._f_mass / lens_cosmo.sigma_crit_angle / self._grid_spacing**2
-        f_x = (
-            self._f_x_mass
-            / lens_cosmo.sigma_crit_angle
-            / self._grid_spacing**2
-            * mpc2arcsec
-        )
-        f_y = (
-            self._f_y_mass
-            / lens_cosmo.sigma_crit_angle
-            / self._grid_spacing**2
-            * mpc2arcsec
-        )
-        kwargs_interp = {
-            "grid_interp_x": x_axes,
-            "grid_interp_y": y_axes,
-            "f_": f_,
-            "f_x": f_x,
-            "f_y": f_y,
-        }
-        return kwargs_interp
+        pass

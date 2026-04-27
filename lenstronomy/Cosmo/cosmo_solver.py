@@ -106,31 +106,7 @@ class InvertCosmo(object):
 
         :return:
         """
-        grid2d = np.dstack(np.meshgrid(self._H0_range, self._omega_m_range)).reshape(
-            -1, 2
-        )
-        H0_grid = grid2d[:, 0]
-        omega_m_grid = grid2d[:, 1]
-        Dd_grid = np.zeros_like(H0_grid)
-        Ds_Dds_grid = np.zeros_like(H0_grid)
-        for i in range(len(H0_grid)):
-            Dd, Ds_Dds = cosmo2angular_diameter_distances(
-                H0_grid[i], omega_m_grid[i], self.z_d, self.z_s
-            )
-            Dd_grid[i] = Dd
-            Ds_Dds_grid[i] = Ds_Dds
-        self._f_H0 = interpolate.LinearNDInterpolator(
-            (Dd_grid, Ds_Dds_grid),
-            H0_grid,
-            fill_value=-1,
-        )
-        print("H0 interpolation done")
-        self._f_omega_m = interpolate.LinearNDInterpolator(
-            (Dd_grid, Ds_Dds_grid),
-            omega_m_grid,
-            fill_value=0,
-        )
-        print("omega_m interpolation done")
+        pass
 
     def get_cosmo(self, Dd, Ds_Dds):
         """Return the values of H0 and omega_m computed with an interpolation.
@@ -139,15 +115,4 @@ class InvertCosmo(object):
         :param Ds_Dds: float
         :return:
         """
-        if not hasattr(self, "_f_H0") or not hasattr(self, "_f_omega_m"):
-            self._make_interpolation()
-        H0 = self._f_H0(Dd, Ds_Dds)
-        print(H0, "H0")
-        omega_m = self._f_omega_m(Dd, Ds_Dds)
-        Dd_new, Ds_Dds_new = cosmo2angular_diameter_distances(
-            H0, omega_m, self.z_d, self.z_s
-        )
-        if abs(Dd - Dd_new) / Dd > 0.01 or abs(Ds_Dds - Ds_Dds_new) / Ds_Dds > 0.01:
-            return -1, -1
-        else:
-            return H0, omega_m
+        pass

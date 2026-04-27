@@ -80,26 +80,7 @@ class NautilusSampler(NestedSampler):
         :param kwargs: kwargs directly passed to Sampler.run
         :return: samples, means, log_Z, log_Z_err, log_L, results
         """
-        print("prior type :", self.prior_type)
-        print("parameter names :", self.param_names)
-
-        keys = [p.name for p in signature(self._sampler.run).parameters.values()]
-        kwargs = {key: kwargs[key] for key in kwargs.keys() & keys}
-        self._sampler.run(**kwargs)
-        points, log_w, log_l_weighted = self._sampler.posterior()
-        log_z = self._sampler.log_z
-        log_z_err = 1.0 / np.sqrt(self._sampler.n_eff)
-
-        results = {
-            "points": points,
-            "log_w": log_w,
-            "log_l": log_l_weighted,
-        }
-        means = np.average(points, weights=self._normalized_weights(log_w), axis=0)
-
-        samples, _, log_l = self._sampler.posterior(equal_weight=True)
-
-        return samples, means, log_z, log_z_err, log_l, results
+        pass
 
     @staticmethod
     def _normalized_weights(log_w):
@@ -108,15 +89,7 @@ class NautilusSampler(NestedSampler):
         :param log_w: array of shape (n_samples,)
         :return: normalized weights, array of shape (n_samples,)
         """
-        log_w = np.asarray(log_w)
-        weights = np.exp(log_w - np.max(log_w))
-        return weights / np.sum(weights)
+        pass
 
     def _check_install(self):
-        try:
-            import nautilus
-        except ImportError:
-            print("Warning : nautilus not properly installed. \
-                  You can get it with $pip install nautilus-sampler.")
-        else:
-            self._nautilus = nautilus
+        pass

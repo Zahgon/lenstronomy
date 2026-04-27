@@ -53,7 +53,7 @@ class NFWParam(object):
         :type c: float [4,40]
         :return: M(R_200) mass in units of rho0 * rs^3
         """
-        return 4 * np.pi * rho0 * rs**3 * (np.log(1.0 + c) - c / (1.0 + c))
+        pass
 
     def r200_M(self, M, z):
         """Computes the radius R_200 crit of a halo of mass M in physical mass M/h.
@@ -77,7 +77,7 @@ class NFWParam(object):
         :return: M200 in M_sun/h
         :rtype: float
         """
-        return self.rhoc_z(z) * 200 * r200**3 * 4 * np.pi / 3.0
+        pass
 
     def rho0_c(self, c, z):
         """Computes density normalization as a function of concentration parameter.
@@ -102,14 +102,7 @@ class NFWParam(object):
         :return: concentration parameter c
         :rtype: float
         """
-        if not hasattr(self, "_c_rho0_interp"):
-            c_array = np.linspace(0.1, 30, 100)
-            rho0_array = self.rho0_c(c_array, z)
-
-            self._c_rho0_interp = interpolate.InterpolatedUnivariateSpline(
-                rho0_array, c_array, w=None, bbox=[None, None], k=3
-            )
-        return self._c_rho0_interp(rho0)
+        pass
 
     @staticmethod
     def c_M_z(M, z):
@@ -124,12 +117,7 @@ class NFWParam(object):
         :return: concentration parameter as float
         :rtype: float
         """
-        # fitted parameter values
-        A = 5.22
-        B = -0.072
-        C = -0.42
-        M_pivot = 2.0 * 10**12
-        return A * (M / M_pivot) ** B * (1 + z) ** C
+        pass
 
     def nfw_Mz(self, M, z):
         """Returns all needed parameter (in physical units modulo h) to draw the profile
@@ -143,8 +131,4 @@ class NFWParam(object):
         :return: r200, rho0, c, Rs
         :rtype: tuple
         """
-        c = self.c_M_z(M, z)
-        r200 = self.r200_M(M, z)
-        rho0 = self.rho0_c(c, z)
-        Rs = r200 / c
-        return r200, rho0, c, Rs
+        pass

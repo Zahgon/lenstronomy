@@ -220,32 +220,7 @@ class KinematicsAPI(object):
             deprojection
         :return: velocity dispersion [km/s]
         """
-        jam_model, kwargs_profile, kwargs_light = self.jam_model_settings(
-            kwargs_lens, kwargs_lens_light, r_eff=r_eff, theta_E=theta_E, gamma=gamma
-        )
-        sigma_v = []
-        for i in range(len(jam_model)):
-            if self._multi_light_profile:
-                kwargs_light_i = kwargs_light[i]
-            else:
-                kwargs_light_i = kwargs_light
-            if self.kinematics_backend == "galkin":
-                sigma_v_ = jam_model[i].dispersion(
-                    kwargs_profile,
-                    kwargs_light_i,
-                    kwargs_anisotropy,
-                    sampling_number=self._sampling_number,
-                )
-            elif self.kinematics_backend == "jampy":
-                sigma_v_ = jam_model[i].dispersion(
-                    kwargs_profile,
-                    kwargs_light_i,
-                    kwargs_anisotropy,
-                    inclination=inclination,
-                )
-            sigma_v = np.append(sigma_v, sigma_v_)
-        sigma_v = self.transform_kappa_ext(sigma_v, kappa_ext=kappa_ext)
-        return sigma_v
+        pass
 
     def velocity_dispersion_map(
         self,
@@ -281,47 +256,7 @@ class KinematicsAPI(object):
         :return: velocity dispersion map in specified bins or grid in `kwargs_aperture`,
             in [km/s] unit
         """
-        jam_model, kwargs_profile, kwargs_light = self.jam_model_settings(
-            kwargs_lens, kwargs_lens_light, r_eff=r_eff, theta_E=theta_E, gamma=gamma
-        )
-        sigma_v_map = []
-        for i in range(len(self._kwargs_aperture_kin)):
-            if self._multi_light_profile is True:
-                kwargs_light_i = kwargs_light[i]
-            else:
-                kwargs_light_i = kwargs_light
-            if self.kinematics_backend == "galkin":
-                if self._kwargs_aperture_kin[i]["aperture_type"] in [
-                    "IFU_grid",
-                    "IFU_binned",
-                ]:
-                    sigma_v_map_ = jam_model[i].dispersion_map_grid_convolved(
-                        kwargs_profile,
-                        kwargs_light_i,
-                        kwargs_anisotropy,
-                        supersampling_factor=supersampling_factor,
-                        voronoi_bins=voronoi_bins,
-                    )
-                else:
-                    sigma_v_map_ = jam_model[i].dispersion_map(
-                        kwargs_profile,
-                        kwargs_light_i,
-                        kwargs_anisotropy,
-                        num_kin_sampling=self._num_kin_sampling,
-                        num_psf_sampling=self._num_psf_sampling,
-                    )
-            elif self.kinematics_backend == "jampy":
-                sigma_v_map_ = jam_model[i].dispersion(
-                    kwargs_profile,
-                    kwargs_light_i,
-                    kwargs_anisotropy,
-                    inclination=inclination,
-                    supersampling_factor=supersampling_factor,
-                    voronoi_bins=voronoi_bins,
-                )
-            sigma_v_map = np.append(sigma_v_map, sigma_v_map_)
-        sigma_v_map = self.transform_kappa_ext(sigma_v_map, kappa_ext=kappa_ext)
-        return sigma_v_map
+        pass
 
     def velocity_dispersion_analytical(self, theta_E, gamma, r_eff, r_ani, kappa_ext=0):
         """Computes the LOS velocity dispersion of the lens within a slit of size R_slit
@@ -338,30 +273,7 @@ class KinematicsAPI(object):
         :param kappa_ext: external convergence not accounted in the lens models
         :return: velocity dispersion in units [km/s]
         """
-        if self.kinematics_backend == "jampy":
-            raise ValueError("Analytic kinematics is not implemented for jampy backend")
-        sigma_v = []
-        for i in range(len(self._kwargs_aperture_kin)):
-            galkin = Galkin(
-                kwargs_model={"anisotropy_model": "OM"},
-                kwargs_aperture=self._kwargs_aperture_kin[i],
-                kwargs_psf=self._kwargs_psf_kin[i],
-                kwargs_cosmo=self._kwargs_cosmo,
-                kwargs_numerics={},
-                analytic_kinematics=True,
-            )
-            kwargs_profile = {"theta_E": theta_E, "gamma": gamma}
-            kwargs_light = {"r_eff": r_eff}
-            kwargs_anisotropy = {"r_ani": r_ani}
-            sigma_v_ = galkin.dispersion(
-                kwargs_profile,
-                kwargs_light,
-                kwargs_anisotropy,
-                sampling_number=self._sampling_number,
-            )
-            sigma_v = np.append(sigma_v, sigma_v_)
-        sigma_v = self.transform_kappa_ext(sigma_v, kappa_ext=kappa_ext)
-        return sigma_v
+        pass
 
     def jam_model_settings(
         self, kwargs_lens, kwargs_lens_light, r_eff=None, theta_E=None, gamma=None
@@ -376,97 +288,7 @@ class KinematicsAPI(object):
         :return: Galkin() instance and mass and light profiles configured for the Galkin
             module
         """
-        if r_eff is None:
-            if self._multi_light_profile is True:
-                kwargs_lens_light_ = kwargs_lens_light[0]
-            else:
-                kwargs_lens_light_ = kwargs_lens_light
-            r_eff = self._lensLightProfile.half_light_radius(
-                kwargs_lens_light_,
-                grid_spacing=0.05,
-                grid_num=200,
-                center_x=None,
-                center_y=None,
-                model_bool_list=self._light_model_kinematics_bool,
-            )
-        if theta_E is None:
-            theta_E = self._lensMassProfile.effective_einstein_radius_grid(
-                kwargs_lens,
-                center_x=None,
-                center_y=None,
-                model_bool_list=self._lens_model_kinematics_bool,
-                grid_num=200,
-                grid_spacing=0.05,
-                get_precision=False,
-                verbose=True,
-            )
-        if gamma is None and self._analytic_kinematics is True:
-            gamma = self._lensMassProfile.profile_slope(
-                kwargs_lens,
-                theta_E,
-                center_x=None,
-                center_y=None,
-                model_list_bool=self._lens_model_kinematics_bool,
-                num_points=10,
-            )
-
-        mass_profile_list, kwargs_profile = self.kinematic_lens_profiles(
-            kwargs_lens,
-            MGE_fit=self._MGE_mass,
-            theta_E=theta_E,
-            model_kinematics_bool=self._lens_model_kinematics_bool,
-            gamma=gamma,
-            analytic_kinematics=self._analytic_kinematics,
-        )
-        light_profile_list, kwargs_light = self.kinematic_light_profile(
-            kwargs_lens_light,
-            r_eff=r_eff,
-            MGE_fit=self._MGE_light,
-            model_kinematics_bool=self._light_model_kinematics_bool,
-            Hernquist_approx=self._Hernquist_approx,
-            analytic_kinematics=self._analytic_kinematics,
-        )
-
-        jam_models = []
-
-        for i in range(len(self._kwargs_aperture_kin)):
-            kwargs_model = {
-                "mass_profile_list": mass_profile_list,
-                "light_profile_list": light_profile_list,
-                "anisotropy_model": self._anisotropy_model,
-            }
-            if self.kinematics_backend == "galkin":
-                if (
-                    self._kwargs_aperture_kin[i]["aperture_type"] == "IFU_shells"
-                    and not self._analytic_kinematics
-                ):
-                    jam_model_i = GalkinShells(
-                        kwargs_model=kwargs_model,
-                        kwargs_aperture=self._kwargs_aperture_kin[i],
-                        kwargs_psf=self._kwargs_psf_kin[i],
-                        kwargs_cosmo=self._kwargs_cosmo,
-                        kwargs_numerics=self._kwargs_numerics_kin,
-                        analytic_kinematics=self._analytic_kinematics,
-                    )
-                else:
-                    jam_model_i = Galkin(
-                        kwargs_model=kwargs_model,
-                        kwargs_aperture=self._kwargs_aperture_kin[i],
-                        kwargs_psf=self._kwargs_psf_kin[i],
-                        kwargs_cosmo=self._kwargs_cosmo,
-                        kwargs_numerics=self._kwargs_numerics_kin,
-                        analytic_kinematics=self._analytic_kinematics,
-                    )
-            elif self.kinematics_backend == "jampy":
-                jam_model_i = JAMWrapper(
-                    kwargs_model=kwargs_model,
-                    kwargs_aperture=self._kwargs_aperture_kin[i],
-                    kwargs_psf=self._kwargs_psf_kin[i],
-                    kwargs_cosmo=self._kwargs_cosmo,
-                )
-            jam_models.append(jam_model_i)
-
-        return jam_models, kwargs_profile, kwargs_light
+        pass
 
     def _copy_centers(self, kwargs_1, kwargs_2):
         """Fills the centers of the kwargs_1 with the centers of kwargs_2.
@@ -475,14 +297,7 @@ class KinematicsAPI(object):
         :param kwargs_2: source
         :return: kwargs_1 with filled centers
         """
-        if "center_x" in kwargs_2[0] and "center_y" in kwargs_2[0]:
-            if self._analytic_kinematics:
-                kwargs_1["center_x"] = kwargs_2[0]["center_x"]
-                kwargs_1["center_y"] = kwargs_2[0]["center_y"]
-            else:
-                kwargs_1[0]["center_x"] = kwargs_2[0]["center_x"]
-                kwargs_1[0]["center_y"] = kwargs_2[0]["center_y"]
-        return kwargs_1
+        pass
 
     def kinematic_lens_profiles(
         self,
@@ -513,58 +328,7 @@ class KinematicsAPI(object):
             analytically for the power-law mass profile with Hernquist light profile
         :return: mass_profile_list, keyword argument list
         """
-        if analytic_kinematics is True:
-            if gamma is None or theta_E is None:
-                raise ValueError(
-                    "power-law slope and Einstein radius must be set to allow for analytic kinematics to "
-                    "be computed!"
-                )
-            return None, {"theta_E": theta_E, "gamma": gamma}
-        mass_profile_list = []
-        kwargs_profile = []
-        if model_kinematics_bool is None:
-            model_kinematics_bool = [True] * len(kwargs_lens)
-        for i, lens_model in enumerate(self._lens_model_list):
-            if model_kinematics_bool[i] is True:
-                mass_profile_list.append(lens_model)
-                if lens_model in ["INTERPOL", "INTERPOL_SCLAED"]:
-                    center_x_i, center_y_i = self._lensMassProfile.convergence_peak(
-                        kwargs_lens,
-                        model_bool_list=i,
-                        grid_num=200,
-                        grid_spacing=0.01,
-                        center_x_init=0,
-                        center_y_init=0,
-                    )
-                    kwargs_lens_i = copy.deepcopy(kwargs_lens[i])
-                    kwargs_lens_i["grid_interp_x"] -= center_x_i
-                    kwargs_lens_i["grid_interp_y"] -= center_y_i
-                else:
-                    kwargs_lens_i = {
-                        k: v
-                        for k, v in kwargs_lens[i].items()
-                        if not k in ["center_x", "center_y"]
-                    }
-                    mass_profile = self.LensModel.lens_model.func_list[i]
-                    if ("e1" in mass_profile.param_names) and (
-                        self.axial_symmetry == "spherical"
-                    ):
-                        kwargs_lens_i["e1"] = 0.0
-                        kwargs_lens_i["e2"] = 0.0
-                kwargs_profile.append(kwargs_lens_i)
-
-        if MGE_fit is True:
-            MGE_mass_fitter = MGEMass(mass_profile_list, kwargs_mge)
-            amps, sigmas = MGE_mass_fitter.mge_fit(kwargs_lens, theta_E)
-            if self.axial_symmetry == "spherical":
-                mass_profile_list = ["MULTI_GAUSSIAN"]
-            else:
-                mass_profile_list = ["MULTI_GAUSSIAN_ELLIPSE_KAPPA"]
-            kwargs_profile = [{"amp": amps, "sigma": sigmas}]
-
-        kwargs_profile = self._copy_centers(kwargs_profile, kwargs_lens)
-
-        return mass_profile_list, kwargs_profile
+        pass
 
     def kinematic_light_profile(
         self,
@@ -596,47 +360,7 @@ class KinematicsAPI(object):
             adjust the settings accordingly
         :return: deflector type list, keyword arguments list
         """
-        if analytic_kinematics is True:
-            if r_eff is None:
-                raise ValueError(
-                    'half light radius "r_eff" needs to be set to allow for analytic '
-                    "kinematics to be computed!"
-                )
-            self._multi_light_profile = False
-            return None, {"r_eff": r_eff}
-        light_profile_list = []
-        kwargs_light = []
-        if Hernquist_approx is True:
-            if r_eff is None:
-                raise ValueError(
-                    "r_eff needs to be pre-computed and specified when using the "
-                    "Hernquist approximation"
-                )
-            light_profile_list = ["HERNQUIST"]
-            kwargs_light = [{"Rs": r_eff * 0.551, "amp": 1.0}]
-            self._multi_light_profile = False
-            return light_profile_list, kwargs_light
-        if model_kinematics_bool is None:
-            model_kinematics_bool = [True] * len(self._lens_light_model_list)
-
-        if self._multi_light_profile is True:
-            kwargs_light = []
-            for i in range(len(kwargs_lens_light)):
-                kwargs_lens_light_ = kwargs_lens_light[i]
-                light_profile_list, kwargs_light_ = self._setup_light_parameters(
-                    kwargs_lens_light_,
-                    model_kinematics_bool,
-                    r_eff,
-                    kwargs_mge,
-                    MGE_fit,
-                )
-                kwargs_light.append(kwargs_light_)
-        else:
-            light_profile_list, kwargs_light = self._setup_light_parameters(
-                kwargs_lens_light, model_kinematics_bool, r_eff, kwargs_mge, MGE_fit
-            )
-
-        return light_profile_list, kwargs_light
+        pass
 
     def kinematics_modeling_settings(
         self,
@@ -683,40 +407,7 @@ class KinematicsAPI(object):
             rendering on the IFU
         :return: updated settings
         """
-        if self.kinematics_backend == "jampy":
-            if MGE_mass is None:
-                MGE_mass = True
-            elif MGE_mass is False:
-                raise ValueError("MGE_mass must be True for the jampy backend")
-            if MGE_light is None:
-                MGE_light = True
-            elif MGE_light is False:
-                raise ValueError("MGE_light must be True for the jampy backend")
-        elif self.kinematics_backend == "galkin":
-            if MGE_light is None:
-                MGE_light = False
-            if MGE_mass is None:
-                MGE_mass = False
-
-        if analytic_kinematics and (self.kinematics_backend == "jampy"):
-            raise ValueError(
-                "Analytic kinematics not supported with the jampy backend."
-            )
-        if Hernquist_approx and MGE_light:
-            raise ValueError(
-                "Hernquist approximation and MGE light cannot be used at the same time."
-            )
-        self._kwargs_mge_mass = kwargs_mge_mass
-        self._kwargs_mge_light = kwargs_mge_light
-        self._kwargs_numerics_kin = kwargs_numerics_galkin
-        self._anisotropy_model = anisotropy_model
-        self._analytic_kinematics = analytic_kinematics
-        self._Hernquist_approx = Hernquist_approx
-        self._MGE_light = MGE_light
-        self._MGE_mass = MGE_mass
-        self._sampling_number = sampling_number
-        self._num_kin_sampling = num_kin_sampling
-        self._num_psf_sampling = num_psf_sampling
+        pass
 
     @staticmethod
     def transform_kappa_ext(sigma_v, kappa_ext=0):
@@ -727,38 +418,9 @@ class KinematicsAPI(object):
         :param kappa_ext: external convergence to be used in the mass-sheet degeneracy
         :return: transformed velocity dispersion
         """
-        sigma_v_mst = sigma_v * np.sqrt(1 - kappa_ext)
-        return sigma_v_mst
+        pass
 
     def _setup_light_parameters(
         self, kwargs_lens_light, model_kinematics_bool, r_eff, kwargs_mge, MGE_fit
     ):
-        light_profile_list = []
-        kwargs_light = []
-
-        for i, light_model in enumerate(self._lens_light_model_list):
-            if model_kinematics_bool[i] is True:
-                light_profile_list.append(light_model)
-                light_profile = self.LensLightModel.func_list[i]
-                kwargs_lens_light_i = {
-                    k: v
-                    for k, v in kwargs_lens_light[i].items()
-                    if not k in ["center_x", "center_y"]
-                }
-                if ("e1" in light_profile.param_names) and (
-                    self.axial_symmetry == "spherical"
-                ):
-                    kwargs_lens_light_i["e1"] = 0.0
-                    kwargs_lens_light_i["e2"] = 0.0
-                kwargs_light.append(kwargs_lens_light_i)
-
-        if MGE_fit is True:
-            MGE_light_fitter = MGELight(light_profile_list, kwargs_mge)
-            amps, sigmas = MGE_light_fitter.mge_fit(kwargs_lens_light, r_eff)
-            if self.axial_symmetry == "spherical":
-                light_profile_list = ["MULTI_GAUSSIAN"]
-            else:
-                light_profile_list = ["MULTI_GAUSSIAN_ELLIPSE"]
-            kwargs_light = [{"amp": amps, "sigma": sigmas}]
-            kwargs_light = self._copy_centers(kwargs_light, kwargs_lens_light)
-        return light_profile_list, kwargs_light
+        pass

@@ -153,16 +153,7 @@ class PointSourceParam(object):
         :param kwargs_list: keyword argument list
         :return: sorted list of parameters being sampled extracted from kwargs_list
         """
-        args = []
-        for k, param_group in enumerate(self.param_groups):
-            kwargs = kwargs_list[k]
-            kwargs_fixed = self.kwargs_fixed[k]
-            args.extend(
-                ModelParamGroup.compose_set_params(
-                    param_group, kwargs, kwargs_fixed=kwargs_fixed
-                )
-            )
-        return args
+        pass
 
     def num_param(self):
         """Number of parameters and their names.
@@ -184,29 +175,11 @@ class PointSourceParam(object):
         :param kwargs_fixed: list of keyword arguments held fixed during sampling
         :return: updated keyword argument list
         """
-        for k, model in enumerate(self.model_list):
-            if self._fixed_magnification_list[k] is True and model in [
-                "LENSED_POSITION",
-                "SOURCE_POSITION",
-            ]:
-                kwargs_fixed[k]["source_amp"] = 1
-            else:
-                kwargs_fixed[k]["point_amp"] = np.ones(self._num_point_sources_list[k])
-        return kwargs_fixed
+        pass
 
     def num_param_linear(self):
         """
 
         :return: number of linear parameters
         """
-        num = 0
-        if self._linear_solver is True:
-            for k, model in enumerate(self.model_list):
-                if self._fixed_magnification_list[k] is True and model in [
-                    "LENSED_POSITION",
-                    "SOURCE_POSITION",
-                ]:
-                    num += 1
-                else:
-                    num += self._num_point_sources_list[k]
-        return num
+        pass

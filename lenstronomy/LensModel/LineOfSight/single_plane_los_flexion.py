@@ -526,13 +526,7 @@ class SinglePlaneLOSFlexion(SinglePlane):
         :param bool_list: list of bools that are part of the output
         :return: mass (in angular units, modulo epsilon_crit)
         """
-
-        print("Note: The computation of the 3d mass ignores the LOS corrections.")
-
-        kwargs_main, kwargs_los = self.split_lens_los_flexion(kwargs)
-        mass_3d = self._main_lens.mass_3d(r=r, kwargs=kwargs_main, bool_list=bool_list)
-
-        return mass_3d
+        pass
 
     def mass_2d(self, r, kwargs, bool_list=None):
         """Computes the mass enclosed a projected (2d) radius r *for the main lens only*

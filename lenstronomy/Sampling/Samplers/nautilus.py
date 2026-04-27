@@ -45,38 +45,7 @@ class Nautilus(object):
         :param kwargs_nautilus: additional keyword arguments for Nautilus
         :return: points, log_w, log_l, log_z
         """
-        from nautilus import Prior, Sampler
-
-        prior = Prior()
-        # TODO better prior integration with Nautilus
-        if prior_type == "uniform":
-            for i in range(self._num_param):
-                prior.add_parameter(dist=(self._lower_limit[i], self._upper_limit[i]))
-        else:
-            raise ValueError(
-                "prior_type %s is not supported for Nautilus wrapper." % prior_type
-            )
-        # loop through prior
-        pool = choose_pool(mpi=mpi, processes=thread_count)
-        sampler = Sampler(
-            prior,
-            likelihood=self.likelihood,
-            pool=pool,
-            pass_dict=False,
-            **kwargs_nautilus
-        )
-        time_start = time.time()
-        if one_step is True:
-            sampler.add_bound()
-            sampler.fill_bound()
-        else:
-            sampler.run(verbose=verbose)
-        points, log_w, log_l = sampler.posterior(return_as_dict=False)
-        log_z = sampler.evidence()
-        time_end = time.time()
-        if pool.is_master():
-            print(time_end - time_start, "time taken for nested sampling")
-        return points, log_w, log_l, log_z
+        pass
 
     def likelihood(self, args):
         """Log likelihood.

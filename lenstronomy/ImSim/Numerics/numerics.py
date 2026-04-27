@@ -212,7 +212,7 @@ class Numerics(PointSourceRendering):
 
         :return: supersampling factor set for higher resolution sub-pixel sampling of surface brightness
         """
-        return self._grid.supersampling_factor
+        pass
 
     @property
     def coordinates_evaluate(self):
@@ -220,7 +220,7 @@ class Numerics(PointSourceRendering):
 
         :return: 1d array of all coordinates being evaluated to perform the image computation
         """
-        return self._grid.coordinates_evaluate
+        pass
 
     @staticmethod
     def _supersampling_cut_kernel(
@@ -233,14 +233,7 @@ class Numerics(PointSourceRendering):
         :param supersampling_factor: super-sampling factor of convolution kernel
         :return: cut out kernel in super-sampling size
         """
-        if convolution_kernel_size is not None:
-            size = convolution_kernel_size * supersampling_factor
-            if size % 2 == 0:
-                size += 1
-            kernel_cut = kernel_util.cut_psf(kernel_super, size, normalisation=False)
-            return kernel_cut
-        else:
-            return kernel_super
+        pass
 
     @property
     def convolution_class(self):
@@ -248,7 +241,7 @@ class Numerics(PointSourceRendering):
 
         :return: convolution class (can be SubgridKernelConvolution, PixelKernelConvolution, MultiGaussianConvolution, ...)
         """
-        return self._conv
+        pass
 
     @property
     def grid_class(self):
@@ -256,4 +249,4 @@ class Numerics(PointSourceRendering):
 
         :return: grid class (can be RegularGrid, AdaptiveGrid)
         """
-        return self._grid
+        pass

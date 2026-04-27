@@ -100,7 +100,7 @@ class NumericsSubFrame(PointSourceRendering):
 
         :return: supersampling factor set for higher resolution sub-pixel sampling of surface brightness
         """
-        return self._numerics_subframe.grid_supersampling_factor
+        pass
 
     @property
     def coordinates_evaluate(self):
@@ -108,7 +108,7 @@ class NumericsSubFrame(PointSourceRendering):
 
         :return: 1d array of all coordinates being evaluated to perform the image computation
         """
-        return self._numerics_subframe.coordinates_evaluate
+        pass
 
     @property
     def convolution_class(self):
@@ -116,7 +116,7 @@ class NumericsSubFrame(PointSourceRendering):
 
         :return: convolution class (can be SubgridKernelConvolution, PixelKernelConvolution, MultiGaussianConvolution, ...)
         """
-        return self._numerics_subframe.convolution_class
+        pass
 
     @property
     def grid_class(self):
@@ -124,7 +124,7 @@ class NumericsSubFrame(PointSourceRendering):
 
         :return: grid class (can be RegularGrid, AdaptiveGrid)
         """
-        return self._numerics_subframe.grid_class
+        pass
 
     def _complete_frame(self, image_sub_frame):
         """
@@ -143,16 +143,7 @@ class NumericsSubFrame(PointSourceRendering):
 
     def _init_sub_frame(self, flux_evaluate_indexes):
         """Smaller frame that encloses all the idex_mask :return:"""
-        if flux_evaluate_indexes is None:
-            self._subframe_calc = False
-            self._x_min_sub, self._y_min_sub = 0, 0
-            self._x_max_sub, self._y_max_sub = self._nx, self._ny
-        else:
-            self._subframe_calc = True
-            self._x_min_sub = np.min(np.where(flux_evaluate_indexes)[0])
-            self._x_max_sub = np.max(np.where(flux_evaluate_indexes)[0])
-            self._y_min_sub = np.min(np.where(flux_evaluate_indexes)[1])
-            self._y_max_sub = np.max(np.where(flux_evaluate_indexes)[1])
+        pass
 
     def _cut_frame(self, image):
         """
@@ -160,13 +151,7 @@ class NumericsSubFrame(PointSourceRendering):
         :param image: 2d array of full image size
         :return: 2d array of the sub-frame
         """
-        if self._subframe_calc is True and image is not None:
-            return image[
-                self._x_min_sub : self._x_max_sub + 1,
-                self._y_min_sub : self._y_max_sub + 1,
-            ]
-        else:
-            return image
+        pass
 
     def _sub_pixel_grid(self, pixel_grid):
         """Creates a PixelGrid instance covering the sub-frame area only.
@@ -174,20 +159,4 @@ class NumericsSubFrame(PointSourceRendering):
         :param pixel_grid: PixelGrid instance of the full image
         :return: PixelGrid instance
         """
-        if self._subframe_calc is True:
-            transform_pix2angle = pixel_grid.transform_pix2angle
-            nx_sub = self._x_max_sub - self._x_min_sub + 1
-            ny_sub = self._y_max_sub - self._y_min_sub + 1
-            ra_at_xy_0_sub, dec_at_xy_0_sub = pixel_grid.map_pix2coord(
-                self._x_min_sub, self._y_min_sub
-            )
-            pixel_grid_sub = PixelGrid(
-                nx=nx_sub,
-                ny=ny_sub,
-                transform_pix2angle=transform_pix2angle,
-                ra_at_xy_0=ra_at_xy_0_sub,
-                dec_at_xy_0=dec_at_xy_0_sub,
-            )
-        else:
-            pixel_grid_sub = pixel_grid
-        return pixel_grid_sub
+        pass

@@ -49,7 +49,7 @@ class Anisotropy(object):
         :param kwargs: parameters of the specified anisotropy model
         :return: beta(r)
         """
-        return self._model.beta_r(r, **kwargs)
+        pass
 
     def K(self, r, R, **kwargs):
         """Equation A16 im Mamon & Lokas for Osipkov&Merrit anisotropy.
@@ -59,7 +59,7 @@ class Anisotropy(object):
         :param kwargs: parameters of the specified anisotropy model
         :return: K(r, R)
         """
-        return self._model.K(r, R, **kwargs)
+        pass
 
     def anisotropy_solution(self, r, **kwargs):
         """The solution to d ln(f)/ d ln(r) = 2 beta(r)
@@ -68,26 +68,25 @@ class Anisotropy(object):
         :param kwargs: parameters of the specified anisotropy model
         :return: f(r)
         """
-        return self._model.anisotropy_solution(r, **kwargs)
+        pass
 
     def delete_anisotropy_cache(self):
         """Deletes cached interpolations for a fixed anisotropy model.
 
         :return: None
         """
-        if hasattr(self._model, "delete_cache"):
-            self._model.delete_cache()
+        pass
 
     def jampy_params(self, kwargs):
-        return self._model.jampy_params(**kwargs)
+        pass
 
     @property
     def type(self):
-        return self._type
+        pass
 
     @property
     def use_logistic(self):
-        return self._model.use_logistic
+        pass
 
 
 @export
@@ -107,17 +106,7 @@ class Const(object):
         :param beta: anisotropy, float >-0.5
         :return: K(r, R, beta)
         """
-        u = r / R
-        k = np.sqrt(1 - 1.0 / u**2) / (1.0 - 2 * beta) + np.sqrt(
-            np.pi
-        ) / 2 * special.gamma(beta - 1.0 / 2) / special.gamma(beta) * (
-            3.0 / 2 - beta
-        ) * u ** (
-            2 * beta - 1.0
-        ) * (
-            1 - special.betainc(beta + 1.0 / 2, 1.0 / 2, 1.0 / u**2)
-        )
-        return k
+        pass
 
     @staticmethod
     def beta_r(r, beta):
@@ -127,7 +116,7 @@ class Const(object):
         :param beta: anisotropy
         :return: beta
         """
-        return beta
+        pass
 
     def anisotropy_solution(self, r, **kwargs):
         """The solution to d ln(f)/ d ln(r) = 2 beta(r)
@@ -140,7 +129,7 @@ class Const(object):
 
     @staticmethod
     def jampy_params(beta):
-        return np.minimum(beta, 0.999)  # Jampy requires beta < 1
+        pass
 
 
 @export
@@ -160,9 +149,7 @@ class Isotropic(object):
         :param R: projected 2d radius
         :return: K(r, R)
         """
-        u = r / R
-        k = np.sqrt(1 - 1.0 / u**2)
-        return k
+        pass
 
     @staticmethod
     def beta_r(r):
@@ -171,7 +158,7 @@ class Isotropic(object):
         :param r: 3d radius
         :return: beta
         """
-        return 0.0
+        pass
 
     @staticmethod
     def anisotropy_solution(r, **kwargs):
@@ -181,11 +168,11 @@ class Isotropic(object):
         :param kwargs: parameters of the specified anisotropy model
         :return: f(r)
         """
-        return 1
+        pass
 
     @staticmethod
     def jampy_params():
-        return 0.0
+        pass
 
 
 @export
@@ -204,13 +191,7 @@ class Radial(object):
         :param R: projected 2d radius
         :return: K(r, R)
         """
-        u = r / R
-        k = (
-            np.pi / 4 * u
-            - 1.0 / 2 * np.sqrt(1 - 1.0 / u**2)
-            - u / 2.0 * np.arcsin(1.0 / u)
-        )
-        return k
+        pass
 
     @staticmethod
     def beta_r(r):
@@ -219,7 +200,7 @@ class Radial(object):
         :param r: 3d radius
         :return: beta
         """
-        return 1.0
+        pass
 
     @staticmethod
     def anisotropy_solution(r):
@@ -228,11 +209,11 @@ class Radial(object):
         :param r: 3d radius
         :return: f(r)
         """
-        return r**2
+        pass
 
     @staticmethod
     def jampy_params():
-        return 0.999  # Jampy requires beta < 1
+        pass
 
 
 @export
@@ -252,16 +233,7 @@ class OsipkovMerritt(object):
         :param r_ani: anisotropy radius
         :return: K(r, R)
         """
-        u = r / R
-        ua = r_ani / R
-        k = (ua**2 + 1.0 / 2) / (ua**2 + 1) ** (3.0 / 2) * (
-            u**2 + ua**2
-        ) / u * np.arctan(np.sqrt((u**2 - 1) / (ua**2 + 1))) - 1.0 / 2 / (
-            ua**2 + 1
-        ) * np.sqrt(
-            1 - 1.0 / u**2
-        )
-        return k
+        pass
 
     @staticmethod
     def beta_r(r, r_ani):
@@ -271,7 +243,7 @@ class OsipkovMerritt(object):
         :param r_ani: anisotropy radius
         :return: beta
         """
-        return r**2 / (r_ani**2 + r**2)
+        pass
 
     @staticmethod
     def anisotropy_solution(r, r_ani):
@@ -281,10 +253,10 @@ class OsipkovMerritt(object):
         :param r_ani: anisotropy radius
         :return: f(r)
         """
-        return r**2 + r_ani**2
+        pass
 
     def jampy_params(self, r_ani):
-        return _logistic_function_params(r_ani=r_ani, **self._logistic_kwargs)
+        pass
 
 
 @export
@@ -310,7 +282,7 @@ class GeneralizedOM(object):
         :param beta_inf: anisotropy at infinity
         :return: beta
         """
-        return beta_inf * r**2 / (r_ani**2 + r**2)
+        pass
 
     def K(self, r, R, r_ani, beta_inf):
         """
@@ -323,7 +295,7 @@ class GeneralizedOM(object):
         :param beta_inf: anisotropy at infinity
         :return: K(r, R)
         """
-        return (np.sqrt(r**2 - R**2) + self._k_beta(r, R, r_ani, beta_inf)) / r
+        pass
 
     @staticmethod
     def anisotropy_solution(r, r_ani, beta_inf):
@@ -335,7 +307,7 @@ class GeneralizedOM(object):
         :param beta_inf: anisotropy at infinity
         :return: f(r)
         """
-        return (r**2 + r_ani**2) ** beta_inf
+        pass
 
     def delete_cache(self):
         """Deletes the interpolation function of the hypergeometic function for a
@@ -343,10 +315,7 @@ class GeneralizedOM(object):
 
         :return: deleted self variables
         """
-        if hasattr(self, "_f_12_interp"):
-            del self._f_12_interp
-        if hasattr(self, "_f_32_interp"):
-            del self._f_32_interp
+        pass
 
     def _k_beta(self, r, R, r_ani, beta_inf):
         """
@@ -359,17 +328,7 @@ class GeneralizedOM(object):
         :param beta_inf: anisotropy at infinity
         :return: k_beta(r, R)
         """
-        z = (R**2 - r**2) / (r_ani**2 + R**2)
-        # ((r**2 + r_ani**2) / (R**2 + r_ani**2)) ** beta_inf
-        return (
-            -self.beta_r(R, r_ani, beta_inf)
-            * self._j_beta(R, r, r_ani, beta_inf)
-            * np.sqrt(r**2 - R**2)
-            * (
-                self._F_12(z, beta_inf)
-                + 2.0 * (1 - r**2 / R**2) / 3 * self._F_32(z, beta_inf)
-            )
-        )
+        pass
 
     def _F_12(self, z, beta_inf):
         """
@@ -378,12 +337,7 @@ class GeneralizedOM(object):
         :param beta_inf: anisotropy at infinity
         :return: _F(1/2, z, beta_inf)
         """
-        if not hasattr(self, "_f_12_interp"):
-            f_12_interp = self._F(1 / 2.0, self._z_interp, beta_inf)
-            self._f_12_interp = interp1d(
-                self._z_interp, f_12_interp, kind="cubic", fill_value="extrapolate"
-            )
-        return self._f_12_interp(z)
+        pass
 
     def _F_32(self, z, beta_inf):
         """
@@ -392,12 +346,7 @@ class GeneralizedOM(object):
         :param beta_inf: anisotropy at infinity
         :return: _F(3/2, z, beta_inf)
         """
-        if not hasattr(self, "_f_32_interp"):
-            f_32_interp = self._F(3 / 2.0, self._z_interp, beta_inf)
-            self._f_32_interp = interp1d(
-                self._z_interp, f_32_interp, kind="cubic", fill_value="extrapolate"
-            )
-        return self._f_32_interp(z)
+        pass
 
     @staticmethod
     def _j_beta(r, s, r_ani, beta_inf):
@@ -408,7 +357,7 @@ class GeneralizedOM(object):
         :param r_ani: :param beta_inf
         :return:
         """
-        return ((s**2 + r_ani**2) / (r**2 + r_ani**2)) ** beta_inf
+        pass
 
     @staticmethod
     def _F(a, z, beta_inf):
@@ -429,9 +378,7 @@ class GeneralizedOM(object):
             return np.array(_F_array, dtype=float)
 
     def jampy_params(self, r_ani, beta_inf):
-        return _logistic_function_params(
-            r_ani=r_ani, beta_inf=beta_inf, **self._logistic_kwargs
-        )
+        pass
 
 
 @export
@@ -454,39 +401,7 @@ class Colin(object):
         :param r_ani: anisotropy radius
         :return: K(r, R)
         """
-        u = r / R
-        if np.min(u) < 1:
-            raise ValueError(
-                "3d radius is smaller than projected radius! Does not make sense."
-            )
-        ua = r_ani / R
-        if ua == 1:
-            k = (1 + 1.0 / u) * np.arccosh(u) - 1.0 / 6 * (8.0 / u + 7) * np.sqrt(
-                (u - 1.0) / (u + 1.0)
-            )
-        elif ua > 1:
-            k = (
-                0.5 / (ua**2 - 1) * np.sqrt(1 - 1.0 / u**2)
-                + (1.0 + ua / u) * np.arccosh(u)
-                - np.sign(ua - 1)
-                * ua
-                * (ua**2 - 0.5)
-                / np.abs(ua**2 - 1) ** (3.0 / 2)
-                * (1.0 + ua / u)
-                * np.arccosh((ua * u + 1) / (u + ua))
-            )
-        else:  # ua < 1
-            k = (
-                0.5 / (ua**2 - 1) * np.sqrt(1 - 1.0 / u**2)
-                + (1.0 + ua / u) * np.arccosh(u)
-                - np.sign(ua - 1)
-                * ua
-                * (ua**2 - 0.5)
-                / np.abs(ua**2 - 1) ** (3.0 / 2)
-                * (1.0 + ua / u)
-                * np.arccos((ua * u + 1) / (u + ua))
-            )
-        return k
+        pass
 
     @staticmethod
     def beta_r(r, r_ani):
@@ -496,10 +411,10 @@ class Colin(object):
         :param r_ani: anisotropy radius
         :return: beta
         """
-        return 1.0 / 2 * r / (r + r_ani)
+        pass
 
     def jampy_params(self, r_ani):
-        return _logistic_function_params(r_ani=r_ani, **self._logistic_kwargs)
+        pass
 
 
 class Logistic(object):
@@ -520,7 +435,7 @@ class Logistic(object):
         :param alpha: radius exponent
         :return: beta
         """
-        return beta_0 + (beta_inf - beta_0) / (1 + (r_ani / r) ** alpha)
+        pass
 
     def K(self, r, R, r_ani, beta_0, beta_inf, alpha):
         raise NotImplementedError("K(r) is not implemented for Logistic anisotropy.")
@@ -532,9 +447,7 @@ class Logistic(object):
 
     @staticmethod
     def jampy_params(r_ani, beta_0, beta_inf, alpha):
-        return _logistic_function_params(
-            r_ani=r_ani, beta_0=beta_0, beta_inf=beta_inf, alpha=alpha
-        )
+        pass
 
 
 def _logistic_function_params(beta_0, beta_inf, r_ani, alpha):
@@ -548,4 +461,4 @@ def _logistic_function_params(beta_0, beta_inf, r_ani, alpha):
     :param alpha: float, slope of the transition
     :return: list
     """
-    return [r_ani, beta_0, beta_inf, alpha]
+    pass

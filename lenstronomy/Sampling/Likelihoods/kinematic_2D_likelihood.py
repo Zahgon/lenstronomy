@@ -205,15 +205,7 @@ class KinLikelihood(object):
         :return kwargs: coordinate transformation kwargs as input for KinNNImageAlign
             class
         """
-        delta_pix = np.sqrt(np.abs(np.linalg.det(kwargs_data["transform_pix2angle"])))
-        kwargs = {
-            "image": kwargs_data["image_data"],
-            "deltaPix": delta_pix,
-            "transform_pix2angle": kwargs_data["transform_pix2angle"],
-            "ra_at_xy0": kwargs_data["ra_at_xy_0"],
-            "dec_at_xy0": kwargs_data["dec_at_xy_0"],
-        }
-        return kwargs
+        pass
 
     def update_image_input(self, kwargs_lens):
         """Updates the image_input for rotation with the new values of orientation and

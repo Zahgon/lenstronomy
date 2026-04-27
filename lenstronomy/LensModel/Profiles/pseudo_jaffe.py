@@ -127,16 +127,7 @@ class PseudoJaffe(LensProfileBase):
         :param Rs: transition radius from logarithmic slope -2 to -4
         :return: M(<r)
         """
-        m_3d = (
-            4
-            * np.pi
-            * rho0
-            * Ra**2
-            * Rs**2
-            / (Rs**2 - Ra**2)
-            * (Rs * np.arctan(r / Rs) - Ra * np.arctan(r / Ra))
-        )
-        return m_3d
+        pass
 
     def mass_3d_lens(self, r, sigma0, Ra, Rs):
         """Mass enclosed a 3d sphere or radius r given a lens parameterization with
@@ -148,8 +139,7 @@ class PseudoJaffe(LensProfileBase):
         :param Rs: transition radius from logarithmic slope -2 to -4
         :return: M(<r) in angular units (modulo critical mass density)
         """
-        rho0 = self.sigma2rho(sigma0, Ra, Rs)
-        return self.mass_3d(r, rho0, Ra, Rs)
+        pass
 
     def mass_2d(self, r, rho0, Ra, Rs):
         """Mass enclosed projected 2d sphere of radius r.
@@ -181,10 +171,7 @@ class PseudoJaffe(LensProfileBase):
         :param Rs: transition radius from logarithmic slope -2 to -4
         :return: total mass
         """
-        Ra, Rs = self._sort_ra_rs(Ra, Rs)
-        sigma0 = self.rho2sigma(rho0, Ra, Rs)
-        m_tot = 2 * np.pi * sigma0 * Ra * Rs
-        return m_tot
+        pass
 
     def grav_pot(self, r, rho0, Ra, Rs):
         """Gravitational potential (modulo 4 pi G and rho0 in appropriate units)
@@ -195,21 +182,7 @@ class PseudoJaffe(LensProfileBase):
         :param Rs: transition radius from logarithmic slope -2 to -4
         :return: gravitational potential (modulo 4 pi G and rho0 in appropriate units)
         """
-        Ra, Rs = self._sort_ra_rs(Ra, Rs)
-        pot = (
-            4
-            * np.pi
-            * rho0
-            * Ra**2
-            * Rs**2
-            / (Rs**2 - Ra**2)
-            * (
-                Rs / r * np.arctan(r / Rs)
-                - Ra / r * np.arctan(r / Ra)
-                + 1.0 / 2 * np.log((Rs**2 + r**2) / (Ra**2 + r**2))
-            )
-        )
-        return pot
+        pass
 
     def function(self, x, y, sigma0, Ra, Rs, center_x=0, center_y=0):
         """Lensing potential.

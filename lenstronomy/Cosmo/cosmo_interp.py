@@ -226,16 +226,7 @@ class CosmoInterp(object):
         :param num_interp: number of steps uniformly spread in redshift
         :return: interpolation object in this class
         """
-        z_steps = np.linspace(start=z_start, stop=z_stop, num=num_interp + 1)
-        running_dist = 0
-        ang_dist = np.zeros(num_interp + 1)
-        for i in range(num_interp):
-            delta_dist = self._comoving_interp._integral_comoving_distance_z1z2(
-                z_steps[i], z_steps[i + 1]
-            )
-            running_dist += delta_dist.value
-            ang_dist[i + 1] = copy.deepcopy(running_dist)
-        return interp1d(z_steps, ang_dist, assume_sorted=True)
+        pass
 
     def _interpolate_ang_dist(self, ang_dist_list, z_list, Ok0, K):
         """Translates angular diameter distances to transversal comoving distances.
@@ -248,19 +239,4 @@ class CosmoInterp(object):
         :param K: Omega_k / (hubble distance)^2 in Mpc^-2
         :return: interpolation function of transversal comoving diameter distance [Mpc]
         """
-        ang_dist_list = np.asanyarray(ang_dist_list)
-        z_list = np.asanyarray(z_list)
-        if z_list[0] > 0:  # if redshift zero is not in input, add it
-            z_list = np.append(0, z_list)
-            ang_dist_list = np.append(0, ang_dist_list)
-        if np.fabs(Ok0) < 1.0e-6:
-            comoving_dist_list = ang_dist_list * (1.0 + z_list)
-        elif K < 0:
-            comoving_dist_list = np.arcsinh(
-                ang_dist_list * (1.0 + z_list) * np.sqrt(-K)
-            ) / np.sqrt(-K)
-        else:
-            comoving_dist_list = np.arcsin(
-                ang_dist_list * (1.0 + z_list) * np.sqrt(K)
-            ) / np.sqrt(K)
-        return interp1d(z_list, comoving_dist_list)
+        pass

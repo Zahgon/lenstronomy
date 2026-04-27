@@ -162,19 +162,7 @@ class PseudoDoublePowerlaw(LensProfileBase):
         :param gamma_outer: logarithmic profile slope outside Rs
         :return: M(<r)
         """
-        Rs = float(Rs)
-        const = 4 * np.pi * r**3 * rho0 * (Rs / r) ** gamma_inner
-        m_3d = (
-            const
-            / (3 - gamma_inner)
-            * hyp2f1(
-                (3 - gamma_inner) / 2,
-                (gamma_outer - gamma_inner) / 2,
-                (5 - gamma_inner) / 2,
-                -((r / Rs) ** 2),
-            )
-        )
-        return m_3d
+        pass
 
     def mass_3d_lens(self, r, Rs, alpha_Rs, gamma_inner, gamma_outer):
         """Mass enclosed a 3d sphere or radius r. This function takes as input the
@@ -187,9 +175,7 @@ class PseudoDoublePowerlaw(LensProfileBase):
         :param gamma_outer: logarithmic profile slope outside Rs
         :return: M(<r)
         """
-        rho0 = self.alpha2rho0(alpha_Rs, Rs, gamma_inner, gamma_outer)
-        m_3d = self.mass_3d(r, Rs, rho0, gamma_inner, gamma_outer)
-        return m_3d
+        pass
 
     def mass_2d(self, R, Rs, rho0, gamma_inner, gamma_outer):
         """Mass enclosed a 2d cylinder or projected radius R.
@@ -306,6 +292,4 @@ class PseudoDoublePowerlaw(LensProfileBase):
         :param gamma_outer: logarithmic profile slope outside Rs
         :return: deflection angle at RS
         """
-        gx = self._g(1.0, gamma_inner, gamma_outer)
-        alpha_Rs = rho0 * (4.0 * Rs**2 * gx / 1.0**2)
-        return alpha_Rs
+        pass

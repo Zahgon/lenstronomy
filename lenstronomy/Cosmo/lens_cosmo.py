@@ -32,7 +32,7 @@ class LensCosmo(object):
 
     @property
     def h(self):
-        return self.background.cosmo.H(0).value / 100.0
+        pass
 
     @property
     def dd(self):
@@ -40,7 +40,7 @@ class LensCosmo(object):
 
         :return: angular diameter distance to the deflector [Mpc]
         """
-        return self.background.d_xy(0, self.z_lens)
+        pass
 
     @property
     def ds(self):
@@ -48,7 +48,7 @@ class LensCosmo(object):
 
         :return: angular diameter distance to the source [Mpc]
         """
-        return self.background.d_xy(0, self.z_source)
+        pass
 
     @property
     def dds(self):
@@ -56,7 +56,7 @@ class LensCosmo(object):
 
         :return: angular diameter distance from deflector to source [Mpc]
         """
-        return self.background.d_xy(self.z_lens, self.z_source)
+        pass
 
     @property
     def ddt(self):
@@ -72,16 +72,7 @@ class LensCosmo(object):
 
         :return: critical projected lensing mass density
         """
-        if not hasattr(self, "_sigma_crit_mpc"):
-            const_SI = const.c**2 / (
-                4 * np.pi * const.G
-            )  # c^2/(4*pi*G) in units of [kg/m]
-            conversion = const.Mpc / const.M_sun  # converts [kg/m] to [M_sun/Mpc]
-            factor = const_SI * conversion  # c^2/(4*pi*G) in units of [M_sun/Mpc]
-            self._sigma_crit_mpc = (
-                self.ds / (self.dd * self.dds) * factor
-            )  # [M_sun/Mpc^2]
-        return self._sigma_crit_mpc
+        pass
 
     @property
     def sigma_crit_angle(self):
@@ -90,16 +81,7 @@ class LensCosmo(object):
 
         :return: critical projected mass density
         """
-        if not hasattr(self, "_sigma_crit_arcsec"):
-            const_SI = const.c**2 / (
-                4 * np.pi * const.G
-            )  # c^2/(4*pi*G) in units of [kg/m]
-            conversion = const.Mpc / const.M_sun  # converts [kg/m] to [M_sun/Mpc]
-            factor = const_SI * conversion  # c^2/(4*pi*G) in units of [M_sun/Mpc]
-            self._sigma_crit_arcsec = (
-                self.ds / (self.dd * self.dds) * factor * (self.dd * const.arcsec) ** 2
-            )  # [M_sun/arcsec^2]
-        return self._sigma_crit_arcsec
+        pass
 
     def phys2arcsec_lens(self, phys):
         """Convert physical Mpc into arc seconds.
@@ -107,7 +89,7 @@ class LensCosmo(object):
         :param phys: physical distance [Mpc]
         :return: angular diameter [arcsec]
         """
-        return phys / self.dd / const.arcsec
+        pass
 
     def arcsec2phys_lens(self, arcsec):
         """Convert angular to physical quantities for lens plane.
@@ -115,7 +97,7 @@ class LensCosmo(object):
         :param arcsec: angular size at lens plane [arcsec]
         :return: physical size at lens plane [Mpc]
         """
-        return arcsec * const.arcsec * self.dd
+        pass
 
     def arcsec2phys_source(self, arcsec):
         """Convert angular to physical quantities for source plane.
@@ -123,7 +105,7 @@ class LensCosmo(object):
         :param arcsec: angular size at source plane [arcsec]
         :return: physical size at source plane [Mpc]
         """
-        return arcsec * const.arcsec * self.ds
+        pass
 
     def kappa2proj_mass(self, kappa):
         """Convert convergence to projected mass M_sun/Mpc^2.
@@ -131,7 +113,7 @@ class LensCosmo(object):
         :param kappa: lensing convergence
         :return: projected mass [M_sun/Mpc^2]
         """
-        return kappa * self.sigma_crit
+        pass
 
     def mass_in_theta_E(self, theta_E):
         """Mass within Einstein radius (area * epsilon crit) [M_sun]
@@ -139,8 +121,7 @@ class LensCosmo(object):
         :param theta_E: Einstein radius [arcsec]
         :return: mass within Einstein radius [M_sun]
         """
-        mass = self.arcsec2phys_lens(theta_E) ** 2 * np.pi * self.sigma_crit
-        return mass
+        pass
 
     def mass_in_coin(self, theta_E):
         """
@@ -148,16 +129,7 @@ class LensCosmo(object):
         :param theta_E: Einstein radius [arcsec]
         :return: mass in coin calculated in mean density of the universe
         """
-        chi_L = self.background.T_xy(0, self.z_lens)
-        chi_S = self.background.T_xy(0, self.z_source)
-        return (
-            1.0
-            / 3
-            * np.pi
-            * (chi_L * theta_E * const.arcsec) ** 2
-            * chi_S
-            * self.background.rho_crit
-        )  # [M_sun/Mpc**3]
+        pass
 
     def time_delay_units(self, fermat_pot, kappa_ext=0):
         """
@@ -177,8 +149,7 @@ class LensCosmo(object):
         :param dt: time delay in units of days
         :return: Fermat potential in units arcsec**2 for a given cosmology
         """
-        D_dt = self.ddt * const.Mpc
-        return dt * const.c * const.day_s / D_dt / const.arcsec**2
+        pass
 
     def nfw_angle2physical(self, Rs_angle, alpha_Rs):
         """Converts the angular parameters into the physical ones for an NFW profile.
@@ -187,14 +158,7 @@ class LensCosmo(object):
         :param Rs_angle: scale radius in units of arcsec
         :return: rho0 [Msun/Mpc^3], Rs [Mpc], c, r200 [Mpc], M200 [Msun]
         """
-        Rs = Rs_angle * const.arcsec * self.dd
-        theta_scaled = alpha_Rs * self.sigma_crit * self.dd * const.arcsec
-        rho0 = theta_scaled / (4 * Rs**2 * (1 + np.log(1.0 / 2.0)))
-        rho0_com = rho0 / self.h**2
-        c = self.nfw_param.c_rho0(rho0_com, self.z_lens)
-        r200 = c * Rs
-        M200 = self.nfw_param.M_r200(r200 * self.h, self.z_lens) / self.h
-        return rho0, Rs, c, r200, M200
+        pass
 
     def gnfw_angle2physical(self, Rs_angle, alpha_Rs, gamma_in):
         """Converts the angular parameters into the physical ones for a gNFW profile.
@@ -204,17 +168,7 @@ class LensCosmo(object):
         :param gamma_in: inner slope of the gNFW profile
         :return: rho0 [Msun/Mpc^3], Rs [Mpc], c, r200 [Mpc], M200 [Msun]
         """
-        if not hasattr(self, "self._gnfw"):
-            self._gnfw = GNFW()
-        Rs = Rs_angle * const.arcsec * self.dd
-        theta_scaled = alpha_Rs * self.sigma_crit * self.dd * const.arcsec
-        factor = self._gnfw.get_alpha_Rs_for_kappa_s_1(1, gamma_in) / 4.0
-        rho0 = theta_scaled / (4 * Rs**2 * factor)
-        rho0_com = rho0 / self.h**2
-        c = self.gnfw_param.c_rho0(rho0_com, self.z_lens, gamma_in)
-        r200 = c * Rs
-        M200 = self.gnfw_param.M_r200(r200 * self.h, self.z_lens) / self.h
-        return rho0, Rs, c, r200, M200
+        pass
 
     def nfw_physical2angle(self, M, c):
         """Converts the physical mass and concentration parameter of an NFW profile into
@@ -241,13 +195,7 @@ class LensCosmo(object):
         :return: Rs_angle (angle at scale radius) (in units of arcsec), alpha_Rs
             (observed bending angle at the scale radius
         """
-        if not hasattr(self, "self._gnfw"):
-            self._gnfw = GNFW()
-        rho0, Rs, r200 = self.gnfwParam_physical(M, c, gamma_in)
-        Rs_angle = Rs / self.dd / const.arcsec  # Rs in arcsec
-        factor = self._gnfw.get_alpha_Rs_for_kappa_s_1(1, gamma_in) / 4.0
-        alpha_Rs = rho0 * (4 * Rs**2 * factor)
-        return Rs_angle, alpha_Rs / self.sigma_crit / self.dd / const.arcsec
+        pass
 
     def nfwParam_physical(self, M, c):
         """Returns the NFW parameters in physical units.
@@ -272,14 +220,7 @@ class LensCosmo(object):
         :param c: concentration
         :return: rho0 [Msun/Mpc^3], Rs [Mpc], r200 [Mpc]
         """
-        r200 = (
-            self.gnfw_param.r200_M(M * self.h, self.z_lens) / self.h
-        )  # physical radius r200
-        rho0 = (
-            self.gnfw_param.rho0_c(c, self.z_lens, gamma_in) * self.h**2
-        )  # physical density in M_sun/Mpc**3
-        Rs = r200 / c
-        return rho0, Rs, r200
+        pass
 
     def nfw_M_theta_r200(self, M):
         """Returns r200 radius in angular units of arc seconds on the sky.
@@ -299,11 +240,7 @@ class LensCosmo(object):
         :param M: physical mass in M_sun
         :return: angle (in arc seconds) of the r200 radius
         """
-        r200 = (
-            self.gnfw_param.r200_M(M * self.h, self.z_lens) / self.h
-        )  # physical radius r200
-        theta_r200 = r200 / self.dd / const.arcsec
-        return theta_r200
+        pass
 
     def sis_theta_E2sigma_v(self, theta_E):
         """Converts the lensing Einstein radius into a physical velocity dispersion.
@@ -311,8 +248,7 @@ class LensCosmo(object):
         :param theta_E: Einstein radius (in arcsec)
         :return: velocity dispersion in units (km/s)
         """
-        v_sigma_c2 = theta_E * const.arcsec / (4 * np.pi) * self.ds / self.dds
-        return np.sqrt(v_sigma_c2) * const.c / 1000
+        pass
 
     def sis_sigma_v2theta_E(self, v_sigma):
         """Converts the velocity dispersion into an Einstein radius for a SIS profile.
@@ -320,15 +256,7 @@ class LensCosmo(object):
         :param v_sigma: velocity dispersion (km/s)
         :return: theta_E (arcsec)
         """
-        theta_E = (
-            4
-            * np.pi
-            * (v_sigma * 1000.0 / const.c) ** 2
-            * self.dds
-            / self.ds
-            / const.arcsec
-        )
-        return theta_E
+        pass
 
     def hernquist_phys2angular(self, mass, rs):
         """Translates physical mass definitions of the Hernquist profile to the angular
@@ -342,11 +270,7 @@ class LensCosmo(object):
         :param rs: rs in units of physical Mpc
         :return: sigma0, Rs_angle
         """
-        rs_angle = rs / self.dd / const.arcsec  # Rs in arcsec
-        rhos = mass / (2 * np.pi) / rs**3  # units of M_sun / Mpc^3
-        sigma0 = rhos * rs  # units of M_sun / Mpc^2
-        sigma0 /= self.sigma_crit
-        return sigma0, rs_angle
+        pass
 
     def hernquist_angular2phys(self, sigma0, rs_angle):
         """'sigma0' is defined such that the deflection at projected RS leads to alpha =
@@ -356,10 +280,7 @@ class LensCosmo(object):
         :param rs_angle: rs in angular units [arcseconds]
         :return: mass [M_sun], rs  [Mpc]
         """
-        rs = rs_angle * self.dd * const.arcsec  # units of Mpc
-        rhos = sigma0 / rs * self.sigma_crit
-        m_tot = 2 * np.pi * rhos * rs**3
-        return m_tot, rs
+        pass
 
     def uldm_angular2phys(self, kappa_0, theta_c):
         """Converts the anguar parameters entering the LensModel Uldm() (Ultra Light
@@ -371,13 +292,7 @@ class LensCosmo(object):
         :return: m_eV_log10, M_sol_log10, the log10 of the masses, m in eV and M in
             M_sun
         """
-        D_Lens = self.dd * 10**6  # in parsec
-        Sigma_c = self.sigma_crit * 10 ** (-12)  # in M_sun / parsec^2
-        r_c = theta_c * const.arcsec * D_Lens
-        rho0 = 2048 * np.sqrt(0.091) * kappa_0 * Sigma_c / (429 * np.pi * r_c)
-        m_log10 = -22 + 0.5 * np.log10(190 / rho0 * (r_c / 100) ** (-4))
-        M_log10 = 9 + np.log10(160 * 1.4 / r_c) - 2 * (m_log10 + 22)
-        return m_log10, M_log10
+        pass
 
     def uldm_mphys2angular(self, m_log10, M_log10):
         """Converts physical ULDM mass in the ones, in angular units, that enter the
@@ -388,17 +303,7 @@ class LensCosmo(object):
         :return: kappa_0, theta_c, the central convergence and core radius (in
             arcseconds)
         """
-        D_Lens = self.dd * 10**6  # in parsec
-        Sigma_c = self.sigma_crit * 10 ** (-12)  # in M_sun/parsec^2
-        m22 = 10 ** (m_log10 + 22)
-        M9 = 10 ** (M_log10 - 9)
-        r_c = 160 * 1.4 * m22 ** (-2) * M9 ** (-1)  # core radius in parsec
-        rho0 = (
-            190 * m22 ** (-2) * (r_c / 100) ** (-4)
-        )  # central density in M_sun/parsec^3
-        kappa_0 = 429 * np.pi * rho0 * r_c / (2048 * np.sqrt(0.091) * Sigma_c)
-        theta_c = r_c / D_Lens / const.arcsec
-        return kappa_0, theta_c
+        pass
 
     def sersic_m_star2k_eff(self, m_star, R_sersic, n_sersic):
         """Translates a total stellar mass into 'k_eff', the convergence at 'R_sersic'
@@ -409,18 +314,7 @@ class LensCosmo(object):
         :param n_sersic: Sersic index
         :return: k_eff
         """
-        # compute mass integral
-        from lenstronomy.LensModel.Profiles.sersic_utils import SersicUtil
-
-        sersic_util = SersicUtil()
-        norm_integral = sersic_util.total_flux(
-            amp=1, R_sersic=R_sersic, n_sersic=n_sersic
-        )
-        # compute total kappa normalization and re
-        k_eff = m_star / self.sigma_crit_angle
-        # renormalize
-        k_eff /= norm_integral
-        return k_eff
+        pass
 
     def vel_disp_dPIED_sigma0(self, vel_disp, Ra, Rs):
         """Sigma0 value in the convention of the lenstronomy pseudo_jaffe lens model.
@@ -460,16 +354,7 @@ class LensCosmo(object):
         :param vel_disp: SIS equivalent velocity dispersion (km/s)
         :return: sigma0 value in the convention of the lenstronomy pseudo_jaffe lens model
         """
-        sigma_0 = (
-            (vel_disp * 1000 / const.c) ** 2
-            * 2
-            * np.pi
-            * self.dds
-            / self.ds
-            * ((Rs - Ra) / (Rs * Ra))
-            / const.arcsec
-        )
-        return sigma_0
+        pass
 
     def sersic_k_eff2m_star(self, k_eff, R_sersic, n_sersic):
         """Translates convergence at half-light radius to total integrated physical
@@ -480,14 +365,7 @@ class LensCosmo(object):
         :param n_sersic: Sersic index
         :return: stellar mass in physical Msun
         """
-        from lenstronomy.LensModel.Profiles.sersic_utils import SersicUtil
-
-        sersic_util = SersicUtil()
-        norm_integral = sersic_util.total_flux(
-            amp=1, R_sersic=R_sersic, n_sersic=n_sersic
-        )
-        m_star = k_eff * self.sigma_crit_angle * norm_integral
-        return m_star
+        pass
 
     def beta_double_source_plane(self, z_lens, z_source_1, z_source_2):
         """Model prediction of ratio of scaled deflection angles.
@@ -524,20 +402,4 @@ class LensCosmo(object):
         :param z_source: source redshift
         :return: Einstein radius for a source at redshift z_source
         """
-
-        if z_source == z_source_convention:
-            theta_E = theta_E_convention
-            kappa_ext = kappa_ext_convention
-        else:
-            beta = self.beta_double_source_plane(
-                z_lens=z_lens,
-                z_source_2=z_source_convention,
-                z_source_1=z_source,
-            )
-            kappa_ext = kappa_ext_convention * beta
-            theta_E = theta_E_convention * beta ** (1.0 / (gamma_pl - 1.0))
-            # theta_E = theta_E_convention * (beta + kappa_ext_convention * (1 - beta)) ** (1. / (gamma_pl - 1.))
-            # β − (1 − λ)(1 − β) ** (1.0 / (gamma_pl - 1))
-
-        theta_E /= (1 - kappa_ext) ** (1.0 / (gamma_pl - 1))
-        return theta_E
+        pass

@@ -66,13 +66,7 @@ class ImageNoise(object):
 
         :return: rms value of background noise
         """
-        if self._background_rms is None:
-            if self._noise_map is None:
-                raise ValueError(
-                    "rms background value as 'background_rms' not specified!"
-                )
-            self._background_rms = np.median(self._noise_map)
-        return self._background_rms
+        pass
 
     @property
     def exposure_map(self):
@@ -82,12 +76,7 @@ class ImageNoise(object):
 
         :return: exposure map for each pixel
         """
-        if self._exp_map is None:
-            if self._noise_map is None:
-                raise ValueError(
-                    "Exposure map has not been specified in Noise() class!"
-                )
-        return self._exp_map
+        pass
 
     @property
     def C_D(self):
@@ -98,17 +87,7 @@ class ImageNoise(object):
 
         :return: covariance matrix of all pixel values in 2d numpy array (only diagonal component).
         """
-        if not hasattr(self, "_C_D"):
-            if self._noise_map is not None:
-                self._C_D = self._noise_map**2
-            else:
-                self._C_D = covariance_matrix(
-                    self._data,
-                    self.background_rms,
-                    self.exposure_map,
-                    self._gradient_boost_factor,
-                )
-        return self._C_D
+        pass
 
     def C_D_model(self, model):
         """

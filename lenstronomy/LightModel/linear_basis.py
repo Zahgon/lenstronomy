@@ -107,10 +107,7 @@ class LinearBasis(LightModelBase):
         :param list_return: bool, if True returns list of individual number of parameters
         :return: number of linear basis set coefficients
         """
-        n_list = self.num_param_linear_list(kwargs_list)
-        if not list_return:
-            return np.sum(n_list)
-        return n_list
+        pass
 
     def num_param_linear_list(self, kwargs_list):
         """Returns the list (in order of the light profiles) of the number of linear
@@ -249,13 +246,7 @@ class LinearBasis(LightModelBase):
         :param kwargs_fixed_list: list of fixed keyword arguments
         :return: updated kwargs_fixed_list with additional linear parameters being fixed.
         """
-        for k, model in enumerate(self.profile_type_list):
-            kwargs_fixed = kwargs_fixed_list[k]
-            param_names = self.param_name_list[k]
-            if "amp" in param_names:
-                if "amp" not in kwargs_fixed:
-                    kwargs_fixed["amp"] = 1
-        return kwargs_fixed_list
+        pass
 
     def linear_param_from_kwargs(self, kwargs_list):
         """Inverse function of update_linear() returning the linear amplitude list for
@@ -266,16 +257,7 @@ class LinearBasis(LightModelBase):
         :return: list of linear amplitude parameters
         :rtype: list
         """
-        param = []
-        for k, model in enumerate(self.profile_type_list):
-            kwargs_ = kwargs_list[k]
-            param_names = self.param_name_list[k]
-            if "amp" in param_names:
-                amp = kwargs_["amp"]
-                amp_list = np.atleast_1d(amp)
-                for a in amp_list:
-                    param.append(a)
-        return param
+        pass
 
     def check_positive_flux_profile(self, kwargs_list):
         """Check whether linear amplitude parameter are non-negative for specified list

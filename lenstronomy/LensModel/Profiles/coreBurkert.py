@@ -175,18 +175,7 @@ class CoreBurkert(LensProfileBase):
         :param rho0: central core density
         :param r_core: core radius
         """
-
-        Rs = float(Rs)
-        b = r_core * Rs**-1
-        c = R * Rs**-1
-
-        M0 = 4 * np.pi * Rs**3 * rho0
-
-        return (
-            M0
-            * (1 + b**2) ** -1
-            * (0.5 * np.log(1 + c**2) + b**2 * np.log(c * b**-1 + 1) - b * np.arctan(c))
-        )
+        pass
 
     def cBurkPot(self, R, Rs, rho0, r_core):
         """
@@ -518,8 +507,4 @@ class CoreBurkert(LensProfileBase):
         return rho0
 
     def _rho2alpha(self, rho0=None, Rs=None, r_core=None):
-        p = Rs / r_core
-        gx = self._G(1, p)
-        alpha = 2 * Rs**2 * gx * rho0
-
-        return alpha
+        pass

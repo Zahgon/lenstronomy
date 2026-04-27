@@ -53,7 +53,4 @@ def conventions_conf():
 
     :return: convention keyword arguments
     """
-    with open(conf_file) as file:
-        conf = yaml.safe_load(file)
-        conventions_conf = conf["conventions"]
-    return conventions_conf
+    pass

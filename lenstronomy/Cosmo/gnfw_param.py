@@ -61,15 +61,7 @@ class GNFWParam(object):
         :return: M(R_200) mass in units of rho0 * rs^3
         :rtype: float
         """
-        return (
-            4
-            * np.pi
-            * rho0
-            * rs**3
-            * c ** (3 - gamma_in)
-            / (3 - gamma_in)
-            * hyp2f1(3 - gamma_in, 3 - gamma_in, 4 - gamma_in, -c)
-        )
+        pass
 
     def r200_M(self, M, z):
         """Compute the radius R_200 crit of a halo of mass M in physical mass M/h.
@@ -93,7 +85,7 @@ class GNFWParam(object):
         :return: M200 in M_sun/h
         :rtype: float
         """
-        return self.nfw_param.M_r200(r200, z)
+        pass
 
     def rho0_c(self, c, z, gamma_in):
         """Computes density normalization as a function of concentration parameter.
@@ -129,27 +121,7 @@ class GNFWParam(object):
         :return: concentration parameter c
         :rtype: float
         """
-        c_array = np.linspace(0.1, 30, 100)
-        if not hasattr(self, "_rho0_c_gamma_in_interps"):
-            gamma_in_array = np.linspace(0.1, 2.99, 100)
-            self._rho0_c_gamma_in_interps = []
-
-            for i in range(len(c_array)):
-                rho0_array = self.rho0_c(c_array[i], z, gamma_in_array)
-
-                self._rho0_c_gamma_in_interps.append(
-                    interpolate.InterpolatedUnivariateSpline(
-                        gamma_in_array, rho0_array, w=None, bbox=[None, None], k=3
-                    )
-                )
-
-        rho0_interp = [interp(gamma_in) for interp in self._rho0_c_gamma_in_interps]
-
-        c_rho0_interp = interpolate.InterpolatedUnivariateSpline(
-            rho0_interp, c_array, w=None, bbox=[None, None], k=3
-        )
-
-        return c_rho0_interp(rho0)
+        pass
 
     def c_M_z(self, M, z):
         """
@@ -163,7 +135,7 @@ class GNFWParam(object):
         :return: concentration parameter as float
         :rtype: float
         """
-        return self.nfw_param.c_M_z(M, z)
+        pass
 
     def gnfw_Mz(self, M, z, gamma_in):
         """Returns all needed parameter (in physical units modulo h) to draw the profile
@@ -179,8 +151,4 @@ class GNFWParam(object):
         :return: r200, rho0, c, Rs
         :rtype: float, float, float, float
         """
-        c = self.c_M_z(M, z)
-        r200 = self.r200_M(M, z)
-        rho0 = self.rho0_c(c, z, gamma_in)
-        Rs = r200 / c
-        return r200, rho0, c, Rs
+        pass

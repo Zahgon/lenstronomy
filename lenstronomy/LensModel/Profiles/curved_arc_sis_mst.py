@@ -92,14 +92,7 @@ class CurvedArcSISMST(LensProfileBase):
         :return: tangential_stretch, radial_stretch, curvature, direction
         :return:
         """
-        r_curvature = np.sqrt(
-            (center_x_sis - center_x) ** 2 + (center_y_sis - center_y) ** 2
-        )
-        direction = np.arctan2(center_y - center_y_sis, center_x - center_x_sis)
-        radial_stretch = 1.0 / (1 - kappa_ext)
-        tangential_stretch = 1 / (1 - (theta_E / r_curvature)) * radial_stretch
-        curvature = 1.0 / r_curvature
-        return tangential_stretch, radial_stretch, curvature, direction
+        pass
 
     def function(
         self,

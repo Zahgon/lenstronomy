@@ -110,5 +110,4 @@ class DES(object):
 
         :return: merged kwargs from camera and obs dicts
         """
-        kwargs = util.merge_dicts(self.camera, self.obs)
-        return kwargs
+        pass

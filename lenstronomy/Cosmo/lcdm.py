@@ -29,12 +29,7 @@ class LCDM(object):
         :param Ode0:
         :return:
         """
-        if self._flat is True:
-            cosmo = FlatLambdaCDM(H0=H_0, Om0=Om0)
-        else:
-            cosmo = LambdaCDM(H0=H_0, Om0=Om0, Ode0=Ode0)
-        lensCosmo = LensCosmo(z_lens=self.z_lens, z_source=self.z_source, cosmo=cosmo)
-        return lensCosmo
+        pass
 
     def D_d(self, H_0, Om0, Ode0=None):
         """Angular diameter to deflector.
@@ -43,8 +38,7 @@ class LCDM(object):
         :param Om0: normalized matter density at present time
         :return: float [Mpc]
         """
-        lensCosmo = self._get_cosom(H_0, Om0, Ode0)
-        return lensCosmo.dd
+        pass
 
     def D_s(self, H_0, Om0, Ode0=None):
         """Angular diameter to source.
@@ -53,8 +47,7 @@ class LCDM(object):
         :param Om0: normalized matter density at present time
         :return: float [Mpc]
         """
-        lensCosmo = self._get_cosom(H_0, Om0, Ode0)
-        return lensCosmo.ds
+        pass
 
     def D_ds(self, H_0, Om0, Ode0=None):
         """Angular diameter from deflector to source.
@@ -63,8 +56,7 @@ class LCDM(object):
         :param Om0: normalized matter density at present time
         :return: float [Mpc]
         """
-        lensCosmo = self._get_cosom(H_0, Om0, Ode0)
-        return lensCosmo.dds
+        pass
 
     def D_dt(self, H_0, Om0, Ode0=None):
         """Time-delay distance.
@@ -73,5 +65,4 @@ class LCDM(object):
         :param Om0: normalized matter density at present time
         :return: float [Mpc]
         """
-        lensCosmo = self._get_cosom(H_0, Om0, Ode0)
-        return lensCosmo.ddt
+        pass

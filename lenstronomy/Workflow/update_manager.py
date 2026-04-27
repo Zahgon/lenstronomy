@@ -163,15 +163,7 @@ class UpdateManager(object):
         :return: keyword arguments for all model components of the initial mean model
             proposition in the sampling
         """
-        return {
-            "kwargs_lens": self._lens_init,
-            "kwargs_source": self._source_init,
-            "kwargs_lens_light": self._lens_light_init,
-            "kwargs_ps": self._ps_init,
-            "kwargs_special": self._special_init,
-            "kwargs_extinction": self._extinction_init,
-            "kwargs_tracer_source": self._tracer_source_init,
-        }
+        pass
 
     @property
     def _init_kwargs(self):
@@ -180,15 +172,7 @@ class UpdateManager(object):
 
         :return: list of keyword arguments
         """
-        return (
-            self._lens_init,
-            self._source_init,
-            self._lens_light_init,
-            self._ps_init,
-            self._special_init,
-            self._extinction_init,
-            self._tracer_source_init,
-        )
+        pass
 
     @property
     def sigma_kwargs(self):
@@ -197,39 +181,15 @@ class UpdateManager(object):
         :return: keyword arguments for all model components of the initial 1-sigma width
             proposition in the sampling
         """
-        return {
-            "kwargs_lens": self._lens_sigma,
-            "kwargs_source": self._source_sigma,
-            "kwargs_lens_light": self._lens_light_sigma,
-            "kwargs_ps": self._ps_sigma,
-            "kwargs_special": self._special_sigma,
-            "kwargs_extinction": self._extinction_sigma,
-            "kwargs_tracer_source": self._tracer_source_sigma,
-        }
+        pass
 
     @property
     def _lower_kwargs(self):
-        return (
-            self._lens_lower,
-            self._source_lower,
-            self._lens_light_lower,
-            self._ps_lower,
-            self._special_lower,
-            self._extinction_lower,
-            self._tracer_source_lower,
-        )
+        pass
 
     @property
     def _upper_kwargs(self):
-        return (
-            self._lens_upper,
-            self._source_upper,
-            self._lens_light_upper,
-            self._ps_upper,
-            self._special_upper,
-            self._extinction_upper,
-            self._tracer_source_upper,
-        )
+        pass
 
     @property
     def lower_kwargs(self):
@@ -238,15 +198,7 @@ class UpdateManager(object):
         :return: keyword arguments for all model components of the lower bound
             proposition in the sampling
         """
-        return {
-            "kwargs_lens": self._lens_lower,
-            "kwargs_source": self._source_lower,
-            "kwargs_lens_light": self._lens_light_lower,
-            "kwargs_ps": self._ps_lower,
-            "kwargs_special": self._special_lower,
-            "kwargs_extinction": self._extinction_lower,
-            "kwargs_tracer_source": self._tracer_source_lower,
-        }
+        pass
 
     @property
     def upper_kwargs(self):
@@ -255,27 +207,11 @@ class UpdateManager(object):
         :return: keyword arguments for all model components of the upper bound
             proposition in the sampling
         """
-        return {
-            "kwargs_lens": self._lens_upper,
-            "kwargs_source": self._source_upper,
-            "kwargs_lens_light": self._lens_light_upper,
-            "kwargs_ps": self._ps_upper,
-            "kwargs_special": self._special_upper,
-            "kwargs_extinction": self._extinction_upper,
-            "kwargs_tracer_source": self._tracer_source_upper,
-        }
+        pass
 
     @property
     def fixed_kwargs(self):
-        return (
-            self._lens_fixed,
-            self._source_fixed,
-            self._lens_light_fixed,
-            self._ps_fixed,
-            self._special_fixed,
-            self._extinction_fixed,
-            self._tracer_source_fixed,
-        )
+        pass
 
     @property
     def fixed_kwargs_updated_list(self):
@@ -283,7 +219,7 @@ class UpdateManager(object):
 
         :return: list of fixed arguments including all settings
         """
-        return self.param_class.fixed_kwargs_list
+        pass
 
     def check_initial_state(self):
         """Checks if initial state is within the bounds in all parameters returns a
@@ -293,53 +229,14 @@ class UpdateManager(object):
 
         :return:
         """
-        _model_class_list = [
-            "kwargs_lens",
-            "kwargs_source",
-            "kwargs_lens_light",
-            "kwargs_ps",
-            "kwargs_special",
-            "kwargs_extinction",
-            "kwargs_tracer_source",
-        ]
-        init_kwargs_list = self._init_kwargs
-        lower_kwargs_list = self._lower_kwargs
-        upper_kwargs_list = self._upper_kwargs
-        fixed_kwargs_list = self.fixed_kwargs_updated_list
-        for i in range(len(init_kwargs_list)):
-            init_kwargs, lower_kwargs, upper_kwargs, fixed_kwargs = (
-                init_kwargs_list[i],
-                lower_kwargs_list[i],
-                upper_kwargs_list[i],
-                fixed_kwargs_list[i],
-            )
-            if type(init_kwargs) is list:
-                # loop through dictionary
-                for k in range(len(init_kwargs)):
-                    _compare_bounds(
-                        init_kwargs[k],
-                        lower_kwargs[k],
-                        upper_kwargs[k],
-                        fixed_kwargs[k],
-                        model_index=k,
-                        model_class=_model_class_list[i],
-                    )
-            else:
-                _compare_bounds(
-                    init_kwargs,
-                    lower_kwargs,
-                    upper_kwargs,
-                    fixed_kwargs,
-                    model_index=None,
-                    model_class=_model_class_list[i],
-                )
+        pass
 
     def set_init_state(self):
         """Set the current state of the parameters to the initial one.
 
         :return:
         """
-        self._kwargs_temp = self.init_kwargs
+        pass
 
     @property
     def parameter_state(self):
@@ -347,7 +244,7 @@ class UpdateManager(object):
 
         :return: parameter state saved in this class
         """
-        return self._kwargs_temp
+        pass
 
     def best_fit(self, bijective=False):
         """Best fit (max likelihood) position for all the model parameters.
@@ -359,39 +256,7 @@ class UpdateManager(object):
         :return: kwargs_result with all the keyword arguments of the best fit for the
             model components
         """
-        (
-            lens_temp,
-            source_temp,
-            lens_light_temp,
-            ps_temp,
-            special_temp,
-            extinction_temp,
-            tracer_source_temp,
-        ) = (
-            self._kwargs_temp["kwargs_lens"],
-            self._kwargs_temp["kwargs_source"],
-            self._kwargs_temp["kwargs_lens_light"],
-            self._kwargs_temp["kwargs_ps"],
-            self._kwargs_temp["kwargs_special"],
-            self._kwargs_temp["kwargs_extinction"],
-            self._kwargs_temp["kwargs_tracer_source"],
-        )
-        if bijective is False:
-            lens_temp = self.param_class.update_lens_scaling(
-                special_temp, lens_temp, inverse=False
-            )
-            source_temp = self.param_class.image2source_plane(
-                source_temp, lens_temp, special_temp
-            )
-        return {
-            "kwargs_lens": lens_temp,
-            "kwargs_source": source_temp,
-            "kwargs_lens_light": lens_light_temp,
-            "kwargs_ps": ps_temp,
-            "kwargs_special": special_temp,
-            "kwargs_extinction": extinction_temp,
-            "kwargs_tracer_source": tracer_source_temp,
-        }
+        pass
 
     def update_param_state(
         self,
@@ -415,16 +280,7 @@ class UpdateManager(object):
         :param kwargs_tracer_source:
         :return:
         """
-        self._kwargs_temp = {
-            "kwargs_lens": kwargs_lens,
-            "kwargs_source": kwargs_source,
-            "kwargs_lens_light": kwargs_lens_light,
-            "kwargs_ps": kwargs_ps,
-            "kwargs_special": kwargs_special,
-            "kwargs_extinction": kwargs_extinction,
-            "kwargs_tracer_source": kwargs_tracer_source,
-        }
-        self.update_kwargs_model(kwargs_special)
+        pass
 
     def update_param_value(self, lens=None, source=None, lens_light=None, ps=None):
         """Set a model parameter to a specific value.
@@ -435,25 +291,7 @@ class UpdateManager(object):
         :param ps: [[i_model, ['param1', 'param2',...], [...]]
         :return: 0, the value of the param is overwritten
         """
-        if lens is None:
-            lens = []
-        if source is None:
-            source = []
-        if lens_light is None:
-            lens_light = []
-        if ps is None:
-            ps = []
-        for items, kwargs_key in zip(
-            [lens, source, lens_light, ps],
-            ["kwargs_lens", "kwargs_source", "kwargs_lens_light", "kwargs_ps"],
-        ):
-            for item in items:
-                index = item[0]
-                keys = item[1]
-                values = item[2]
-
-                for key, value in zip(keys, values):
-                    self._kwargs_temp[kwargs_key][index][key] = value
+        pass
 
     @property
     def param_class(self):
@@ -465,63 +303,7 @@ class UpdateManager(object):
 
         :return: instance of the Param class with the recent options and bounds
         """
-        (
-            kwargs_fixed_lens,
-            kwargs_fixed_source,
-            kwargs_fixed_lens_light,
-            kwargs_fixed_ps,
-            kwargs_fixed_special,
-            kwargs_fixed_extinction,
-            kwargs_fixed_tracer_source,
-        ) = self.fixed_kwargs
-        (
-            kwargs_lower_lens,
-            kwargs_lower_source,
-            kwargs_lower_lens_light,
-            kwargs_lower_ps,
-            kwargs_lower_special,
-            kwargs_lower_extinction,
-            kwargs_lower_tracer_source,
-        ) = self._lower_kwargs
-        (
-            kwargs_upper_lens,
-            kwargs_upper_source,
-            kwargs_upper_lens_light,
-            kwargs_upper_ps,
-            kwargs_upper_special,
-            kwargs_upper_extinction,
-            kwargs_upper_tracer_source,
-        ) = self._upper_kwargs
-        kwargs_model = self.kwargs_model
-        kwargs_constraints = self.kwargs_constraints
-        lens_temp = self._kwargs_temp["kwargs_lens"]
-        param_class = Param(
-            kwargs_model,
-            kwargs_fixed_lens,
-            kwargs_fixed_source,
-            kwargs_fixed_lens_light,
-            kwargs_fixed_ps,
-            kwargs_fixed_special,
-            kwargs_fixed_extinction,
-            kwargs_fixed_tracer_source,
-            kwargs_lower_lens,
-            kwargs_lower_source,
-            kwargs_lower_lens_light,
-            kwargs_lower_ps,
-            kwargs_lower_special,
-            kwargs_lower_extinction,
-            kwargs_lower_tracer_source,
-            kwargs_upper_lens,
-            kwargs_upper_source,
-            kwargs_upper_lens_light,
-            kwargs_upper_ps,
-            kwargs_upper_special,
-            kwargs_upper_extinction,
-            kwargs_upper_tracer_source,
-            kwargs_lens_init=lens_temp,
-            **kwargs_constraints
-        )
-        return param_class
+        pass
 
     def update_kwargs_model(self, kwargs_special):
         """Update the kwargs_model with the new kwargs_special."""
@@ -544,20 +326,7 @@ class UpdateManager(object):
         :param kwargs_likelihood:
         :return: kwargs_model, kwargs_constraints, kwargs_likelihood
         """
-        if kwargs_model is None:
-            kwargs_model = {}
-        if kwargs_constraints is None:
-            kwargs_constraints = {}
-        if kwargs_likelihood is None:
-            kwargs_likelihood = []
-        kwargs_model_updated = self.kwargs_model.update(kwargs_model)
-        kwargs_constraints_updated = self.kwargs_constraints.update(kwargs_constraints)
-        kwargs_likelihood_updated = self.kwargs_likelihood.update(kwargs_likelihood)
-        return (
-            kwargs_model_updated,
-            kwargs_constraints_updated,
-            kwargs_likelihood_updated,
-        )
+        pass
 
     def update_limits(
         self,
@@ -574,22 +343,7 @@ class UpdateManager(object):
         :param change_lens_upper_limit: [[i_model, ['param_name1', 'param_name2', ...], [value1, value2, ...]]]
         :return: updates internal state of lower and upper limits accessible from outside
         """
-        if change_source_lower_limit is not None:
-            self._source_lower = self._update_kwargs_list(
-                change_source_lower_limit, self._source_lower
-            )
-        if change_source_upper_limit is not None:
-            self._source_upper = self._update_kwargs_list(
-                change_source_upper_limit, self._source_upper
-            )
-        if change_lens_lower_limit is not None:
-            self._lens_lower = self._update_kwargs_list(
-                change_lens_lower_limit, self._lens_lower
-            )
-        if change_lens_upper_limit is not None:
-            self._lens_upper = self._update_kwargs_list(
-                change_lens_upper_limit, self._lens_upper
-            )
+        pass
 
     def update_sigmas(
         self,
@@ -605,18 +359,7 @@ class UpdateManager(object):
         :param change_sigma_lens_light: [[i_model, ['param_name1', 'param_name2', ...], [value1, value2, ...]]]
         :return: updated internal state of the spread to initialize samplers
         """
-        if change_sigma_lens is not None:
-            self._lens_sigma = self._update_kwargs_list(
-                change_sigma_lens, self._lens_sigma
-            )
-        if change_sigma_source is not None:
-            self._source_sigma = self._update_kwargs_list(
-                change_sigma_source, self._source_sigma
-            )
-        if change_sigma_lens_light is not None:
-            self._lens_light_sigma = self._update_kwargs_list(
-                change_sigma_lens_light, self._lens_light_sigma
-            )
+        pass
 
     @staticmethod
     def _update_kwargs_list(change_list, kwargs_list_previous):
@@ -627,14 +370,7 @@ class UpdateManager(object):
         :param kwargs_list_previous: keyword argument list
         :return: update limits
         """
-        kwargs_limit_updated = copy.deepcopy(kwargs_list_previous)
-        for i in range(len(change_list)):
-            i_model = change_list[i][0]
-            change_names = change_list[i][1]
-            values = change_list[i][2]
-            for j, param_name in enumerate(change_names):
-                kwargs_limit_updated[i_model][param_name] = values[j]
-        return kwargs_limit_updated
+        pass
 
     def update_fixed(
         self,
@@ -670,60 +406,7 @@ class UpdateManager(object):
         :param tracer_source_remove_fixed: remove fixed parameter in tracer source model
         :return: updated kwargs fixed
         """
-        lens_fixed = self._add_fixed(
-            self._kwargs_temp["kwargs_lens"], self._lens_fixed, lens_add_fixed
-        )
-        lens_fixed = self._remove_fixed(lens_fixed, lens_remove_fixed)
-        source_fixed = self._add_fixed(
-            self._kwargs_temp["kwargs_source"], self._source_fixed, source_add_fixed
-        )
-        source_fixed = self._remove_fixed(source_fixed, source_remove_fixed)
-        lens_light_fixed = self._add_fixed(
-            self._kwargs_temp["kwargs_lens_light"],
-            self._lens_light_fixed,
-            lens_light_add_fixed,
-        )
-        lens_light_fixed = self._remove_fixed(lens_light_fixed, lens_light_remove_fixed)
-        ps_fixed = self._add_fixed(
-            self._kwargs_temp["kwargs_ps"], self._ps_fixed, ps_add_fixed
-        )
-        ps_fixed = self._remove_fixed(ps_fixed, ps_remove_fixed)
-        special_fixed = copy.deepcopy(self._special_fixed)
-        special_temp = self._kwargs_temp["kwargs_special"]
-        tracer_source_fixed = self._add_fixed(
-            self._kwargs_temp["kwargs_tracer_source"],
-            self._tracer_source_fixed,
-            tracer_source_add_fixed,
-        )
-        tracer_source_fixed = self._remove_fixed(
-            tracer_source_fixed, tracer_source_remove_fixed
-        )
-
-        if special_add_fixed is None:
-            special_add_fixed = []
-        for param_name in special_add_fixed:
-            if param_name not in special_fixed:
-                special_fixed[param_name] = special_temp[param_name]
-        if special_remove_fixed is None:
-            special_remove_fixed = []
-        for param_name in special_remove_fixed:
-            if param_name in special_fixed:
-                del special_fixed[param_name]
-        (
-            self._lens_fixed,
-            self._source_fixed,
-            self._lens_light_fixed,
-            self._ps_fixed,
-            self._special_fixed,
-            self._tracer_source_fixed,
-        ) = (
-            lens_fixed,
-            source_fixed,
-            lens_light_fixed,
-            ps_fixed,
-            special_fixed,
-            tracer_source_fixed,
-        )
+        pass
 
     @staticmethod
     def _add_fixed(kwargs_model, kwargs_fixed, add_fixed):
@@ -735,24 +418,7 @@ class UpdateManager(object):
          [[i_model, ['param_name1', 'param_name2', ...], [value1, value2, ... (optional)], [], ...]
         :return: updated kwargs_fixed
         """
-        if add_fixed is None:
-            add_fixed = []
-        # fixed_kwargs = copy.deepcopy(kwargs_fixed)
-        for i in range(len(add_fixed)):
-            i_model = add_fixed[i][0]
-            fix_names = add_fixed[i][1]
-            if len(add_fixed[i]) > 2:
-                values = add_fixed[i][2]
-            else:
-                values = [None] * len(fix_names)
-            for j, param_name in enumerate(fix_names):
-                if values[j] is None:
-                    kwargs_fixed[i_model][param_name] = kwargs_model[i_model][
-                        param_name
-                    ]  # add fixed list
-                else:
-                    kwargs_fixed[i_model][param_name] = values[j]
-        return kwargs_fixed
+        pass
 
     @staticmethod
     def _remove_fixed(kwargs_fixed, remove_fixed):
@@ -763,17 +429,7 @@ class UpdateManager(object):
          kwargs_model [[i_model, ['param_name1', 'param_name2', ...]], [], ...]
         :return: updated kwargs fixed parameters
         """
-        if remove_fixed is None:
-            remove_fixed = []
-        for i in range(len(remove_fixed)):
-            i_model = remove_fixed[i][0]
-            fix_names = remove_fixed[i][1]
-            for param_name in fix_names:
-                if (
-                    param_name in kwargs_fixed[i_model]
-                ):  # if the parameter already is in the fixed list, do not change it
-                    del kwargs_fixed[i_model][param_name]
-        return kwargs_fixed
+        pass
 
     def fix_image_parameters(self, image_index=0):
         """Fixes all parameters that are only assigned to a specific image. This allows
@@ -803,40 +459,4 @@ def _compare_bounds(
     :param model_class: string of model class
     :return: None
     """
-    for key in init_kwargs:
-        # make sure linear parameters are not required when linear solver is on
-        if key not in fixed_kwargs:  # key not in ['amp'] or
-            if key not in lower_kwargs:
-                raise ValueError(
-                    "Variable %s missing in lower bounds of %s'th model of %s"
-                    % (key, model_index, model_class)
-                )
-            else:
-                if np.all(lower_kwargs[key] > init_kwargs[key]):
-                    Warning(
-                        "Variable %s of %s'th model of %s with initial guess %s is below the lower bound %s"
-                        % (
-                            key,
-                            model_index,
-                            model_class,
-                            init_kwargs[key],
-                            lower_kwargs[key],
-                        )
-                    )
-            if key not in upper_kwargs:
-                raise ValueError(
-                    "Variable %s missing in upper bounds of %s'th model of %s"
-                    % (key, model_index, model_class)
-                )
-            else:
-                if np.all(upper_kwargs[key] < init_kwargs[key]):
-                    Warning(
-                        "Variable %s of %s'th model of %s with initial guess %s is above the upper bound %s"
-                        % (
-                            key,
-                            model_index,
-                            model_class,
-                            init_kwargs[key],
-                            upper_kwargs[key],
-                        )
-                    )
+    pass

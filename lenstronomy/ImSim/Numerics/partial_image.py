@@ -33,14 +33,7 @@ class PartialImage(object):
 
         :return: 2d array with indexes (integers) corresponding to the 1d array, -1 when masked
         """
-        if not hasattr(self, "_index_array"):
-            full_array = -1 * np.ones(len(self._partial_read_bools_array))
-            num_array = np.linspace(
-                start=0, stop=self.num_partial - 1, num=self.num_partial
-            )
-            full_array[self._partial_read_bools_array] = num_array
-            self._index_array = util.array2image(full_array, nx=self._nx, ny=self._ny)
-        return self._index_array
+        pass
 
     def array_from_partial(self, partial_array):
         """
@@ -67,4 +60,4 @@ class PartialImage(object):
 
         :return: number of indexes handled in the partial section
         """
-        return self._num_partial
+        pass

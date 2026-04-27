@@ -240,8 +240,7 @@ class Uldm(LensProfileBase):
         :param slope: exponent entering the profile
         :return: integral result
         """
-        hypF = np.real(hyp2f1(3.0 / 2, slope, 5.0 / 2, -(x**2)))
-        return 1.0 / 3 * x**3 * hypF
+        pass
 
     def mass_3d(self, R, kappa_0, theta_c, slope=8):
         """Mass enclosed a 3d sphere or radius r.
@@ -252,14 +251,7 @@ class Uldm(LensProfileBase):
         :param slope: exponent entering the profile
         :return: mass of soliton in angular units
         """
-        rhotilde = self.rhotilde(kappa_0, theta_c, slope)
-        a_factor = 0.5 ** (-1.0 / slope) - 1
-        prefactor = 4.0 * np.pi * rhotilde * theta_c**3 / (a_factor) ** (1.5)
-        m_3d = prefactor * (
-            self._mass_integral(R / theta_c * np.sqrt(a_factor), slope)
-            - self._mass_integral(0, slope)
-        )
-        return m_3d
+        pass
 
     def mass_3d_lens(self, r, kappa_0, theta_c, slope=8):
         """Mass enclosed a 3d sphere or radius r.
@@ -270,8 +262,7 @@ class Uldm(LensProfileBase):
         :param slope: exponent entering the profile
         :return: mass enclosed in 3D ball
         """
-        m_3d = self.mass_3d(r, kappa_0, theta_c, slope)
-        return m_3d
+        pass
 
     def mass_2d(self, R, kappa_0, theta_c, slope=8):
         """Mass enclosed a 2d sphere or radius r.

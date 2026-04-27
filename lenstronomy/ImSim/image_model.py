@@ -584,20 +584,7 @@ class ImageModel(object):
         :param kwargs_special: keyword arguments, additional parameter to the extinction
         :return: 2d array of size of the image
         """
-        ra_grid, dec_grid = self.ImageNumerics.coordinates_evaluate
-        extinction = self._extinction.extinction(
-            ra_grid,
-            dec_grid,
-            kwargs_extinction=kwargs_extinction,
-            kwargs_special=kwargs_special,
-        )
-        print(extinction, "test extinction")
-        extinction_array = np.ones_like(ra_grid) * extinction
-        extinction = (
-            self.ImageNumerics.re_size_convolve(extinction_array, unconvolved=True)
-            / self.ImageNumerics.grid_class.pixel_width**2
-        )
-        return extinction
+        pass
 
     @property
     def data_response(self):
@@ -606,8 +593,7 @@ class ImageModel(object):
 
         :return: 1d numpy array
         """
-        d = self.image2array_masked(self.Data.data)
-        return d
+        pass
 
     def error_response(self, kwargs_lens, kwargs_ps, kwargs_special):
         """Returns the 1d array of the error estimate corresponding to the data
@@ -645,11 +631,7 @@ class ImageModel(object):
         :param psi_class: instance of lenstronomy.Data.psf.PSF class
         :return: no return. Class is updated.
         """
-        self.PSF = psf_class
-        self.PSF.set_pixel_size(self.Data.pixel_width)
-        self.ImageNumerics = NumericsSubFrame(
-            pixel_grid=self.Data, psf=self.PSF, **self._kwargs_numerics
-        )
+        pass
 
     def update_data(self, data_class):
         """
@@ -667,7 +649,7 @@ class ImageModel(object):
         :return: number of evaluated data points
         :rtype: int.
         """
-        return int(np.sum(self.likelihood_mask))
+        pass
 
     def reduced_residuals(self, model, error_map=0):
         """
@@ -676,10 +658,7 @@ class ImageModel(object):
         :param error_map: 2d numpy array of additional noise/error terms from model components (such as PSF model uncertainties)
         :return: 2d numpy array of reduced residuals per pixel
         """
-        mask = self.likelihood_mask
-        C_D = self.Data.C_D_model(model)
-        residual = (model - self.Data.data) / np.sqrt(C_D + np.abs(error_map)) * mask
-        return residual
+        pass
 
     def reduced_chi2(self, model, error_map=0):
         """Returns reduced chi2.
@@ -689,8 +668,7 @@ class ImageModel(object):
             errors)
         :return: reduced chi2.
         """
-        norm_res = self.reduced_residuals(model, error_map)
-        return np.sum(norm_res**2) / self.num_data_evaluate
+        pass
 
     def image2array_masked(self, image):
         """Returns 1d array of values in image that are not masked out for the
@@ -788,17 +766,7 @@ class ImageModel(object):
         Currently, pixel-based light profiles are: 'SLIT_STARLETS',
         'SLIT_STARLETS_GEN2'.
         """
-        source_model_list = self.SourceModel.profile_type_list
-        if (
-            "SLIT_STARLETS" in source_model_list
-            or "SLIT_STARLETS_GEN2" in source_model_list
-        ):
-            if len(source_model_list) > 1:
-                raise ValueError(
-                    "'SLIT_STARLETS' or 'SLIT_STARLETS_GEN2' must be the only source model list for pixel-based modelling"
-                )
-            return True
-        return False
+        pass
 
     def _setup_pixelbased_source_numerics(self, kwargs_numerics, kwargs_pixelbased):
         """Check if model requirement are compatible with support pixel-based solver,
@@ -809,37 +777,7 @@ class ImageModel(object):
         :param kwargs_pixelbased: keyword argument with various settings related to the
             pixel-based solver (see SLITronomy documentation)
         """
-        # check that the required convolution type is compatible with pixel-based modelling (in current implementation)
-        psf_type = self.PSF.psf_type
-        supersampling_convolution = kwargs_numerics.get(
-            "supersampling_convolution", False
-        )
-        supersampling_factor = kwargs_numerics.get("supersampling_factor", 1)
-        compute_mode = kwargs_numerics.get("compute_mode", "regular")
-        if psf_type not in ["PIXEL", "NONE"]:
-            raise ValueError(
-                "Only convolution using a pixelated kernel is supported for pixel-based modelling"
-            )
-        if compute_mode != "regular":
-            raise ValueError(
-                "Only regular coordinate grid is supported for pixel-based modelling"
-            )
-        if supersampling_convolution is True and supersampling_factor > 1:
-            raise ValueError(
-                "Only non-supersampled convolution is supported for pixel-based modelling"
-            )
-
-        # set up the source numerics with a (possibily) different supersampling resolution
-        supersampling_factor_source = kwargs_pixelbased.pop(
-            "supersampling_factor_source", 1
-        )
-        kwargs_numerics_source = kwargs_numerics.copy()
-        kwargs_numerics_source["supersampling_factor"] = supersampling_factor_source
-        kwargs_numerics_source["compute_mode"] = "regular"
-        source_numerics_class = NumericsSubFrame(
-            pixel_grid=self.Data, psf=self.PSF, **kwargs_numerics_source
-        )
-        return source_numerics_class
+        pass
 
     def _point_source_primary_beam_amp_normalization(self, ra_pos, dec_pos):
         """Interpolate primary beam response values at the point source positions, (only

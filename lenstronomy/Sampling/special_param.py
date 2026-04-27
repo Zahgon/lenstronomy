@@ -400,9 +400,7 @@ class SpecialParam(object):
          For example, if num_mass_scaling = 2, {"scale_factor": [1, 2]} scale_factor needs to be an array of length two
         :return: argument list of the sampled parameters extracted from kwargs_special
         """
-        return ModelParamGroup.compose_set_params(
-            self._param_groups, kwargs_special, kwargs_fixed=self.kwargs_fixed
-        )
+        pass
 
     def num_param(self):
         """
@@ -415,18 +413,4 @@ class SpecialParam(object):
 
     @property
     def _param_groups(self):
-        return [
-            self._D_dt_sampling,
-            self._D_d_sampling,
-            self._b_ani_sampling,
-            self._incli_sampling,
-            self._mass_scaling,
-            self._general_scaling,
-            self._point_source_offset,
-            self._source_size,
-            self._tau0,
-            self._z_sampling,
-            self._source_grid_offset,
-            self._distance_ratio_sampling,
-            self._cosmology_param_sampling,
-        ]
+        pass

@@ -23,9 +23,7 @@ def _initializer_wrapper(actual_initializer, *rest):
     It's up to our parent to kill us in the typical condition of this arising from ``^C`` on a
     terminal. If someone is manually killing us with that signal, well... nothing will happen.
     """
-    signal.signal(signal.SIGINT, signal.SIG_IGN)
-    if actual_initializer is not None:
-        actual_initializer(*rest)
+    pass
 
 
 class CallbackWrapper(object):
@@ -78,7 +76,7 @@ class MultiPool(Pool):
         return self.rank == 0
 
     def is_worker(self):
-        return self.rank != 0
+        pass
 
     @staticmethod
     def enabled():
@@ -105,26 +103,4 @@ class MultiPool(Pool):
 
         :return: A list of results from the output of each ``worker()`` call.
         """
-
-        if callback is None:
-            callbackwrapper = None
-        else:
-            callbackwrapper = CallbackWrapper(callback)
-
-        # The key magic is that we must call r.get() with a timeout, because
-        # a Condition.wait() without a timeout swallows KeyboardInterrupts.
-        r = self.map_async(
-            func, iterable, chunksize=chunksize, callback=callbackwrapper
-        )
-
-        while True:
-            try:
-                return r.get(self.wait_timeout)
-
-            except multiprocess.TimeoutError:
-                pass
-
-            except KeyboardInterrupt:
-                self.terminate()
-                self.join()
-                raise
+        pass

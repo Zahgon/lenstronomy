@@ -29,21 +29,7 @@ class ProfileIntegrals(object):
             computing the 3d density convention and the return is the convergence
         :return: 3d mass enclosed of r
         """
-        kwargs = copy.deepcopy(kwargs_profile)
-        kwargs.pop("center_x", None)
-        kwargs.pop("center_y", None)
-        # integral of self._profile.density(x)* 4*np.pi * x^2 *dx, 0,r
-        if lens_param is True:
-            out = integrate.quad(
-                lambda x: self._profile.density_lens(x, **kwargs) * 4 * np.pi * x**2,
-                0,
-                r,
-            )
-        else:
-            out = integrate.quad(
-                lambda x: self._profile.density(x, **kwargs) * 4 * np.pi * x**2, 0, r
-            )
-        return out[0]
+        pass
 
     def density_2d(self, r, kwargs_profile, lens_param=False, r_max=100):
         """Computes the projected density along the line-of-sight.
@@ -83,13 +69,4 @@ class ProfileIntegrals(object):
             computing the 3d density convention and the return is the convergence
         :return: projected mass enclosed radius r
         """
-        kwargs = copy.deepcopy(kwargs_profile)
-        kwargs.pop("center_x", None)
-        kwargs.pop("center_y", None)
-        # integral of self.density_2d(x)* 2*np.pi * x *dx, 0, r
-        out = integrate.quad(
-            lambda x: self.density_2d(x, kwargs, lens_param=lens_param) * 2 * np.pi * x,
-            0,
-            r,
-        )
-        return out[0]
+        pass

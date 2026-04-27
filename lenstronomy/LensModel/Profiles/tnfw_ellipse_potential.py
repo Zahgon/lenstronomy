@@ -150,7 +150,7 @@ class TNFWELLIPSEPotential(LensProfileBase):
         :param e2: eccentricity component in y-direction
         :return:
         """
-        return self.tnfw.mass_3d_lens(r, Rs, alpha_Rs, r_trunc)
+        pass
 
     def density_lens(self, r, Rs, alpha_Rs, r_trunc, e1=1, e2=0):
         """Computes the density at 3d radius r given lens model parameterization. The

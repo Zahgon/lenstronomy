@@ -197,9 +197,7 @@ class NFW(LensProfileBase):
         :param rho0: density normalization (characteristic density)
         :return: M(<r)
         """
-        Rs = float(Rs)
-        m_3d = 4.0 * np.pi * rho0 * Rs**3 * (np.log((Rs + r) / Rs) - r / (Rs + r))
-        return m_3d
+        pass
 
     def mass_3d_lens(self, r, Rs, alpha_Rs):
         """Mass enclosed a 3d sphere or radius r. This function takes as input the
@@ -210,9 +208,7 @@ class NFW(LensProfileBase):
         :param alpha_Rs: deflection (angular units) at projected Rs
         :return: M(<r)
         """
-        rho0 = self.alpha2rho0(alpha_Rs, Rs)
-        m_3d = self.mass_3d(r, Rs, rho0)
-        return m_3d
+        pass
 
     def mass_2d(self, R, Rs, rho0):
         """Mass enclosed a 2d cylinder or projected radius R.
@@ -508,6 +504,4 @@ class NFW(LensProfileBase):
         :param Rs: scale radius
         :return: deflection angle at RS
         """
-
-        alpha_Rs = rho0 * (4 * Rs**2 * (1 + np.log(1.0 / 2.0)))
-        return alpha_Rs
+        pass

@@ -75,7 +75,7 @@ class CNFW(LensProfileBase):
         """
 
         def _integrand(x):
-            return self.alpha_r(x, Rs, rho0, r_core)
+            pass
 
         f_ = quad(_integrand, 0, r)[0]
         return f_
@@ -163,16 +163,7 @@ class CNFW(LensProfileBase):
         :param r_core:
         :return:
         """
-        b = r_core * Rs**-1
-        x = R * Rs**-1
-
-        M_0 = 4 * np.pi * Rs**3 * rho0
-
-        return M_0 * (
-            x * (1 + x) ** -1 * (-1 + b) ** -1
-            + (-1 + b) ** -2
-            * ((2 * b - 1) * np.log(1 / (1 + x)) + b**2 * np.log(x / b + 1))
-        )
+        pass
 
     def mass_3d_lens(self, R, Rs, alpha_Rs, r_core):
         """Mass enclosed a 3d sphere or radius r given a lens parameterization with
@@ -180,8 +171,7 @@ class CNFW(LensProfileBase):
 
         :return:
         """
-        rho0 = self._alpha2rho0(alpha_Rs=alpha_Rs, Rs=Rs, r_core=r_core)
-        return self.mass_3d(R, Rs, rho0, r_core)
+        pass
 
     def alpha_r(self, R, Rs, rho0, r_core):
         """Deflection angel of NFW profile along the radial direction.
@@ -247,10 +237,7 @@ class CNFW(LensProfileBase):
         return rho0
 
     def _rho2alpha(self, rho0, Rs, r_core):
-        b = r_core * Rs**-1
-        gx = self._G(1.0, b)
-        alpha = 4 * Rs**2 * gx * rho0
-        return alpha
+        pass
 
     def _nfw_func(self, x):
         """Classic NFW function in terms of arctanh and arctan :param x: r/Rs

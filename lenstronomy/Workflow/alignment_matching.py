@@ -62,33 +62,7 @@ class AlignmentFitting(object):
         :param print_key:
         :return:
         """
-        init_pos = self.chain.get_args(self.chain.kwargs_data_init)
-        lower_limit, upper_limit = self.chain.lower_upper_limit(delta_shift, delta_rot)
-        pool = choose_pool(mpi=mpi, processes=threadCount)
-
-        pso = ParticleSwarmOptimizer(
-            self.chain, lower_limit, upper_limit, n_particles, pool=pool
-        )
-        if init_pos is not None:
-            pso.set_global_best(
-                init_pos, [0] * len(init_pos), self.chain.likelihood(init_pos)
-            )
-
-        if verbose and pool.is_master():
-            print("Computing the %s ..." % print_key)
-
-        time_start = time.time()
-
-        result, [chi2_list, pos_list, vel_list] = pso.optimize(
-            n_iterations, verbose=verbose
-        )
-
-        kwargs_data = self.chain.update_data(result)
-        if verbose and pool.is_master():
-            time_end = time.time()
-            print("Shifts found: ", result)
-            print(time_end - time_start, "time used for ", print_key)
-        return kwargs_data, [chi2_list, pos_list, vel_list]
+        pass
 
 
 class AlignmentLikelihood(object):
@@ -178,13 +152,7 @@ class AlignmentLikelihood(object):
         :param kwargs_data: keyword arguments for ImageData()
         :return: arguments being sampled
         """
-        args = []
-        if self._align_offset:
-            args.append(kwargs_data.get("ra_shift", 0))
-            args.append(kwargs_data.get("dec_shift", 0))
-        if self._align_rotation:
-            args.append(kwargs_data.get("phi_rot", 0))
-        return args
+        pass
 
     @property
     def num_param(self):
@@ -202,13 +170,4 @@ class AlignmentLikelihood(object):
         :param delta_rot: rotation angle tolerance [in radian]
         :return: lower_limit, upper_limit
         """
-        lower_limit, upper_limit = [], []
-        if self._align_offset:
-            lower_limit.append(-delta_shift)
-            lower_limit.append(-delta_shift)
-            upper_limit.append(delta_shift)
-            upper_limit.append(delta_shift)
-        if self._align_rotation:
-            lower_limit.append(-delta_rot)
-            upper_limit.append(delta_rot)
-        return lower_limit, upper_limit
+        pass

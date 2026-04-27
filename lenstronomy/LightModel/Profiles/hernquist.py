@@ -47,8 +47,7 @@ class Hernquist(object):
         :param Rs: scale radius: half-light radius = Rs / 0.551
         :return:
         """
-        rho0 = self.lens.sigma2rho(amp, Rs)
-        return self.lens.density(r, rho0, Rs)
+        pass
 
     @staticmethod
     def total_flux(amp, Rs, center_x=0, center_y=0):
@@ -58,9 +57,7 @@ class Hernquist(object):
         :param Rs: scale radius: half-light radius = Rs / 0.551
         :return: total integrated flux of profile
         """
-        rhos = amp / Rs
-        m_tot = 2 * np.pi * rhos * Rs**3
-        return m_tot
+        pass
 
 
 class HernquistEllipse(object):
@@ -119,8 +116,7 @@ class HernquistEllipse(object):
         :param e2: eccentricity component
         :return: flux density in 3d
         """
-        rho0 = self.lens.sigma2rho(amp, Rs)
-        return self.lens.density(r, rho0, Rs)
+        pass
 
     def total_flux(self, amp, Rs, **kwargs):
         """
@@ -129,4 +125,4 @@ class HernquistEllipse(object):
         :param Rs: scale radius: half-light radius = Rs / 0.551
         :return: total integrated flux
         """
-        return self.spherical.total_flux(amp=amp, Rs=Rs)
+        pass

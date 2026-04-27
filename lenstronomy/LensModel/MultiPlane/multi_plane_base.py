@@ -126,34 +126,34 @@ class MultiPlaneBase(ProfileListBase):
     def z_source_convention(self):
         """Redshift of the source to define the reduced deflection angles of the lens
         models."""
-        return self._z_source_convention
+        pass
 
     @property
     def sorted_redshift_index(self):
         """List of lens indices in the sorted redshift order."""
-        return self._sorted_redshift_index
+        pass
 
     @property
     def T_z_list(self):
         """List of transverse angular diameter distances between the observer and the
         lens planes."""
-        return self._T_z_list
+        pass
 
     @T_z_list.setter
     def T_z_list(self, T_z_list):
         """List of transverse angular diameter distances between the observer and the
         lens planes."""
-        self._T_z_list = T_z_list
+        pass
 
     @property
     def T_ij_list(self):
         """List of transverse angular diameter distances between the lens planes."""
-        return self._T_ij_list
+        pass
 
     @T_ij_list.setter
     def T_ij_list(self, T_ij_list):
         """List of transverse angular diameter distances between the lens planes."""
-        self._T_ij_list = T_ij_list
+        pass
 
     def ray_shooting_partial_comoving(
         self,
@@ -402,12 +402,7 @@ class MultiPlaneBase(ProfileListBase):
         :param redshift_list: list of redshifts
         :return: indexes in ascending order to be evaluated (from z=0 to z=z_source)
         """
-        redshift_list = np.array(redshift_list)
-        # sort_index = np.argsort(redshift_list[redshift_list < z_source])
-        sort_index = np.argsort(redshift_list)
-        # if len(sort_index) < 1:
-        #    Warning("There is no lens object between observer at z=0 and source at z=%s" % z_source)
-        return sort_index
+        pass
 
     def _reduced2physical_deflection(self, alpha_reduced, index_lens):
         """alpha_reduced = D_ds/Ds alpha_physical.

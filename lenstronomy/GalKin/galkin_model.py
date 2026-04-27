@@ -91,16 +91,4 @@ class GalkinModel(object):
         :param kwargs_anisotropy: keyword arguments for stellar anisotropy distribution
         :return: equation (10) >= 0 for physical interpretation
         """
-        dr = 0.01  # finite differential in radial direction
-        r_dr = r + dr
-
-        sigmar2 = self.numerics.sigma_r2(
-            r, kwargs_mass, kwargs_light, kwargs_anisotropy
-        )
-        sigmar2_dr = self.numerics.sigma_r2(
-            r_dr, kwargs_mass, kwargs_light, kwargs_anisotropy
-        )
-        grav_pot = self.numerics.grav_potential(r, kwargs_mass)
-        grav_pot_dr = self.numerics.grav_potential(r_dr, kwargs_mass)
-        self.numerics.delete_cache()
-        return r * (sigmar2_dr - sigmar2 - grav_pot + grav_pot_dr) / dr
+        pass

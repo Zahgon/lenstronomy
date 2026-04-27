@@ -46,29 +46,7 @@ class LensProfileAnalysis(object):
         :type verbose: bool
         :return: estimate of the Einstein radius
         """
-        center_x, center_y = analysis_util.profile_center(
-            kwargs_lens, center_x, center_y
-        )
-
-        x_grid, y_grid = util.make_grid(numPix=grid_num, deltapix=grid_spacing)
-        x_grid += center_x
-        y_grid += center_y
-        kappa = self._lens_model.kappa(x_grid, y_grid, kwargs_lens, k=model_bool_list)
-        if self._lens_model.lens_model_list[0] in ["INTERPOL", "INTERPOL_SCALED"]:
-            center_x = x_grid[kappa == np.max(kappa)][0]
-            center_y = y_grid[kappa == np.max(kappa)][0]
-
-        return einstein_radius_from_grid(
-            kappa,
-            x_grid,
-            y_grid,
-            grid_spacing,
-            grid_num,
-            center_x=center_x,
-            center_y=center_y,
-            get_precision=get_precision,
-            verbose=verbose,
-        )
+        pass
 
     def effective_einstein_radius(
         self, kwargs_lens, r_min=1e-3, r_max=1e1, num_points=30, spherical_model=False
@@ -163,16 +141,7 @@ class LensProfileAnalysis(object):
             to the estimate
         :return: alpha_x, alpha_y, kappa, shear1, shear2
         """
-        f_x, f_y = self._lens_model.alpha(
-            ra_pos, dec_pos, kwargs_lens, k=model_list_bool
-        )
-        f_xx, f_xy, f_yx, f_yy = self._lens_model.hessian(
-            ra_pos, dec_pos, kwargs_lens, k=model_list_bool
-        )
-        kappa = (f_xx + f_yy) / 2.0
-        shear1 = 1.0 / 2 * (f_xx - f_yy)
-        shear2 = f_xy
-        return f_x, f_y, kappa, shear1, shear2
+        pass
 
     def profile_slope(
         self,
@@ -199,36 +168,7 @@ class LensProfileAnalysis(object):
         :type alpha_differentials: bool
         :return: logarithmic power-law slope
         """
-        center_x, center_y = analysis_util.profile_center(
-            kwargs_lens, center_x, center_y
-        )
-        x, y = util.points_on_circle(radius, num_points)
-        dr = 0.01
-        x_dr, y_dr = util.points_on_circle(radius + dr, num_points)
-
-        if alpha_differentials:
-            alpha_E_x_i, alpha_E_y_i = self._lens_model.alpha(
-                center_x + x, center_y + y, kwargs_lens, k=model_list_bool
-            )
-            alpha_E_r = np.sqrt(alpha_E_x_i**2 + alpha_E_y_i**2)
-            alpha_E_dr_x_i, alpha_E_dr_y_i = self._lens_model.alpha(
-                center_x + x_dr, center_y + y_dr, kwargs_lens, k=model_list_bool
-            )
-            alpha_E_dr = np.sqrt(alpha_E_dr_x_i**2 + alpha_E_dr_y_i**2)
-            slope = np.mean(
-                np.log(alpha_E_dr / alpha_E_r) / np.log((radius + dr) / radius)
-            )
-            gamma = -slope + 2
-        else:
-            kappa = self._lens_model.kappa(
-                center_x + x, center_y + y, kwargs_lens, k=model_list_bool
-            )
-            kappa_dr = self._lens_model.kappa(
-                center_x + x_dr, center_y + y_dr, kwargs_lens, k=model_list_bool
-            )
-            slope = np.mean(np.log(kappa_dr / kappa) / np.log((radius + dr) / radius))
-            gamma = -slope + 1
-        return gamma
+        pass
 
     def mst_invariant_differential(
         self,
@@ -257,28 +197,7 @@ class LensProfileAnalysis(object):
         :param num_points: number of estimates around the radius
         :return: xi
         """
-        center_x, center_y = analysis_util.profile_center(
-            kwargs_lens, center_x, center_y
-        )
-        x, y = util.points_on_circle(radius, num_points)
-        ext = LensModelExtensions(lensModel=self._lens_model)
-        (
-            lambda_rad,
-            lambda_tan,
-            orientation_angle,
-            dlambda_tan_dtan,
-            dlambda_tan_drad,
-            dlambda_rad_drad,
-            dlambda_rad_dtan,
-            dphi_tan_dtan,
-            dphi_tan_drad,
-            dphi_rad_drad,
-            dphi_rad_dtan,
-        ) = ext.radial_tangential_differentials(
-            x, y, kwargs_lens, center_x=center_x, center_y=center_y
-        )
-        xi = np.mean(dlambda_rad_drad / lambda_rad)
-        return xi
+        pass
 
     def radial_lens_profile(
         self,
@@ -328,20 +247,7 @@ class LensProfileAnalysis(object):
         :param n_comp:
         :return:
         """
-        center_x, center_y = analysis_util.profile_center(
-            kwargs_lens, center_x, center_y
-        )
-        theta_E = self.effective_einstein_radius_grid(kwargs_lens)
-        r_array = np.logspace(-4, 2, 200) * theta_E
-        kappa_s = self.radial_lens_profile(
-            r_array,
-            kwargs_lens,
-            center_x=center_x,
-            center_y=center_y,
-            model_bool_list=model_bool_list,
-        )
-        amplitudes, sigmas, norm = mge.mge_1d(r_array, kappa_s, N=n_comp)
-        return amplitudes, sigmas, center_x, center_y
+        pass
 
     def mass_fraction_within_radius(
         self, kwargs_lens, center_x, center_y, theta_E, numPix=100
@@ -355,16 +261,7 @@ class LensProfileAnalysis(object):
         :param theta_E: radius of aperture
         :return: list of average convergences for all the model components
         """
-        x_grid, y_grid = util.make_grid(numPix=numPix, deltapix=2.0 * theta_E / numPix)
-        x_grid += center_x
-        y_grid += center_y
-        mask = mask_util.mask_azimuthal(x_grid, y_grid, center_x, center_y, theta_E)
-        kappa_list = []
-        for i in range(len(kwargs_lens)):
-            kappa = self._lens_model.kappa(x_grid, y_grid, kwargs_lens, k=i)
-            kappa_mean = np.sum(kappa * mask) / np.sum(mask)
-            kappa_list.append(kappa_mean)
-        return kappa_list
+        pass
 
     def convergence_peak(
         self,
@@ -382,15 +279,7 @@ class LensProfileAnalysis(object):
         :param model_bool_list: bool list (optional) to include certain models or not
         :return: center_x, center_y
         """
-        x_grid, y_grid = util.make_grid(numPix=grid_num, deltapix=grid_spacing)
-        x_grid += center_x_init
-        y_grid += center_y_init
-
-        kappa = self._lens_model.kappa(x_grid, y_grid, kwargs_lens, k=model_bool_list)
-
-        center_x = x_grid[kappa == np.max(kappa)]
-        center_y = y_grid[kappa == np.max(kappa)]
-        return center_x, center_y
+        pass
 
     def m_delta_crit(self, kwargs_lens, z_lens, z_source, cosmo, delta_crit=200):
         """Calculates the mass enclosed an average of delta_crit above the critical
@@ -404,58 +293,7 @@ class LensProfileAnalysis(object):
             universe
         :return: m(<delta_crit) [M_sol], r(delta_crit) [arcsec]
         """
-        from lenstronomy.Cosmo.lens_cosmo import LensCosmo
-
-        lens_cosmo = LensCosmo(cosmo=cosmo, z_lens=z_lens, z_source=z_source)
-        # calculate critical density
-        rho_crit = lens_cosmo.background.rho_crit_z(z=z_lens)  # value in M_sol/Mpc^3
-        # 3d deprojection
-        r = np.logspace(-3, 3, 500)
-        try:
-            m_3d_r = self._lens_model.lens_model.mass_3d(r, kwargs_lens)
-        except:
-            r_array = np.logspace(-3, 3, 200)
-            kappa_s = self.radial_lens_profile(r_array, kwargs_lens)
-            amplitudes, sigmas, norm = mge.mge_1d(r_array, kappa_s, N=20)
-            from lenstronomy.LensModel.Profiles.multi_gaussian import MultiGaussian
-
-            mult_gauss = MultiGaussian()
-            m_3d_r = mult_gauss.mass_3d_lens(R=r, amp=amplitudes, sigma=sigmas)
-
-        m_3d_kg = (
-            m_3d_r
-            * const.arcsec**2
-            * lens_cosmo.dd
-            * lens_cosmo.ds
-            / lens_cosmo.dds
-            * const.Mpc
-            * const.c**2
-            / (4 * np.pi * const.G)
-        )
-        # if you want to have physical units of kg, you need to multiply by this factor:
-        #    const.arcsec ** 2 * self._cosmo.dd * self._cosmo.ds / self._cosmo.dds *
-        #    const.Mpc * const.c ** 2 / (4 * np.pi * const.G)
-        mean_density_r = (
-            m_3d_kg
-            / const.M_sun
-            / (4 / 3 * np.pi * (r * const.arcsec * lens_cosmo.dd) ** 3)
-        )  # in M_sun / Mpc^3
-        delta_crit_r = mean_density_r / rho_crit
-        if delta_crit_r[0] < delta_crit:
-            Warning(
-                "Central density did not exceed %s times critical density." % delta_crit
-            )
-            return 0, 0
-        # invert mean density with radius
-        inv_interp = scipy.interpolate.interp1d(delta_crit_r, r)
-        try:
-            r_delta = inv_interp(delta_crit)
-            r_delta_mpc = r_delta * const.arcsec * lens_cosmo.dd
-            m_delta_crit = rho_crit * delta_crit * (4 / 3 * np.pi * r_delta_mpc**3)
-        except:
-            r_delta = np.nan
-            m_delta_crit = np.nan
-        return m_delta_crit, r_delta
+        pass
 
 
 def einstein_radius_from_grid(
@@ -486,36 +324,4 @@ def einstein_radius_from_grid(
     :type verbose: bool
     :return: einstein radius
     """
-
-    r_array = np.linspace(start=0, stop=grid_num * grid_spacing / 2.0, num=grid_num * 2)
-    inner_most_bin = True
-    for r in r_array:
-        mask = np.array(
-            1 - mask_util.mask_center_2d(center_x, center_y, r, x_grid, y_grid)
-        )
-        sum_mask = np.sum(mask)
-        if sum_mask > 0:
-            kappa_mean = np.sum(kappa * mask) / np.sum(mask)
-            if inner_most_bin:
-                if kappa_mean < 1:
-                    Warning(
-                        "Central convergence value is subcritical <1 and hence an Einstein radius is ill defined."
-                    )
-                    if get_precision:
-                        return np.nan, 0
-                    else:
-                        return np.nan
-                inner_most_bin = False
-            if kappa_mean < 1:
-                if get_precision:
-                    return r, r_array[1] - r_array[0]
-                else:
-                    return r
-    if verbose:
-        Warning(
-            "Einstein radius could not be computed (or does not exist) for lens model."
-        )
-    if get_precision:
-        return np.nan, 0
-    else:
-        return np.nan
+    pass

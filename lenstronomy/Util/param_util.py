@@ -42,9 +42,7 @@ def polar2cart(r, phi, center):
     :returns: array of same size with coords [x,y]
     :raises: AttributeError, KeyError
     """
-    x = r * np.cos(phi)
-    y = r * np.sin(phi)
-    return x - center[0], y - center[1]
+    pass
 
 
 @export
@@ -116,16 +114,7 @@ def transform_e1e2_product_average_old(x, y, e1, e2, center_x, center_y):
     :param center_y: center of distortion
     :return: distorted coordinates x', y'
     """
-    phi_g, q = ellipticity2phi_q(e1, e2)
-    x_shift = x - center_x
-    y_shift = y - center_y
-
-    cos_phi = np.cos(phi_g)
-    sin_phi = np.sin(phi_g)
-
-    xt1 = cos_phi * x_shift + sin_phi * y_shift
-    xt2 = -sin_phi * x_shift + cos_phi * y_shift
-    return xt1 * np.sqrt(q), xt2 / np.sqrt(q)
+    pass
 
 
 @export
@@ -163,19 +152,7 @@ def elliptical_distortion_product_average(x, y, e1, e2, center_x, center_y):
     :param center_y: center of distortion
     :return: distorted coordinates x', y'
     """
-    x_, y_ = transform_e1e2_product_average(x, y, e1, e2, center_x, center_y)
-    # rotate back (only used in the old version of transform_e1e2_product_average < lenstronomy 1.12.2)
-    # phi_g, q = ellipticity2phi_q(e1, e2)
-    # cos_phi = np.cos(-phi_g)
-    # sin_phi = np.sin(-phi_g)
-
-    # x__ = cos_phi * x_ + sin_phi * y_
-    # y__ = -sin_phi * x_ + cos_phi * y_
-    # shift
-    # x___ = x__ + center_x
-    # y___ = y__ + center_y
-    # return x___, y___
-    return x_ + center_x, y_ + center_y
+    pass
 
 
 @export

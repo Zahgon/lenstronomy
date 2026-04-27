@@ -32,7 +32,7 @@ class Coordinates(object):
 
         :return: transformation matrix from angular to pixel coordinates
         """
-        return self._Ma2pix
+        pass
 
     @property
     def transform_pix2angle(self):
@@ -40,7 +40,7 @@ class Coordinates(object):
 
         :return: transformation matrix from pixel to angular coordinates
         """
-        return self._Mpix2a
+        pass
 
     @property
     def xy_at_radec_0(self):
@@ -48,7 +48,7 @@ class Coordinates(object):
 
         :return: pixel coordinate at angular (0,0) point
         """
-        return self._x_at_radec_0, self._y_at_radec_0
+        pass
 
     @property
     def radec_at_xy_0(self):
@@ -56,7 +56,7 @@ class Coordinates(object):
 
         :return: RA, DEC coordinate at (0,0) pixel coordinate
         """
-        return self._ra_at_xy_0, self._dec_at_xy_0
+        pass
 
     def map_coord2pix(self, ra, dec):
         """Maps the (ra,dec) coordinates of the system into the pixel coordinate of the
@@ -80,9 +80,7 @@ class Coordinates(object):
             pixel
         :return: relative (RA, DEC) coordinates of the system
         """
-        return util.map_coord2pix(
-            x, y, self._ra_at_xy_0, self._dec_at_xy_0, self._Mpix2a
-        )
+        pass
 
     @property
     def pixel_area(self):
@@ -90,7 +88,7 @@ class Coordinates(object):
 
         :return: area [arcsec^2]
         """
-        return np.abs(linalg.det(self._Mpix2a))
+        pass
 
     @property
     def pixel_width(self):
@@ -98,7 +96,7 @@ class Coordinates(object):
 
         :return: sqrt(pixel_area)
         """
-        return np.sqrt(self.pixel_area)
+        pass
 
     def coordinate_grid(self, nx, ny):
         """
@@ -107,12 +105,7 @@ class Coordinates(object):
         :param ny: number of pixels in y-direction
         :return: 2d arrays with coordinates in RA/DEC with ra_coord[y-axis, x-axis]
         """
-        ra_coords, dec_coords = util.grid_from_coordinate_transform(
-            nx, ny, self._Mpix2a, self._ra_at_xy_0, self._dec_at_xy_0
-        )
-        ra_coords = util.array2image(ra_coords, nx, ny)  # new
-        dec_coords = util.array2image(dec_coords, nx, ny)  # new
-        return ra_coords, dec_coords
+        pass
 
     def shift_coordinate_system(self, x_shift, y_shift, pixel_unit=False):
         """Shifts the coordinate system.
@@ -122,7 +115,7 @@ class Coordinates(object):
         :param pixel_unit: bool, if True, units of pixels in input, otherwise RA/DEC
         :return: updated data class with change in coordinate system
         """
-        self._shift_coordinates(x_shift, y_shift, pixel_unit)
+        pass
 
     def _shift_coordinates(self, x_shift, y_shift, pixel_unit=False):
         """Shifts the coordinate system.
@@ -132,18 +125,7 @@ class Coordinates(object):
         :param pixel_unit: bool, if True, units of pixels in input, otherwise RA/DEC
         :return: updated data class with change in coordinate system
         """
-        if pixel_unit is True:
-            ra_shift, dec_shift = self.map_pix2coord(x_shift, y_shift)
-            ra_shift -= self._ra_at_xy_0
-            dec_shift -= self._dec_at_xy_0
-            print(ra_shift, dec_shift, "test")
-        else:
-            ra_shift, dec_shift = x_shift, y_shift
-        self._ra_at_xy_0 += ra_shift
-        self._dec_at_xy_0 += dec_shift
-        self._x_at_radec_0, self._y_at_radec_0 = util.map_coord2pix(
-            -self._ra_at_xy_0, -self._dec_at_xy_0, 0, 0, self._Ma2pix
-        )
+        pass
 
 
 @export
@@ -157,7 +139,4 @@ class Coordinates1D(Coordinates):
         :param ny: number of pixels in y-direction
         :return: 2d arrays with coordinates in RA/DEC with ra_coord[y-axis, x-axis]
         """
-        ra_coords, dec_coords = util.grid_from_coordinate_transform(
-            nx, ny, self._Mpix2a, self._ra_at_xy_0, self._dec_at_xy_0
-        )
-        return ra_coords, dec_coords
+        pass

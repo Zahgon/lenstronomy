@@ -122,7 +122,7 @@ class GNFW(LensProfileBase):
         """
 
         def _integrand(x):
-            return self._alpha(x, Rs, kappa_s, gamma_in)
+            pass
 
         return quad(_integrand, a=0, b=r)[0]
 
@@ -273,13 +273,7 @@ class GNFW(LensProfileBase):
         :return: mass enclosed a 3d sphere or radius r
         :rtype: float
         """
-        M_0 = 4 * np.pi * rho0 * Rs**3 / (3 - gamma_in)
-        x = R / Rs
-        return (
-            M_0
-            * x ** (3 - gamma_in)
-            * hyp2f1(3 - gamma_in, 3 - gamma_in, 4 - gamma_in, -x)
-        )
+        pass
 
     def mass_3d_lens(self, R, Rs, alpha_Rs, gamma_in):
         """Mass enclosed a 3d sphere or radius r given a lens parameterization with
@@ -296,8 +290,7 @@ class GNFW(LensProfileBase):
         :return: mass enclosed a 3d sphere or radius r
         :rtype: float
         """
-        rho0 = self.alpha2rho0(alpha_Rs, Rs, gamma_in)
-        return self.mass_3d(R, Rs, rho0, gamma_in)
+        pass
 
     def _trapezoidal_integrate(self, func, x, gamma_in):
         """Integrate a function using the trapezoid rule.
@@ -313,26 +306,7 @@ class GNFW(LensProfileBase):
         :return: integral
         :rtype: float
         """
-        steps = self._integration_steps
-        y = np.linspace(1e-10, 1 - 1e-10, steps)
-        dy = y[1] - y[0]
-
-        weights = np.ones(steps)
-        weights[0] = 0.5
-        weights[-1] = 0.5
-
-        if isinstance(x, int) or isinstance(x, float):
-            integral = np.sum(func(y, x, gamma_in) * dy * weights)
-        else:
-            x_flat = x.flatten()
-            ys = np.repeat(y[:, np.newaxis], len([x_flat]), axis=1)
-
-            integral = np.sum(
-                func(ys, x_flat, gamma_in) * dy * weights[:, np.newaxis], axis=0
-            )
-            integral = integral.reshape(x.shape)
-
-        return integral
+        pass
 
     def _quad_integrate(self, func, x, gamma_in):
         """Integrate a function using the trapezoid rule.
@@ -348,15 +322,7 @@ class GNFW(LensProfileBase):
         :return: integral
         :rtype: float
         """
-        if isinstance(x, int) or isinstance(x, float):
-            integral = quad(func, a=0, b=1, args=(x, gamma_in))[0]
-        else:
-            integral = np.zeros_like(x)
-
-            for i in range(len(x)):
-                integral[i] = quad(func, a=0, b=1, args=(x[i], gamma_in))[0]
-
-        return integral
+        pass
 
     def _alpha_integrand(self, y, x, gamma_in):
         """Integrand of the deflection angel integral.
@@ -369,7 +335,7 @@ class GNFW(LensProfileBase):
         :type gamma_in: float
         :return: integrand of the deflection angel integral
         """
-        return (y + x) ** (gamma_in - 3) * (1 - np.sqrt(1 - y**2)) / y
+        pass
 
     def _kappa_integrand(self, y, x, gamma_in):
         """Integrand of the deflection angel integral in eq. (57) of Keeton 2001.
@@ -382,7 +348,7 @@ class GNFW(LensProfileBase):
         :type gamma_in: float
         :return: integrand of the deflection angel integral
         """
-        return (y + x) ** (gamma_in - 4) * (1 - np.sqrt(1 - y**2))
+        pass
 
     def alpha(self, R, Rs, alpha_Rs, gamma_in):
         """Deflection angel of gNFW profile along the radial direction.
@@ -491,7 +457,7 @@ class GNFW(LensProfileBase):
         :return: rho0
         :rtype: float
         """
-        return self._alpha(R=Rs, Rs=Rs, kappa_s=kappa_s, gamma_in=gamma_in)
+        pass
 
     def alpha_Rs_to_kappa_s(self, Rs, alpha_Rs, gamma_in):
         """Convert the deflection at Rs to the convergence at Rs.
@@ -522,8 +488,7 @@ class GNFW(LensProfileBase):
         :return: alpha_Rs
         :rtype: float
         """
-        kappa_s = self.rho0_to_kappa_s(rho0, Rs)
-        return self.kappa_s_to_alpha_Rs(kappa_s, Rs, gamma_in)
+        pass
 
     def alpha2rho0(self, alpha_Rs, Rs, gamma_in):
         """Convenience function to compute rho0 from alpha_Rs.

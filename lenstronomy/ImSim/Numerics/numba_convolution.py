@@ -124,27 +124,7 @@ class NumbaConvolution(object):
         frame_indexes: (int) 1d index corresponding to the pixel receiving the kernel value
         frame_counter: number of pixels with non-zero addition due to kernel convolution
         """
-        kernel_shape = kernel.shape
-        i0, j0 = image_index
-        kx, ky = kernel_shape[0], kernel_shape[1]
-        mask_shape = index_array.shape
-        nx, ny = mask_shape[0], mask_shape[1]
-        kx2 = int((kx - 1) / 2)
-        ky2 = int((ky - 1) / 2)
-        frame_counter = 0
-        frame_kernels = np.zeros(kx * ky)
-        frame_indexes = np.zeros(kx * ky)
-
-        for i in range(kx):
-            for j in range(ky):
-                x = i0 + i - kx2
-                y = j0 + j - ky2
-                if 0 <= x < nx and 0 <= y < ny:
-                    if mask[x, y]:
-                        frame_indexes[frame_counter] = index_array[x, y]
-                        frame_kernels[frame_counter] = kernel[i, j]
-                        frame_counter += 1
-        return frame_kernels, frame_indexes, frame_counter
+        pass
 
     @staticmethod
     @numba_util.jit()
@@ -273,18 +253,4 @@ class SubgridNumbaConvolution(object):
         :param j: index of super-sampled position in second axis
         :return: effective kernel rebinned to regular grid resulting from the subpersampled position (i,j)
         """
-        n = len(kernel_super)
-        kernel_size = int(round(n / float(self._supersampling_factor) + 1.5))
-        if kernel_size % 2 == 0:
-            kernel_size += 1
-        n_match = kernel_size * self._supersampling_factor
-        kernel_super_match = np.zeros((n_match, n_match))
-        delta = int((n_match - n - self._supersampling_factor) / 2) + 1
-        i0 = delta  # index where to start kernel for i=0
-        j0 = delta  # index where to start kernel for j=0  (should be symmetric)
-        kernel_super_match[i0 + i : i0 + i + n, j0 + j : j0 + j + n] = kernel_super
-        # kernel_super_match = image_util.cut_edges(kernel_super_match, numPix=n)
-        kernel = image_util.re_size(
-            kernel_super_match, factor=self._supersampling_factor
-        )
-        return kernel
+        pass

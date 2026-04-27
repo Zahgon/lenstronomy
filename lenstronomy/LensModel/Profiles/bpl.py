@@ -372,9 +372,7 @@ class BPL(LensProfileBase):
         :param r_c: break radius \\(r_c\\)
         :return: central density \\(\\rho_c\\) (in internal lensing units)
         """
-
-        B_a = self.Beta_func(a)
-        return (3.0 - a) * b ** (a - 1.0) / (2.0 * B_a * r_c**a)
+        pass
 
     def mass_3d_lens(self, r, b, a, a_c, r_c, e1=None, e2=None):
         """3D enclosed mass \\(M(<r)\\) for the BPL density profile.
@@ -388,35 +386,7 @@ class BPL(LensProfileBase):
         :param e2: eccentricity component (not used)
         :return: enclosed 3D mass \\(M(<r)\\)
         """
-
-        r = np.asarray(r, dtype=float)
-
-        rho_c = self.rho_c_from_b(b, a, r_c)
-        M = np.zeros_like(r, dtype=float)
-
-        if np.isclose(3.0 - a_c, 0.0):
-            raise ValueError("a_c = 3 causes divergent inner mass.")
-        if np.isclose(3.0 - a, 0.0):
-            raise ValueError("a = 3 causes divergent outer mass.")
-
-        inner = r <= r_c
-        outer = ~inner
-
-        if np.any(inner):
-            r_in = r[inner]
-            M[inner] = (
-                4.0 * np.pi * rho_c * r_c**a_c * r_in ** (3.0 - a_c) / (3.0 - a_c)
-            )
-
-        if np.any(outer):
-            r_out = r[outer]
-            # Du+2020 Eq. (3)
-            m0 = -4.0 * np.pi * rho_c * (a - a_c) * r_c**3 / ((3.0 - a) * (3.0 - a_c))
-            M[outer] = (
-                4.0 * np.pi * rho_c * r_c**a * r_out ** (3.0 - a) / (3.0 - a) + m0
-            )
-
-        return M
+        pass
 
 
 class BPLMajorAxis(LensProfileBase):
@@ -1268,42 +1238,7 @@ class BPLMajorAxis(LensProfileBase):
         :param r_c: break radius \\(r_c\\)
         :return: mean convergence \\(\\bar\\kappa(R)\\)
         """
-
-        R = float(R)
-        temp1 = (b / R) ** (alpha - 1)
-        if R < r_c:
-            z = np.sqrt(max(1.0 - (R / r_c) ** 2, 0.0))
-            temp3 = (
-                2.0
-                / 3.0
-                * (3 - alpha)
-                / self.Beta_func(alpha)
-                * (b / r_c) ** (alpha - 1)
-                * (r_c / R) ** 2
-                * z**3
-                * (hyp2f1(alpha / 2, 1, 2.5, z**2) - hyp2f1(alpha_c / 2, 1, 2.5, z**2))
-            )
-            temp4 = (
-                -2.0
-                / 3.0
-                * (3 - alpha)
-                / self.Beta_func(alpha)
-                * (b / r_c) ** (alpha - 1)
-                * (r_c / R) ** 2
-                * (hyp2f1(alpha / 2, 1, 2.5, 1.0) - hyp2f1(alpha_c / 2, 1, 2.5, 1.0))
-            )
-            return temp1 + temp3 + temp4
-
-        temp4 = (
-            -2.0
-            / 3.0
-            * (3 - alpha)
-            / self.Beta_func(alpha)
-            * (b / r_c) ** (alpha - 1)
-            * (r_c / R) ** 2
-            * (hyp2f1(alpha / 2, 1, 2.5, 1.0) - hyp2f1(alpha_c / 2, 1, 2.5, 1.0))
-        )
-        return temp1 + temp4
+        pass
 
     def phi_r(self, xi, alpha, alpha_c, b, r_c):
         """Radial integrand kappa_mean(xi) * xi used in the potential quadrature.
@@ -1315,8 +1250,7 @@ class BPLMajorAxis(LensProfileBase):
         :param r_c: break radius \\(r_c\\)
         :return: kappa_mean(xi) * xi
         """
-
-        return self.kappa_mean(xi, alpha, alpha_c, b, r_c) * xi
+        pass
 
     def integrand_psi(self, u, x, y, alpha, alpha_c, b, r_c, q):
         """Integrand for the 1D potential quadrature.
@@ -1331,11 +1265,4 @@ class BPLMajorAxis(LensProfileBase):
         :param q: axis ratio (minor/major)
         :return: integrand value for the potential \\(\\psi\\)
         """
-
-        xi = np.sqrt(u * q * (x**2 + y**2 / (1 - (1 - q**2) * u)))
-        return (
-            0.5
-            * (xi / u)
-            * self.phi_r(xi, alpha, alpha_c, b, r_c)
-            / np.sqrt(1 - (1 - q**2) * u)
-        )
+        pass

@@ -153,30 +153,13 @@ class SersicEllipseKappa(LensProfileBase):
         return f_xx, f_xy, f_yx, f_yy
 
     def projected_mass(self, x, y, q, n_sersic, R_sersic, k_eff, u=1, power=1):
-        b_n = self._sersic.b_n(n_sersic)
-
-        elliptical_coord = self._elliptical_coord_u(x, y, u, q) ** power
-        elliptical_coord *= R_sersic**-power
-
-        exponent = -b_n * (elliptical_coord ** (1.0 / n_sersic) - 1)
-
-        return k_eff * np.exp(exponent)
+        pass
 
     def _integrand_J(self, u, x, y, n_sersic, q, R_sersic, k_eff, n_integral):
-        kappa = self.projected_mass(x, y, q, n_sersic, R_sersic, k_eff, u=u, power=1)
-
-        power = -(n_integral + 0.5)
-
-        return kappa * (1 - (1 - q**2) * u) ** power
+        pass
 
     def _integrand_I(self, u, x, y, q, n_sersic, R_sersic, keff, centerx, centery):
-        ellip_coord = self._elliptical_coord_u(x, y, u, q)
-
-        def_angle_circular = self._sersic.alpha_abs(
-            ellip_coord, 0, n_sersic, R_sersic, keff, centerx, centery
-        )
-
-        return ellip_coord * def_angle_circular * (1 - (1 - q**2) * u) ** -0.5 * u**-1
+        pass
 
     def _compute_derivative_atcoord(
         self, x, y, n_sersic, R_sersic, k_eff, phi_G, q, center_x=0, center_y=0
@@ -200,9 +183,7 @@ class SersicEllipseKappa(LensProfileBase):
 
     @staticmethod
     def _elliptical_coord_u(x, y, u, q):
-        fac = 1 - (1 - q**2) * u
-
-        return (u * (x**2 + y**2 * fac**-1)) ** 0.5
+        pass
 
     @staticmethod
     def _coord_rotate(x, y, phi_G, center_x, center_y):

@@ -41,11 +41,7 @@ class CosmoInterp(object):
         d : `~astropy.units.Quantity` ['length']
             Comoving distance in Mpc between each input redshift.
         """
-
-        return (
-            self._cosmo.hubble_distance
-            * self._integral_comoving_distance_z1z2_scalar(z1, z2)
-        )
+        pass
 
     @vectorize_redshift_method(nin=2)
     def _integral_comoving_distance_z1z2_scalar(self, z1, z2):
@@ -66,9 +62,4 @@ class CosmoInterp(object):
             Comoving distance in Mpc between each input redshift.
             Returns `float` if input scalar, `~numpy.ndarray` otherwise.
         """
-        return quad(
-            self._cosmo._inv_efunc_scalar,
-            z1,
-            z2,
-            args=self._cosmo._inv_efunc_scalar_args,
-        )[0]
+        pass

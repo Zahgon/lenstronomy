@@ -89,24 +89,11 @@ class Observation(object):
             number of pixels per axis (optional when psf_type='PIXEL' is chosen)
         :return: None, updated class instance
         """
-        if exposure_time is not None:
-            self._exposure_time = exposure_time
-        if sky_brightness is not None:
-            self._sky_brightness_ = sky_brightness
-        if seeing is not None:
-            self._seeing = seeing
-        if num_exposures is not None:
-            self._num_exposures = num_exposures
-        if psf_type is not None:
-            self._psf_type = psf_type
-        if kernel_point_source is not None:
-            self._kernel_point_source = kernel_point_source
+        pass
 
     @property
     def _sky_brightness(self):
-        if self._sky_brightness_ is None:
-            raise ValueError("sky_brightness is not set in the class instance!")
-        return self._sky_brightness_
+        pass
 
     @property
     def exposure_time(self):
@@ -114,7 +101,7 @@ class Observation(object):
 
         :return: summed exposure time
         """
-        return self._exposure_time * self._num_exposures
+        pass
 
     @property
     def kwargs_psf(self):
@@ -122,28 +109,7 @@ class Observation(object):
 
         :return: kwargs_psf
         """
-        if self._psf_type == "GAUSSIAN":
-            psf_type = "GAUSSIAN"
-            fwhm = self._seeing
-            truncation = self._truncation
-            kwargs_psf = {"psf_type": psf_type, "fwhm": fwhm, "truncation": truncation}
-        elif self._psf_type == "PIXEL":
-            if self._kernel_point_source is not None:
-                kwargs_psf = {
-                    "psf_type": "PIXEL",
-                    "kernel_point_source": self._kernel_point_source,
-                    "point_source_supersampling_factor": self._point_source_supersampling_factor,
-                    "kernel_point_source_normalisation": self._kernel_point_source_normalisation,
-                }
-            else:
-                raise ValueError(
-                    "You need to create the class instance with a psf_model!"
-                )
-        elif self._psf_type == "NONE":
-            kwargs_psf = {"psf_type": "NONE"}
-        else:
-            raise ValueError("psf_type %s not supported!" % self._psf_type)
-        return kwargs_psf
+        pass
 
     @property
     def psf_class(self):
@@ -153,8 +119,7 @@ class Observation(object):
 
         :return: instance of PSF() class
         """
-        psf_class = PSF(**self.kwargs_psf)
-        return psf_class
+        pass
 
 
 @export
@@ -232,10 +197,7 @@ class SingleBand(Instrument, Observation):
 
         :return: sky brightness (counts per square arcseconds in unit of data (e- or ADU's) per unit time)
         """
-        cps = self._sky_brightness_cps
-        if self._data_count_unit == "ADU":
-            cps /= self.ccd_gain
-        return cps
+        pass
 
     @property
     def _sky_brightness_cps(self):
@@ -243,10 +205,7 @@ class SingleBand(Instrument, Observation):
 
         :return: sky brightness in electrons per second
         """
-        cps = data_util.magnitude2cps(
-            self._sky_brightness, magnitude_zero_point=self._magnitude_zero_point
-        )
-        return cps
+        pass
 
     @property
     def background_noise(self):
@@ -254,28 +213,7 @@ class SingleBand(Instrument, Observation):
 
         :return: sqrt(variance) of background noise level in data units
         """
-        if self._background_noise is None:
-            if self._read_noise is None:
-                raise ValueError(
-                    "read_noise is not specified to evaluate background noise!"
-                )
-            bkg_noise = data_util.bkg_noise(
-                self._read_noise,
-                self._exposure_time,
-                self._sky_brightness_cps,
-                self.pixel_scale,
-                num_exposures=self._num_exposures,
-            )
-            if self._data_count_unit == "ADU":
-                bkg_noise /= self.ccd_gain
-            return bkg_noise
-        else:
-            if self._read_noise is not None:
-                warnings.warn(
-                    "read noise is specified but not used for noise properties. Background noise is estimated"
-                    ' from "background_noise" argument.'
-                )
-            return self._background_noise
+        pass
 
     def flux_noise(self, flux):
         """
@@ -283,20 +221,7 @@ class SingleBand(Instrument, Observation):
         :param flux: float or array, units of count_unit/seconds, needs to be positive semi-definite in the flux value
         :return: Gaussian approximation of Poisson statistics in IIDs sqrt(variance)
         """
-        flux_iid = self.flux_iid(flux)
-        variance = (
-            flux_iid  # the variance of a Poisson distribution is the IID count number
-        )
-        if isinstance(variance, int) or isinstance(variance, float):
-            variance = max(variance, 0)
-        else:
-            variance[flux_iid < 0] = (
-                0  # make sure negative pixels do not lead to variances (or nans) in the return
-            )
-        noise = np.sqrt(variance) / self.exposure_time
-        if self._data_count_unit == "ADU":
-            noise /= self.ccd_gain
-        return noise
+        pass
 
     def flux_iid(self, flux_per_second):
         """IID counts. This can be used by lenstronomy to estimate the Poisson errors
@@ -306,11 +231,7 @@ class SingleBand(Instrument, Observation):
             (ADU or e-)
         :return: IID count number
         """
-        if self._data_count_unit == "ADU":
-            exp_time = self.ccd_gain * self.exposure_time
-        else:
-            exp_time = self.exposure_time
-        return exp_time * flux_per_second
+        pass
 
     def noise_for_model(
         self, model, background_noise=True, poisson_noise=True, seed=None
@@ -324,17 +245,7 @@ class SingleBand(Instrument, Observation):
          If None, then uses the current numpy.random seed to render the noise properties.
         :return: noise realization corresponding to the model
         """
-        if seed is not None:
-            g = np.random.RandomState(seed=seed)
-        else:
-            g = np.random
-        nx, ny = np.shape(model)
-        noise = np.zeros_like(model)
-        if background_noise is True:
-            noise += g.randn(nx, ny) * self.background_noise
-        if poisson_noise is True:
-            noise += g.randn(nx, ny) * self.flux_noise(model)
-        return noise
+        pass
 
     def estimate_noise(self, image):
         """Estimates noise per pixel on the basis that the counts in the pixel come from
@@ -344,7 +255,7 @@ class SingleBand(Instrument, Observation):
         :return: estimated noise map sqrt(variance) for each pixel as estimated from the
             instrument and observation
         """
-        return np.sqrt(self.background_noise**2 + self.flux_noise(image) ** 2)
+        pass
 
     def magnitude2cps(self, magnitude):
         """Converts an apparent magnitude to counts per second (in units of the data)
@@ -357,10 +268,4 @@ class SingleBand(Instrument, Observation):
         :param magnitude: magnitude of object
         :return: counts per second of object
         """
-        # compute counts in units of e- or ADS (depending on data and magnitude zero point defined)
-        cps = data_util.magnitude2cps(
-            magnitude, magnitude_zero_point=self._magnitude_zero_point
-        )
-        if self._data_count_unit == "ADU":
-            cps /= self.ccd_gain
-        return cps
+        pass

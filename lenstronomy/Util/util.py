@@ -13,10 +13,7 @@ export, __all__ = exporter()
 def merge_dicts(*dict_args):
     """Given any number of dicts, shallow copy and merge into a new dict, precedence
     goes to key value pairs in latter dicts."""
-    result = {}
-    for dictionary in dict_args:
-        result.update(dictionary)
-    return result
+    pass
 
 
 @export
@@ -31,23 +28,7 @@ def isiterable(obj):
 
 @export
 def approx_theta_E(ximg, yimg):
-    dis = []
-    xinds, yinds = [0, 0, 0, 1, 1, 2], [1, 2, 3, 2, 3, 3]
-
-    for i, j in zip(xinds, yinds):
-        dx, dy = ximg[i] - ximg[j], yimg[i] - yimg[j]
-        dr = (dx**2 + dy**2) ** 0.5
-        dis.append(dr)
-    dis = np.array(dis)
-
-    greatest = np.argmax(dis)
-    dr_greatest = dis[greatest]
-    dis[greatest] = 0
-
-    second_greatest = np.argmax(dis)
-    dr_second = dis[second_greatest]
-
-    return 0.5 * (dr_greatest * dr_second) ** 0.5
+    pass
 
 
 @export
@@ -60,26 +41,7 @@ def sort_image_index(ximg, yimg, xref, yref):
     :param yref: reference y coordinate
     :return: indexes such that ximg[indexes],yimg[indexes] matches xref,yref
     """
-
-    assert len(xref) == len(ximg)
-    ximg, yimg = np.array(ximg), np.array(yimg)
-    x_self = np.array(list(itertools.permutations(ximg)))
-    y_self = np.array(list(itertools.permutations(yimg)))
-
-    indexes = [0, 1, 2, 3]
-    index_iterations = list(itertools.permutations(indexes))
-    delta_r = []
-
-    for i in range(0, int(len(x_self))):
-        dr = 0
-        for j in range(0, int(len(x_self[0]))):
-            dr += (x_self[i][j] - xref[j]) ** 2 + (y_self[i][j] - yref[j]) ** 2
-
-        delta_r.append(dr**0.5)
-
-    min_indexes = np.array(index_iterations[np.argmin(delta_r)])
-
-    return min_indexes
+    pass
 
 
 @export
@@ -182,9 +144,7 @@ def cube2array(cube):
     :type cube: 3d array
     :returns: 1d array
     """
-    n_1, n_2, n_3 = cube.shape
-    array = cube.reshape(n_1 * n_2 * n_3)
-    return array
+    pass
 
 
 @export
@@ -238,9 +198,7 @@ def make_grid_transformed(numPix, Mpix2Angle):
     :param Mpix2Angle: 2-by-2 matrix to mat a pixel to a coordinate
     :return: coordinate grid
     """
-    x_grid, y_grid = make_grid(numPix, deltapix=1)
-    ra_grid, dec_grid = map_coord2pix(x_grid, y_grid, 0, 0, Mpix2Angle)
-    return ra_grid, dec_grid
+    pass
 
 
 def centered_coordinate_system(num_pix, transform_pix2angle):
@@ -253,20 +211,7 @@ def centered_coordinate_system(num_pix, transform_pix2angle):
         displacements
     :return: dict with ra_at_xy_0, dec_at_xy_0, transfrom_pix2angle
     """
-    pix_center = (num_pix - 1) / 2
-    ra_center = (
-        pix_center * transform_pix2angle[0, 0] + pix_center * transform_pix2angle[0, 1]
-    )
-    dec_center = (
-        pix_center * transform_pix2angle[1, 0] + pix_center * transform_pix2angle[1, 1]
-    )
-
-    kwargs_grid = {
-        "ra_at_xy_0": -ra_center,
-        "dec_at_xy_0": -dec_center,
-        "transform_pix2angle": transform_pix2angle,
-    }
-    return kwargs_grid
+    pass
 
 
 @export
@@ -292,41 +237,7 @@ def make_grid_with_coordtransform(
     :return: ra_grid, dec_grid, ra_at_xy_0, dec_at_xy_0, x_at_radec_0, y_at_radec_0,
         Mpix2coord, Mcoord2pix
     """
-    numPix_eff = numPix * subgrid_res
-    deltapix_eff = deltapix / float(subgrid_res)
-    a = np.arange(numPix_eff)
-    matrix = np.dstack(np.meshgrid(a, a)).reshape(-1, 2)
-    if inverse is True:
-        delta_x = -deltapix_eff
-    else:
-        delta_x = deltapix_eff
-    if left_lower is True:
-        ra_grid = matrix[:, 0] * delta_x
-        dec_grid = matrix[:, 1] * deltapix_eff
-    else:
-        ra_grid = (matrix[:, 0] - (numPix_eff - 1) / 2.0) * delta_x
-        dec_grid = (matrix[:, 1] - (numPix_eff - 1) / 2.0) * deltapix_eff
-    shift = (subgrid_res - 1) / (2.0 * subgrid_res) * deltapix
-    ra_grid += -shift + center_ra
-    dec_grid += -shift + center_dec
-    ra_at_xy_0 = ra_grid[0]
-    dec_at_xy_0 = dec_grid[0]
-
-    Mpix2coord = np.array([[delta_x, 0], [0, deltapix_eff]])
-    Mcoord2pix = np.linalg.inv(Mpix2coord)
-    x_at_radec_0, y_at_radec_0 = map_coord2pix(
-        -ra_at_xy_0, -dec_at_xy_0, x_0=0, y_0=0, M=Mcoord2pix
-    )
-    return (
-        ra_grid,
-        dec_grid,
-        ra_at_xy_0,
-        dec_at_xy_0,
-        x_at_radec_0,
-        y_at_radec_0,
-        Mpix2coord,
-        Mcoord2pix,
-    )
+    pass
 
 
 @export
@@ -341,14 +252,7 @@ def grid_from_coordinate_transform(nx, ny, Mpix2coord, ra_at_xy_0, dec_at_xy_0):
     :param dec_at_xy_0: DEC coordinate at (x,y) = (0,0)
     :return: RA coordinate grid, DEC coordinate grid
     """
-    a = np.arange(nx)
-    b = np.arange(ny)
-    matrix = np.dstack(np.meshgrid(a, b)).reshape(-1, 2)
-    x_grid = matrix[:, 0]
-    y_grid = matrix[:, 1]
-    ra_grid = x_grid * Mpix2coord[0, 0] + y_grid * Mpix2coord[0, 1] + ra_at_xy_0
-    dec_grid = x_grid * Mpix2coord[1, 0] + y_grid * Mpix2coord[1, 1] + dec_at_xy_0
-    return ra_grid, dec_grid
+    pass
 
 
 @export
@@ -382,15 +286,7 @@ def averaging(grid, numGrid, numPix):
         is integer number)
     :return: averaged pixel grid
     """
-
-    Nbig = numGrid
-    Nsmall = numPix
-    small = (
-        grid.reshape([int(Nsmall), int(Nbig / Nsmall), int(Nsmall), int(Nbig / Nsmall)])
-        .mean(3)
-        .mean(1)
-    )
-    return small
+    pass
 
 
 @export
@@ -424,21 +320,7 @@ def get_distance(x_mins, y_mins, x_true, y_true):
     :param y_true:
     :return:
     """
-    if len(x_mins) != len(x_true):
-        return 10**10
-    dist = 0
-    x_true_list = np.array(x_true)
-    y_true_list = np.array(y_true)
-
-    for i in range(0, len(x_mins)):
-        dist_list = (x_mins[i] - x_true_list) ** 2 + (y_mins[i] - y_true_list) ** 2
-        dist += min(dist_list)
-        k = np.where(dist_list == min(dist_list))
-        if type(k) != int:
-            k = k[0]
-        x_true_list = np.delete(x_true_list, k)
-        y_true_list = np.delete(y_true_list, k)
-    return dist
+    pass
 
 
 @export
@@ -449,13 +331,7 @@ def compare_distance(x_mapped, y_mapped):
     :param y_mapped: array of y-positions of remapped catalogue image
     :return: sum of distance square of positions
     """
-    X2 = 0
-    for i in range(0, len(x_mapped) - 1):
-        for j in range(i + 1, len(x_mapped)):
-            dx = x_mapped[i] - x_mapped[j]
-            dy = y_mapped[i] - y_mapped[j]
-            X2 += dx**2 + dy**2
-    return X2
+    pass
 
 
 @export
@@ -468,10 +344,7 @@ def min_square_dist(x_1, y_1, x_2, y_2):
     :param y_2:
     :return:
     """
-    dist = np.zeros_like(x_1)
-    for i in range(len(x_1)):
-        dist[i] = np.min((x_1[i] - x_2) ** 2 + (y_1[i] - y_2) ** 2)
-    return dist
+    pass
 
 
 @export
@@ -484,20 +357,7 @@ def selectBest(array, criteria, numSelect, highest=True):
     :param numSelect: number of elements to be selected
     :return:
     """
-    n = len(array)
-    m = len(criteria)
-    if n != m:
-        raise ValueError(
-            "Elements in array (%s) not equal to elements in criteria (%s)" % (n, m)
-        )
-    if n < numSelect:
-        return array
-    array_sorted = array[criteria.argsort()]
-    if highest:
-        result = array_sorted[n - numSelect :]
-    else:
-        result = array_sorted[0:numSelect]
-    return result[::-1]
+    pass
 
 
 @export
@@ -510,20 +370,7 @@ def select_best(array, criteria, num_select, highest=True):
     :param num_select: number of elements to be selected
     :return:
     """
-    n = len(array)
-    m = len(criteria)
-    if n != m:
-        raise ValueError(
-            "Elements in array (%s) not equal to elements in criteria (%s)" % (n, m)
-        )
-    if n < num_select:
-        return array
-    array = np.array(array)
-    if highest is True:
-        indexes = criteria.argsort()[::-1][:num_select]
-    else:
-        indexes = criteria.argsort()[::-1][n - num_select :]
-    return array[indexes]
+    pass
 
 
 @export
@@ -596,39 +443,7 @@ def neighborSelect(a, x, y):
     :returns: array of indices of local minima, values of those minima
     :raises: AttributeError, KeyError
     """
-    dim = int(np.sqrt(len(a)))
-    values = []
-    x_mins = []
-    y_mins = []
-    for i in range(dim + 1, len(a) - dim - 1):
-        if (
-            a[i] < a[i - 1]
-            and a[i] < a[i + 1]
-            and a[i] < a[i - dim]
-            and a[i] < a[i + dim]
-            and a[i] < a[i - (dim - 1)]
-            and a[i] < a[i - (dim + 1)]
-            and a[i] < a[i + (dim - 1)]
-            and a[i] < a[i + (dim + 1)]
-        ):
-            if (
-                a[i] < a[(i - 2 * dim - 1) % dim**2]
-                and a[i] < a[(i - 2 * dim + 1) % dim**2]
-                and a[i] < a[(i - dim - 2) % dim**2]
-                and a[i] < a[(i - dim + 2) % dim**2]
-                and a[i] < a[(i + dim - 2) % dim**2]
-                and a[i] < a[(i + dim + 2) % dim**2]
-                and a[i] < a[(i + 2 * dim - 1) % dim**2]
-                and a[i] < a[(i + 2 * dim + 1) % dim**2]
-                and a[i] < a[(i + 2 * dim) % dim**2]
-                and a[i] < a[(i - 2 * dim) % dim**2]
-                and a[i] < a[(i - 2) % dim**2]
-                and a[i] < a[(i + 2) % dim**2]
-            ):
-                x_mins.append(x[i])
-                y_mins.append(y[i])
-                values.append(a[i])
-    return np.array(x_mins), np.array(y_mins), np.array(values)
+    pass
 
 
 @export
@@ -649,8 +464,7 @@ def sigma2fwhm(sigma):
     :param sigma:
     :return:
     """
-    fwhm = sigma * (2 * np.sqrt(2 * np.log(2)))
-    return fwhm
+    pass
 
 
 @export
@@ -685,34 +499,7 @@ def make_subgrid(ra_coord, dec_coord, subgrid_res=2):
     :param subgrid_res:
     :return:
     """
-    ra_array = array2image(ra_coord)
-    dec_array = array2image(dec_coord)
-    n = len(ra_array)
-    d_ra_x = ra_array[0][1] - ra_array[0][0]
-    d_ra_y = ra_array[1][0] - ra_array[0][0]
-    d_dec_x = dec_array[0][1] - dec_array[0][0]
-    d_dec_y = dec_array[1][0] - dec_array[0][0]
-
-    ra_array_new = np.zeros((n * subgrid_res, n * subgrid_res))
-    dec_array_new = np.zeros((n * subgrid_res, n * subgrid_res))
-    for i in range(0, subgrid_res):
-        for j in range(0, subgrid_res):
-            ra_array_new[i::subgrid_res, j::subgrid_res] = (
-                ra_array
-                + d_ra_x * (-1 / 2.0 + 1 / (2.0 * subgrid_res) + j / float(subgrid_res))
-                + d_ra_y * (-1 / 2.0 + 1 / (2.0 * subgrid_res) + i / float(subgrid_res))
-            )
-            dec_array_new[i::subgrid_res, j::subgrid_res] = (
-                dec_array
-                + d_dec_x
-                * (-1 / 2.0 + 1 / (2.0 * subgrid_res) + j / float(subgrid_res))
-                + d_dec_y
-                * (-1 / 2.0 + 1 / (2.0 * subgrid_res) + i / float(subgrid_res))
-            )
-
-    ra_coords_sub = image2array(ra_array_new)
-    dec_coords_sub = image2array(dec_array_new)
-    return ra_coords_sub, dec_coords_sub
+    pass
 
 
 @export
@@ -766,12 +553,4 @@ def area(vs):
     param vs: 2d array of vertices of a contour line
     return: area within contour line
     """
-    a = 0
-    x0, y0 = vs[0]
-    for [x1, y1] in vs[1:]:
-        dx = x1 - x0
-        dy = y1 - y0
-        a += 0.5 * (y0 * dx - x0 * dy)
-        x0 = x1
-        y0 = y1
-    return abs(a)
+    pass

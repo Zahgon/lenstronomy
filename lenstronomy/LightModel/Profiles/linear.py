@@ -53,7 +53,7 @@ class Linear(object):
         :param center_y: center of profile
         :return: total flux
         """
-        return 1 / 3 * (np.pi * (k / abs(amp)) ** 2 * k)
+        pass
 
 
 @export
@@ -113,4 +113,4 @@ class LinearEllipse(object):
         :param center_y: center of profile
         :return: total flux
         """
-        return self.linear.total_flux(amp, k, center_x, center_y)
+        pass

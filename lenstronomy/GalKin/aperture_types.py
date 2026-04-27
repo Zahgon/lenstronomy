@@ -40,11 +40,7 @@ class ApertureBase:
         :param supersampling_factor: supersampling factor for the grid
         :return: regular (x, y) meshgrid within the aperture to be sampled.
         """
-        padding = self.padding_pix(supersampling_factor)
-        x_grid_sup, y_grid_sup = make_supersampled_grid(
-            self._x_grid, self._y_grid, supersampling_factor, padding, self._angle
-        )
-        return x_grid_sup, y_grid_sup
+        pass
 
     def aperture_downsample(self, aperture_samples, supersampling_factor):
         """Downsamples the aperture to the desired bins.
@@ -53,19 +49,7 @@ class ApertureBase:
         :param supersampling_factor: supersampling factor for the grid
         :return: integrated values into num_segments
         """
-        # remove padding
-        padding = self.padding_pix(supersampling_factor)
-        aperture_samples = _unpad_map(aperture_samples, padding)
-        num_pix_y, num_pix_x = self._x_grid.shape
-        # remove supersampling
-        aperture_samples_unp = _undo_supersampling(
-            aperture_samples, num_pix_x, num_pix_y, supersampling_factor
-        )
-        aperture_samples_bin = downsample_values_to_bins(
-            aperture_samples_unp,
-            self._bins,
-        )
-        return aperture_samples_bin
+        pass
 
     def aperture_select(self, ra, dec):
         """Test if a point is within the aperture, and return the bin id if it is.
@@ -75,19 +59,11 @@ class ApertureBase:
         :return: bool, True if photon/ray is within the slit, False otherwise, and bin
             id
         """
-        bins = self.bins.flatten()
-        in_grid, grid_loc = general_aperture_select(
-            ra, dec, self._x_grid, self._y_grid, self._delta_pix
-        )
-        if in_grid:
-            bin_id = bins[grid_loc]
-            if bin_id > -1:
-                return True, bin_id
-        return False, None
+        pass
 
     @property
     def bins(self):
-        return self._bins
+        pass
 
     @property
     def num_segments(self):
@@ -95,15 +71,15 @@ class ApertureBase:
 
         :return: int
         """
-        return int(np.max(self._bins)) + 1
+        pass
 
     @property
     def delta_pix(self):
-        return self._delta_pix
+        pass
 
     @property
     def padding_arcsec(self):
-        return self._padding_arcsec
+        pass
 
     def padding_pix(self, supersampling_factor):
         """
@@ -111,9 +87,7 @@ class ApertureBase:
         :param supersampling_factor: supersampling factor for the grid
         :return: int, padding in pixels
         """
-        delta_pix_sup = self.delta_pix / supersampling_factor
-        padding_pix = int(self.padding_arcsec / delta_pix_sup)
-        return padding_pix
+        pass
 
 
 @export
@@ -163,18 +137,7 @@ class Slit(ApertureBase):
         :param dec: angular coordinate of photon/ray
         :return: bool, True if photon/ray is within the slit, False otherwise
         """
-        return (
-            slit_select(
-                ra,
-                dec,
-                self._length,
-                self._width,
-                self._center_ra,
-                self._center_dec,
-                self._angle,
-            ),
-            0,
-        )
+        pass
 
 
 @export
@@ -191,15 +154,7 @@ def slit_select(ra, dec, length, width, center_ra=0, center_dec=0, angle=0):
         angle=0 corresponds length in RA direction
     :return: bool, True if photon/ray is within the slit, False otherwise
     """
-    ra_ = ra - center_ra
-    dec_ = dec - center_dec
-    x = np.cos(angle) * ra_ + np.sin(angle) * dec_
-    y = -np.sin(angle) * ra_ + np.cos(angle) * dec_
-
-    if abs(x) < length / 2.0 and abs(y) < width / 2.0:
-        return True
-    else:
-        return False
+    pass
 
 
 @export
@@ -215,15 +170,7 @@ def make_slit_grid(delta_pix, length, width, center_ra=0, center_dec=0, angle=0)
         direction
     :return: bool, True if photon/ray is within the slit, False otherwise
     """
-    slit_x = np.arange((-length + delta_pix) / 2, length / 2, delta_pix)
-    slit_y = np.arange((-width + delta_pix) / 2, width / 2, delta_pix)
-    grid_x, grid_y = np.meshgrid(slit_x, slit_y)
-    # rotate
-    grid_x, grid_y = _rotate(grid_x, grid_y, angle=angle)
-    # shift
-    grid_x = grid_x + center_ra
-    grid_y = grid_y + center_dec
-    return grid_x, grid_y
+    pass
 
 
 @export
@@ -280,18 +227,7 @@ class Frame(ApertureBase):
         :param dec: angular coordinate of photon/ray
         :return: bool, True if photon/ray is within the slit, False otherwise
         """
-        return (
-            frame_select(
-                ra,
-                dec,
-                self._width_outer,
-                self._width_inner,
-                self._center_ra,
-                self._center_dec,
-                self._angle,
-            ),
-            0,
-        )
+        pass
 
 
 @export
@@ -308,16 +244,7 @@ def frame_select(ra, dec, width_outer, width_inner, center_ra=0, center_dec=0, a
         angle=0 corresponds length in RA direction
     :return: bool, True if photon/ray is within the box with a hole, False otherwise
     """
-    ra_ = ra - center_ra
-    dec_ = dec - center_dec
-    x = np.cos(angle) * ra_ + np.sin(angle) * dec_
-    y = -np.sin(angle) * ra_ + np.cos(angle) * dec_
-    if abs(x) < width_outer / 2.0 and abs(y) < width_outer / 2.0:
-        if abs(x) < width_inner / 2.0 and abs(y) < width_inner / 2.0:
-            return False
-        else:
-            return True
-    return False
+    pass
 
 
 @export
@@ -359,12 +286,7 @@ class Shell(ApertureBase):
         :param dec: angular coordinate of photon/ray
         :return: bool, True if photon/ray is within the slit, False otherwise
         """
-        return (
-            shell_select(
-                ra, dec, self._r_in, self._r_out, self._center_ra, self._center_dec
-            ),
-            0,
-        )
+        pass
 
 
 @export
@@ -379,13 +301,7 @@ def shell_select(ra, dec, r_in, r_out, center_ra=0, center_dec=0):
     :param center_dec: center of the sphere
     :return: boolean, True if within the radial range, False otherwise
     """
-    x = ra - center_ra
-    y = dec - center_dec
-    r = np.sqrt(x**2 + y**2)
-    if (r >= r_in) and (r < r_out):
-        return True
-    else:
-        return False
+    pass
 
 
 @export
@@ -423,15 +339,7 @@ class IFUGrid(ApertureBase):
         :param supersampling_factor: supersampling factor
         :return: 2D array of downsampled map
         """
-        num_pix_y, num_pix_x = self.num_segments
-        padding = self.padding_pix(supersampling_factor)
-        aperture_samples_unp = _unpad_map(aperture_samples, padding)
-        return _undo_supersampling(
-            aperture_samples_unp,
-            num_pix_x,
-            num_pix_y,
-            supersampling_factor,
-        )
+        pass
 
     def aperture_select(self, ra, dec):
         """
@@ -440,7 +348,7 @@ class IFUGrid(ApertureBase):
         :param dec: angular coordinate of photon/ray
         :return: bool, True if photon/ray is within the slit, False otherwise, index of shell
         """
-        return grid_ifu_select(ra, dec, self._x_grid, self._y_grid)
+        pass
 
     @property
     def num_segments(self):
@@ -448,17 +356,17 @@ class IFUGrid(ApertureBase):
 
         :return: int
         """
-        return self._x_grid.shape[0], self._x_grid.shape[1]
+        pass
 
     @property
     def x_grid(self):
         """X coordinates of the grid."""
-        return self._x_grid
+        pass
 
     @property
     def y_grid(self):
         """Y coordinates of the grid."""
-        return self._y_grid
+        pass
 
 
 @export
@@ -471,21 +379,7 @@ def grid_ifu_select(ra, dec, x_grid, y_grid):
     :param y_grid: array of y_grid bins
     :return: boolean, True if within the grid range, False otherwise
     """
-    x_pixel_size = x_grid[0, 1] - x_grid[0, 0]
-    y_pixel_size = y_grid[1, 0] - y_grid[0, 0]
-
-    for i in range(x_grid.shape[0]):
-        for j in range(x_grid.shape[1]):
-            x_down = x_grid[i, j] - x_pixel_size / 2
-            x_up = x_grid[i, j] + x_pixel_size / 2
-
-            y_down = y_grid[i, j] - y_pixel_size / 2
-            y_up = y_grid[i, j] + y_pixel_size / 2
-
-            if (x_down <= ra <= x_up) and (y_down <= dec <= y_up):
-                return True, (i, j)
-
-    return False, None
+    pass
 
 
 @export
@@ -529,9 +423,7 @@ class IFUShells(ApertureBase):
         :param dec: angular coordinate of photon/ray
         :return: bool, True if photon/ray is within the slit, False otherwise, index of shell
         """
-        return shell_ifu_select(
-            ra, dec, self._r_bins, self._center_ra, self._center_dec
-        )
+        pass
 
     @property
     def num_segments(self):
@@ -539,7 +431,7 @@ class IFUShells(ApertureBase):
 
         :return: int.
         """
-        return len(self._r_bins) - 1
+        pass
 
 
 @export
@@ -554,13 +446,7 @@ def shell_ifu_select(ra, dec, r_bin, center_ra=0, center_dec=0):
     :param center_dec: center of the sphere
     :return: boolean, True if within the radial range, False otherwise
     """
-    x = ra - center_ra
-    y = dec - center_dec
-    r = np.sqrt(x**2 + y**2)
-    for i in range(0, len(r_bin) - 1):
-        if (r >= r_bin[i]) and (r < r_bin[i + 1]):
-            return True, i
-    return False, None
+    pass
 
 
 class IFUBinned(ApertureBase):
@@ -602,22 +488,17 @@ class IFUBinned(ApertureBase):
         :param dec: angular coordinate of photon/ray
         :return: bool, True if photon/ray is within the slit, False otherwise, and bin id
         """
-        in_grid, grid_loc = grid_ifu_select(ra, dec, self._x_grid, self._y_grid)
-        if in_grid:
-            bin_id = self.bins[grid_loc]
-            if bin_id > -1:
-                return True, bin_id
-        return False, None
+        pass
 
     @property
     def x_grid(self):
         """X coordinates of the grid."""
-        return self._x_grid
+        pass
 
     @property
     def y_grid(self):
         """Y coordinates of the grid."""
-        return self._y_grid
+        pass
 
 
 class GeneralAperture(ApertureBase):
@@ -646,22 +527,10 @@ class GeneralAperture(ApertureBase):
         )
 
     def aperture_sample(self, supersampling_factor):
-        if supersampling_factor > 1:
-            raise ValueError(
-                "Supersampling factor cannot be greater than 1 for general aperture."
-            )
-        return self._x_grid, self._y_grid
+        pass
 
     def aperture_downsample(self, aperture_samples, supersampling_factor):
-        if supersampling_factor > 1:
-            raise ValueError(
-                "Supersampling factor cannot be greater than 1 for general aperture."
-            )
-        aperture_samples_bin = downsample_values_to_bins(
-            aperture_samples,
-            self._bins,
-        )
-        return aperture_samples_bin
+        pass
 
 
 def general_aperture_select(ra, dec, x_cords, y_cords, delta_pix=0.1):
@@ -674,18 +543,7 @@ def general_aperture_select(ra, dec, x_cords, y_cords, delta_pix=0.1):
     :param delta_pix: pixel size
     :return: bool, True if within a pixel, index of the pixel
     """
-    num_cords = np.size(x_cords)
-    for i in range(num_cords):
-        x, y = x_cords.flatten()[i], y_cords.flatten()[i]
-        x_down = x - delta_pix / 2
-        x_up = x + delta_pix / 2
-
-        y_down = y - delta_pix / 2
-        y_up = y + delta_pix / 2
-
-        if (x_down <= ra <= x_up) and (y_down <= dec <= y_up):
-            return True, i
-    return False, None
+    pass
 
 
 def make_supersampled_grid(
@@ -703,38 +561,7 @@ def make_supersampled_grid(
     :param padding: padding in pixels around the supersampled grid
     :param angle: position angle in radians
     """
-    if (supersampling_factor > 1) or (padding > 0):
-        ny, nx = x_grid.shape
-        # rotate to align with RA axis
-        x_grid, y_grid = _rotate(x_grid, y_grid, angle=-angle)
-        delta_x = x_grid[0, 1] - x_grid[0, 0]
-        delta_y = y_grid[1, 0] - y_grid[0, 0]
-
-        # New (supersampled) pixel size
-        new_delta_x = delta_x / supersampling_factor
-        new_delta_y = delta_y / supersampling_factor
-
-        # the padding is in supersampled pixels
-        pad_x = padding * new_delta_x
-        pad_y = padding * new_delta_y
-
-        # grid bounds (pixel-centered)
-        x_start = x_grid[0, 0] - 0.5 * delta_x * (1 - 1 / supersampling_factor) - pad_x
-        x_end = x_grid[0, -1] + 0.5 * delta_x * (1 - 1 / supersampling_factor) + pad_x
-        y_start = y_grid[0, 0] - 0.5 * delta_y * (1 - 1 / supersampling_factor) - pad_y
-        y_end = y_grid[-1, 0] + 0.5 * delta_y * (1 - 1 / supersampling_factor) + pad_y
-
-        xs = np.linspace(x_start, x_end, nx * supersampling_factor + 2 * padding)
-        ys = np.linspace(y_start, y_end, ny * supersampling_factor + 2 * padding)
-
-        x_grid_supersampled, y_grid_supersampled = np.meshgrid(xs, ys)
-        # rotate back to position angle
-        x_grid_supersampled, y_grid_supersampled = _rotate(
-            x_grid_supersampled, y_grid_supersampled, angle=angle
-        )
-        return x_grid_supersampled, y_grid_supersampled
-    else:
-        return x_grid, y_grid
+    pass
 
 
 def _rotate(x, y, angle):
@@ -745,9 +572,7 @@ def _rotate(x, y, angle):
     :param angle: angle to rotate
     :return: rotated x, rotated y
     """
-    x_rot = np.cos(angle) * x - np.sin(angle) * y
-    y_rot = np.sin(angle) * x + np.cos(angle) * y
-    return x_rot, y_rot
+    pass
 
 
 def _unpad_map(padded_map, padding):
@@ -757,19 +582,11 @@ def _unpad_map(padded_map, padding):
     :param padding: number of padding pixels
     :return: 2d array with padding removed
     """
-    if padding > 0:
-        return padded_map[padding:-padding, padding:-padding]
-    else:
-        return padded_map
+    pass
 
 
 def _undo_supersampling(supresampled_map, num_pix_x, num_pix_y, supersampling_factor):
-    if supersampling_factor > 1:
-        return supresampled_map.reshape(
-            num_pix_y, supersampling_factor, num_pix_x, supersampling_factor
-        ).mean(axis=(1, 3))
-    else:
-        return supresampled_map
+    pass
 
 
 @export

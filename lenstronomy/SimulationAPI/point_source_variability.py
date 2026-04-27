@@ -98,7 +98,7 @@ class PointSourceVariability(object):
 
         :return: time delays
         """
-        return self._dt_days
+        pass
 
     @property
     def image_bkg(self):
@@ -106,7 +106,7 @@ class PointSourceVariability(object):
 
         :return: 2d numpy array, image of the extended light components without the variable source
         """
-        return self._image_bkg
+        pass
 
     def image_time(self, time=0):
         """
@@ -114,11 +114,7 @@ class PointSourceVariability(object):
         :param time: time relative to the definition of t=0 for the first appearing image
         :return: image with time variable source at given time
         """
-        kwargs_ps_time = self.point_source_time(time)
-        point_source = self._image_model_ps.point_source(
-            kwargs_ps_time, kwargs_lens=self._kwargs_lens
-        )
-        return point_source + self.image_bkg
+        pass
 
     def point_source_time(self, t):
         """
@@ -126,12 +122,4 @@ class PointSourceVariability(object):
         :param t: time (in units of days)
         :return: image plane parameters of the point source observed at t
         """
-        mag = np.zeros_like(self._dt_days)
-        kwargs_ps = [{"ra_image": self._image_x, "dec_image": self._image_y}]
-        for i, dt in enumerate(self._dt_days):
-            t_i = -dt + t
-            mag[i] = self._variability_func(t_i)
-        kwargs_ps[0]["point_amp"] = self.sim_api_ps.magnitude2cps(mag) * np.abs(
-            self._mag
-        )
-        return kwargs_ps
+        pass

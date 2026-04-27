@@ -46,7 +46,7 @@ class PixelGrid(Coordinates, AngularSensitivity):
 
         :return: number of pixels in the data
         """
-        return self._nx * self._ny
+        pass
 
     @property
     def num_pixel_axes(self):
@@ -54,7 +54,7 @@ class PixelGrid(Coordinates, AngularSensitivity):
 
         :return: number of pixels per axis, nx ny
         """
-        return self._nx, self._ny
+        pass
 
     @property
     def width(self):
@@ -62,7 +62,7 @@ class PixelGrid(Coordinates, AngularSensitivity):
 
         :return: width of data frame
         """
-        return self._nx * self.pixel_width, self._ny * self.pixel_width
+        pass
 
     @property
     def center(self):
@@ -70,7 +70,7 @@ class PixelGrid(Coordinates, AngularSensitivity):
 
         :return: center_x, center_y of coordinate system
         """
-        return np.mean(self._x_grid), np.mean(self._y_grid)
+        pass
 
     def shift_coordinate_system(self, x_shift, y_shift, pixel_unit=False):
         """Shifts the coordinate system.
@@ -80,8 +80,7 @@ class PixelGrid(Coordinates, AngularSensitivity):
         :param pixel_unit: bool, if True, units of pixels in input, otherwise RA/DEC
         :return: updated data class with change in coordinate system.
         """
-        self._shift_coordinates(x_shift, y_shift, pixel_unit=pixel_unit)
-        self._x_grid, self._y_grid = self.coordinate_grid(self._nx, self._ny)
+        pass
 
     @property
     def pixel_coordinates(self):
@@ -89,4 +88,4 @@ class PixelGrid(Coordinates, AngularSensitivity):
 
         :return: RA coords, DEC coords
         """
-        return self._x_grid, self._y_grid
+        pass

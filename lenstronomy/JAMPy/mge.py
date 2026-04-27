@@ -40,25 +40,7 @@ class MGEMass:
         :return: surface mass density at radius r (in angular units, modulo
             epsilon_crit)
         """
-        kwargs_list = self._parse_kwargs(kwargs_list)
-        if self.profile_list[0] in ["INTERPOL", "INTERPOL_SCLAED"]:
-            center_x, center_y = self.lens_analysis.convergence_peak(
-                kwargs_list,
-                grid_num=200,
-                grid_spacing=0.01,
-                center_x_init=0,
-                center_y_init=0,
-            )
-        else:
-            center_x = kwargs_list[0].get("center_x", 0.0)
-            center_y = kwargs_list[0].get("center_y", 0.0)
-        kappa = self.lens_analysis.radial_lens_profile(
-            r,
-            kwargs_list,
-            center_x,
-            center_y,
-        )
-        return np.asarray(kappa)
+        pass
 
     def einstein_radius(self, kwargs_list):
         if (len(self.profile_list) == 1) and ("theta_E" in kwargs_list[0]):
@@ -98,41 +80,7 @@ class MGEMass:
         kwargs_list,
         theta_E=None,
     ):
-        if (len(self.profile_list) == 1) and (
-            self.profile_list[0] in ["MULTI_GAUSSIAN", "MULTI_GAUSSIAN_ELLIPSE_KAPPA"]
-        ):
-            sigmas = np.asarray(kwargs_list[0]["sigma"])
-            amps = np.asarray(kwargs_list[0]["amp"])
-            # clean zero amplitudes as Jampy doesn't like them
-            zero_amp = amps == 0
-            amps = amps[~zero_amp]
-            sigmas = sigmas[~zero_amp]
-        else:
-            if theta_E is None:
-                theta_E = self.einstein_radius(kwargs_list)
-            r_array = (
-                np.logspace(np.log10(self.r_min), np.log10(self.r_max), self.n_rad)
-                * theta_E
-            )
-            radial_density = self.radial_convergence(r_array, kwargs_list)
-            # if the profile decreases too fast, the MGE fit can be inaccurate,
-            # limit the radial profile extent
-            radial_density_filter = radial_density / radial_density.max() > 1e-16
-            radial_density = radial_density[radial_density_filter]
-            r_array = r_array[radial_density_filter]
-            sol = mge.mge_fit_1d(
-                r_array,
-                radial_density,
-                ngauss=self.n_gauss,
-                linear=True,
-                plot=False,
-                quiet=True,
-                outer_slope=2,
-            )
-            amps, sigmas = sol.sol
-            # convert from jampy (2D) to lenstronomy (1D) amps
-            amps *= np.sqrt(2 * np.pi) * sigmas
-        return amps, sigmas
+        pass
 
 
 class MGELight:
@@ -160,75 +108,19 @@ class MGELight:
         self.n_rad = kwargs_mge.get("n_radial_points", 200)
 
     def radial_surface_brightness(self, r, kwargs_list):
-        kwargs_list = self._parse_kwargs(kwargs_list)
-        center_x = kwargs_list[0].get("center_x", 0.0)
-        center_y = kwargs_list[0].get("center_y", 0.0)
-        surf = self.light_analysis.radial_light_profile(
-            r,
-            kwargs_list,
-            center_x,
-            center_y,
-        )
-        return np.asarray(surf)
+        pass
 
     def effective_radius(self, kwargs_list):
         """Half-light radius of the light profile, used to scale the radial range where
         the MGE is fitted."""
-        if len(self.profile_list) == 1:
-            if self.profile_list[0] == "SERSIC":
-                return kwargs_list[0]["R_sersic"]
-            elif self.profile_list[0] == "HERNQUIST":
-                return 1.8153 * kwargs_list[0]["Rs"]
-        kwargs_list = self._parse_kwargs(kwargs_list)
-        center_x = kwargs_list[0].get("center_x", 0.0)
-        center_y = kwargs_list[0].get("center_y", 0.0)
-        return self.light_analysis.half_light_radius(
-            kwargs_light=kwargs_list,
-            center_x=center_x,
-            center_y=center_y,
-            grid_spacing=0.02,
-            grid_num=200,
-        )
+        pass
 
     def mge_fit(
         self,
         kwargs_list,
         r_eff=None,
     ):
-        if (len(self.profile_list) == 1) and (
-            self.profile_list[0] in ["MULTI_GAUSSIAN", "MULTI_GAUSSIAN_ELLIPSE"]
-        ):
-            sigmas = np.asarray(kwargs_list[0]["sigma"])
-            amps = np.asarray(kwargs_list[0]["amp"])
-            # clean zero amplitudes as Jampy doesn't like them
-            zero_amp = amps == 0
-            amps = amps[~zero_amp]
-            sigmas = sigmas[~zero_amp]
-        else:
-            if r_eff is None:
-                r_eff = self.effective_radius(kwargs_list)
-            r_array = (
-                np.logspace(np.log10(self.r_min), np.log10(self.r_max), self.n_rad)
-                * r_eff
-            )
-            radial_surf = self.radial_surface_brightness(r_array, kwargs_list)
-            # if the profile decreases too fast, the MGE fit can be inaccurate,
-            # limit the radial profile extent
-            radial_surf_filter = radial_surf / radial_surf.max() > 1e-16
-            radial_surf = radial_surf[radial_surf_filter]
-            r_array = r_array[radial_surf_filter]
-            sol = mge.mge_fit_1d(
-                r_array,
-                radial_surf,
-                ngauss=self.n_gauss,
-                linear=True,
-                plot=False,
-                quiet=True,
-            )
-            amps, sigmas = sol.sol
-            # convert from jampy (2D) to lenstronomy (1D) amps
-            amps *= np.sqrt(2 * np.pi) * sigmas
-        return amps, sigmas
+        pass
 
     def _parse_kwargs(self, kwargs_list):
         """Removes e1 and e2 kwargs if not present in the profile.

@@ -144,26 +144,7 @@ class ShapeletsPolar(object):
         :param complex_bool: bool, if True, assigns complex part
         :return:
         """
-        index = n * (n + 1) / 2
-        if complex_bool is True:
-            if m == 0:
-                raise ValueError("m=0 can not have imaginary part!")
-        if n % 2 == 0:
-            if m % 2 == 0:
-                if m == 0:
-                    index += 1
-                else:
-                    index += m
-                if complex_bool is True:
-                    index += 1
-            else:
-                raise ValueError("m needs to be even for even n!")
-        else:
-            if complex_bool is True:
-                index += m + 1
-            else:
-                index += m
-        return int(index - 1)
+        pass
 
     @staticmethod
     def num_param(n_max):
@@ -305,11 +286,7 @@ class ShapeletsPolarExp(object):
         :param complex_bool:
         :return: index convention, integer
         """
-        index = n**2
-        index += 2 * m
-        if complex_bool is True:
-            index -= 1
-        return int(index)
+        pass
 
 
 @export
@@ -423,18 +400,7 @@ class ShapeletSetPolar(object):
         :param center_y:
         :return:
         """
-        num_param = self.shapelets.num_param(n_max)
-        param_list = np.zeros(num_param)
-        amp_norm = 1.0 * deltaPix**2
-        L_list = self._pre_calc(x, y, beta, n_max, center_x, center_y)
-        for i in range(num_param):
-            base = self._pre_calc_function(L_list, i) * amp_norm
-            param = np.sum(image * base)
-            n, m, complex_bool = self.shapelets.index2poly(i)
-            if m != 0:
-                param *= 2
-            param_list[i] = param
-        return param_list
+        pass
 
     def index2poly(self, index):
         """

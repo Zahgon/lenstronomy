@@ -28,4 +28,4 @@ class AngularSensitivity(object):
         """
         :return: 2d numpy array of primary beam
         """
-        return self._pb
+        pass

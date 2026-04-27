@@ -41,19 +41,11 @@ def jit(
     if numba_enabled:
 
         def wrapper(func):
-            return numba.jit(
-                func,
-                nopython=nopython,
-                cache=cache,
-                parallel=parallel,
-                fastmath=fastmath,
-                error_model=error_model,
-                inline=inline,
-            )
+            pass
 
     else:
 
         def wrapper(func):
-            return func
+            pass
 
     return wrapper

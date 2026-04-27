@@ -10,8 +10,7 @@ def exporter(export_self=False):
         all_.append("exporter")
 
     def decorator(obj):
-        all_.append(obj.__name__)
-        return obj
+        pass
 
     return decorator, all_
 

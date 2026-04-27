@@ -155,23 +155,4 @@ class LensedPositions(PSBase):
             brightness are defined in magnified on-sky positions
         :return: brightness amplitude (as numpy array)
         """
-        if self._fixed_magnification:
-            source_amp = kwargs_ps["source_amp"]
-        else:
-            self._lens_model.change_source_redshift(self._redshift)
-            ra_image, dec_image = np.array(kwargs_ps["ra_image"]), np.array(
-                kwargs_ps["dec_image"]
-            )
-            if self.k_list is None:
-                mag = self._lens_model.magnification(ra_image, dec_image, kwargs_lens)
-            else:
-                mag = []
-                for i in range(len(ra_image)):
-                    mag.append(
-                        self._lens_model.magnification(
-                            ra_image[i], dec_image[i], kwargs_lens, k=self.k_list[i]
-                        )
-                    )
-            point_amp = kwargs_ps["point_amp"]
-            source_amp = np.mean(np.array(point_amp) / np.array(np.abs(mag)))
-        return np.array(source_amp)
+        pass

@@ -192,7 +192,7 @@ class SinglePlane(ProfileListBase):
 
         :return: alpha_scaling
         """
-        return self._alpha_scaling
+        pass
 
     def mass_3d(self, r, kwargs, bool_list=None):
         """Computes the mass within a 3d sphere of radius r.
@@ -208,18 +208,7 @@ class SinglePlane(ProfileListBase):
         :param bool_list: list of bools that are part of the output
         :return: mass (in angular units, modulo epsilon_crit)
         """
-        bool_list = self._bool_list(bool_list)
-        mass_3d = 0
-        for i, func in enumerate(self.func_list):
-            if bool_list[i] is True:
-                kwargs_i = {
-                    k: v
-                    for k, v in kwargs[i].items()
-                    if k not in ["center_x", "center_y"]
-                }
-                mass_3d_i = func.mass_3d_lens(r, **kwargs_i)
-                mass_3d += mass_3d_i
-        return mass_3d
+        pass
 
     def mass_2d(self, r, kwargs, bool_list=None):
         """Computes the mass enclosed a projected (2d) radius r.

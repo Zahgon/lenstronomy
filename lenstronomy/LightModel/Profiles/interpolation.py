@@ -92,7 +92,7 @@ class Interpol(object):
         :param phi_G: rotation angle
         :return: total flux of the image
         """
-        return np.sum(image) * scale**2 * amp
+        pass
 
     @staticmethod
     def coord2image_pixel(ra, dec, center_x, center_y, phi_G, scale):
@@ -115,5 +115,4 @@ class Interpol(object):
 
     def delete_cache(self):
         """Delete the cached interpolated image."""
-        if hasattr(self, "_image_interp"):
-            del self._image_interp
+        pass
